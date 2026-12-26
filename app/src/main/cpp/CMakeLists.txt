@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.22)
+project(ruler CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_library(ruler SHARED blobs.cpp read.cpp jni.cpp)
+target_compile_options(ruler PRIVATE -O3 -Wall)

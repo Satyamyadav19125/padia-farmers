@@ -1,0 +1,4 @@
+<resources>
+    <style name="App" parent="android:Theme.Material.Light.NoActionBar"><item name="android:colorAccent">#17231d</item><item name="android:windowBackground">@color/gold</item>
+        <item name="android:windowSplashScreenBackground">@color/gold</item><item name="android:windowSplashScreenAnimatedIcon">@drawable/nothing</item></style>
+</resources>
