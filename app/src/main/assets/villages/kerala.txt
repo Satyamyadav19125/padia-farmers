@@ -1,0 +1,178 @@
+#Alappuzha	76.3	9.13	0.36	0.74
+	Kayamkulam|Mavelikkara|Alappuzha West|Pazhaveedu	juEetlLL
+Ambalappuzha	Ambalappuzha|Karumady|Paravoor|Punnapra|Purakkad|Ambalappuzha North	IMXWQDVlIIbiIkaUL9TM
+Aryad	Kalavoor|Komalapuram|Mannanchery|Pathirappally|Aryad South|Mullakkal|Thanneermukkam South	GFlJG7jxJ2maE3jS
+Bharanicavu	Bharanikkavu|Kattanam|Noornad|Palamel|Thamarakkulam|Vallikunnam|Chunakkara	uWEwuCEE8OCi_uFI3HAz3GCu
+Champakulam	Champakkulam|Edathua|Nedumudi|Thakazhy|Thalavady|Kainakary North|Kainakary South	UFX7fXUNN0b1WDT0kqT-
+Chengannur	Ala|Chengannur|Cheriyanad|Mulakuzha|Puliyoor|Thiruvanvandoor|Venmony|Ennakkad|Pandanad	1wOM4BQE0HMl9oNrzHPEv4Sq5qJ9
+Harippad	Cheruthana|Haripad|Karthikappally|Karuvatta|Kumarapuram|Pallippad|Thrikkunnapuzha|Veeyapuram	YsSdavM8adLRWpPmWpNugaMxT5LDbhR-
+Kanjikkuzhy	Cherthala North|Kanjikkuzhi|Arthunkal|Cherthala South|Kadakkarappally|Kokkothamangalam|Mararikkulam North|Thanneermukkam North	B9vGGBpZ
+Mavelikkara	Chennithala|Kurattissery|Mannar|Perungala|Thazhakara|Thriperumthura|Vettiyar|Kannamangalam|Thekkekara	m1NCokQUiYQynmGzt-K2nEOC3pIS
+Muthukulam	Arattupuzha|Cheppad|Chingoli|Kandalloor|Keerikkad|Krishnapuram|Muthukulam|Pathiyoor|Puthuppally	W6Hhe3JNbBKaecD8g_EFlFBvcUHgi_Ha
+Pattanakkad	Aroor|Ezhupunna|Kodamthuruth|Kuthiathode|Pattanakkad|Thuravoor Thekku|Vayalar	A5_8Ac7jAR5_F758Dw0ACI2jG6yS
+Thycattussery	Arookutty|Pallippuram|Panavally|Perumbalam|Thaikattussery	Ep_aLP2E
+Veliyanad	Kavalam|Kunnumma|Muttar|Neelamperoor|Ramankary|Veliyanad|Pulinkunnu	bsd-bwdjjYXck-gOdnZZeObN
+#Ernakulam	76.18	9.79	0.6	0.47
+	Angamaly|Eloor|Fort Kochi|Kakkanad|Koothattukulam|Maradu|Piravom|Thiruvankulam|Vazhakkala|Edakochi|Edappally North|Edappally South|Elamkulam|Ernakulam|Kothamangalam|Mattancherry|Nadama|Poonithura|Rameswaram|Thekkumbhagam|Thoppumpady|Thrikkakara North	WL2iLBlrGhX3RPe0sGKHPWT9g1LOT6VWPneS
+Alangad	Alangad|Kadungalloor|Karumalloor|Varappuzha	L2qeJBpDOWv5KOt2
+Angamali	Ayyampuzha|Kalady|Karukutty|Malayattoor|Manjapra|Mattoor|Mookkannoor|Vadakkumbhagom|Kizhakkumbhagom|Thuravoor	fp_CbSzXU67Nlr30dJ5ba8zmY06ddK5Q
+Edappally	Elamkunnapuzha|Kadamakkudy|Mulavukad|Puthuvype|Cheranallur	FEgxHAlVI3ecE-bo
+Koovappady	Asamannoor|Chelamattom|Kodanad|Koovappady|Perumbavoor|Rayamangalam|Vengoor|Kombanad|Vengoor West	oMphc6xUkF1bgOxWetvJkmo7mDvj
+Kothamangalam	Eramalloor|Keerampara|Kuttampuzha|Neriamangalam|Pallarimangalam|Pindimana|Thrikkariyoor|Kedavoor|Kottappady|Kuttamangalam|Pothanikkad|Varappetty	pxlBzGqJ7hxN_Yj6y-gfvdq-t8oC
+Mulanthuruthy	Amballur|Kureekkad|Manakunnam|Mulamthuruthy|Edakkattuvayal|Kaippattur|Kanayannur|Keecherry|Kulayettikara|Maneed	XqJYUwTCUnNCWFPB
+Muvattupuzha	Arakuzha|Kalloorkkad|Manjalloor|Mulavoor|Velloorkunnam|Enanalloor|Marady|Muvattupuzha|Valakam	slTp0cYd06TLr-fnnLdP
+Palluruthy	Chellanam|Kumbalam|Kumbalangy|Palluruthy	L0J3KZAtLDMOQAQl
+Pampakuda	Elanji|Memury|Onakkoor|Palakkuzha|Ramamangalam|Thirumarady	m6FtivTgidNftiL_hrSYnCNt
+Parakkadav	Chengamanad|Chowwara|Kunnukara|Nedumbassery|Parakkadavu|Puthenvelikkara|Thekkumbhagom	Q9xxWFt5MHxkXpx5QNz5G-1zZOtZ
+Paravur	Chendamangalam|Ezhikkara|Moothakunnam|Vadakkekara|Kottuvally|North Paravur	F0y0HIzXHhqWDmyZ
+Vadavucode	Kunnathunad|Mazhuvannoor|Pattimattom|Puthencruz|Thiruvaniyoor|Aikaranad North|Aikaranad South|Irapuram|Vadavukode	aCiciNe2cQf1ZqYnaITn
+Vazhakkulam	Choornikkara|Marampilly|Vengola|Aluva East|Aluva West|Arakapady|Keezhmad|Kizhakkambalam|Vazhakulam	RMojZjr9fllR
+Vypeen	Edavanakkad|Kuzhuppilly|Nayarambalam|Njarackal|Pallippuram	ELhfCxt1DAlJEfh0Aqyv
+#Idukki	76.68	9.55	0.58	0.73
+Adimaly	Konnathady|Kunjithanny|Vellathuval|Anaviratty|Baisonvally|Mannamkandam|Pallivasal	mRj2qVopmUla
+Azhutha	Elappara|Kokkayar|Kumily|Peruvanthanam|Vagamon|Manjumala|Mlappara|Peerumade|Periyar	g-HMXyCO1OFCbAAJbPI7
+Devikulam	Chinnakanal|Edamalakkudy|Kanthalloor|Keezhanthoor|Kottakamboor|Mankulam|Marayoor|Munnar|Poopara|Vattavada|Kannan Devan Hills|Santhanpara	2XrCd05p456f4e7W_w5LbXx_1C_ip7u96Pli_O29
+Elemdesam	Karimannoor|Kodikulam|Kudayathoor|Neyyasseri|Udumbannoor|Vannapuram|Velliyamattom|Alacode	LRgXJhjFMyYAKshsOsfNMHmfQXZY
+Idukki	Arakkulam|Elappally|Idukki|Kanjikuzhi|Thankamony|Upputhode|Vathikudy	P0XCSzUChBaFcBjSh1gp
+Kattappana	Chakkupallam|Kattappana|Vandanmedu|Anakkara|Anavilasam|Ayyappancoil|Erattayar|Kanchiyar|Upputhara	0KIywoR00mPF
+Nedumkandom	Kalkoonthal|Karunapuram|Pampadumpara|Parathodu|Rajakkad|Udumbanchola|Chathurangapara|Kanthippara|Rajakumari	zjab4VXl1GV41CcsuFkF26es
+Thodupuzha	Karimkunnam|Kumaramangalam|Muttom|Thodupuzha|Karikkode|Manakkad|Purapuzha	AyajDhiFHRZVD5eH
+#Kannur	75.19	11.72	0.7	0.58
+	Chelora|Elayavoor|Keezhur|Kolari|Kuthuparamba|Pallikkunnu|Pazhassi|Puzhathi|Sreekandapuram|Taliparamba|Andoor|Chavassery|Edakkad - Ct|Kannur I|Kannur II|Kodiyeri - Ct|Korom|Morazha|Nediyanga|Panoor|Payyannur|Peringalam|Peringathur|Thalassery|Thiruvangad|Valiyannur - Ct|Vellur	XATnS3Rsq_cxmmXOiXL5POSwYzdwSOT_dqlWPejf
+Edakkad	Cheleri|Iriveri|Kanhirode|Kolacherry|Mavilayi|Munderi|Chembilode - Ct|Kadambur - Ct|Makreri - Ct	VoZNZlPnZGV5VEcgZNMfW8WX
+Irikkur	Irikkur|Kalliad|Kayaralam|Kuttiattoor|Malapattam|Maniyoor|Mayyil|Nuchiyad|Padiyoor|Payyavoor|Vayathur|Eruvassy	hRdzjbfBVjekbObnbMg2ZWaEXpd6pSjsohedj_lWq_kK
+Iritty	Aralam|Karikkottakkari|Keezhallur|Koodali|Pattannur|Payam|Ayyankunnu|Thillenkeri|Vilamana	zyXqzffWfLTiZzWDd7cHu0cF
+Kalliasseri	Cherukunnu|Cheruthazham|Ezhome|Kalliasseri|Kannadiparamba|Kannapuram|Madayi|Narath|Mattool	I4eaGolGJ8iZP9cMTfX-LKdIGKhuRoZ4
+Kannur	Azhikode North|Azhikode South|Chirakkal|Pappinisseri|Valapattanam	NTWDNTWDPoVQNvaGOWW9
+Kuthuparamba	Cheruvanchery|Kandamkunnu|Kannavam|Kolavelloor|Kottayam|Manantheri|Mangattidam|Pattiom|Puthoor|Thrippangottur	pfJnjuQfnYOHnTDZgtLnloOagSNwiMIDlYGx
+Panoor	Chockli|Mokeri|Panniyannur|Kadirur	hYA1iuFBhqCG
+Payyannur	Alapadamba|Eramam|Kankole|Karivellur|Kuttoor|Peralam|Peringome|Pulingome|Ramanthali|Thirumeni|Vayakkara|Vellora|Kunhimangalam|Perinthatta	FD0yHayfC-wNAPyCK2vnBzyfJr40UN_CAGkvVp63MW5_PWzJ
+Peravoor	Kanichar|Kelakam|Kottiyoor|Manathana|Muzhakkunnu|Sivapuram|Tholambra|Vekkalam|Koloyad|Vellarvelly	2HUV40UM_PQQ0EVBuJWhl6Uqr7TaxvRl
+Taliparamba	Alakode|Chengalai|Chuzhali|Kadannappalli|Kooveri|Kurumathur|Kuttiyeri|Panapuzha|Panniyoor|Pariyaram|Pattuvam|Thimiri|Udayagiri|New Naduvil|Vellad	ZW0Kati3YzmsH4p7SnquV1jUO_mzN2ttUHoLLtl6hrdeR709a_5C
+Thalassery	Ancharakandy|Eruvatti|Muzhappilangad|Pathiriyad|Pinarayi|Dharmadom|Eranholi|New Mahe|Paduvilayi	a-SHfGJhX3ImdsOPamJX
+#Kasaragod	74.88	12.14	0.53	0.64
+	Kasaragod|Perole|Adkath Bail|Balla|Hosdurg|Kanhangad|Nileshwar|Pudukai|Thalangara	NPj1fTLu
+Kanhangad	Ambalathara|Bare|Chithari|Keekan|Pallikkara|Panayal|Periya|Udma|Ajanur|Madikai|Pallikkara II|Pullur	d5XITkemWZWVVOYQUbYbWbcRXqcERteN
+Karadka	Adhur|Adoor|Bandadka|Bellur|Delampady|Karadka|Karivedakam|Kumbadaje|Muliyar|Munnad|Nettanige|Ubrangala|Bedadka|Kolathur|Kuttikole	lQpfsLpcupkPjktFzEsteBnJtthTdnt4cyjAkJf1luuLXYlc
+Kasargod	Arikady|Badiyadka|Bela|Bombrana|Chemnad|Chengala|Ichilampady|Kalnad|Kudlu|Madhur|Mogral|Nirchal|Pady|Patla|Shiribagilu|Thekkil|Ujarulvar|Kidoor|Koipady|Muttathody|Nekraje|Perumbala|Puthur	HvvUYnsAP4szISxDOwjeTBkqL4uWN_gXN-nRQ6o-JhrsSItNVNmXQbqbNuqOWDi5KAwV
+Manjeshwar	Badaje|Badoor|Bangra Manjeshwar|Bayar|Bekoor|Chippar|Edanad|Enmakaje|Heroor|Hosabettu|Ichilangod|Kadambar|Kaliyoor|Kannur|Kayyar|Kodibail|Kubanoor|Kuloor|Kunjathur|Majibail|Mangalpady|Meenja|Moodambail|Mugu|Mulinja|Paivalike|Pathur|Pavoor|Puthige|Sheni|Shiriya|Udyawar|Uppala|Vorkady|Angadimogaru|Kattukukke|Kodalamogaru|Koliyoor|Kudalmarkala|Padre|Talikala	Ch6iTbzGB55DRb3OHx1EPD5FNStiXj0TH9ycA455LBzAFr6UGg7iMLrSJ30oFu1qIx1CHw2nA98rDt3GFA0GIw5fE63eS3wGEm10Mn2qNp_pEK-gPawTVyy7F0v2AS8ZCg2bGs95
+Nileshwar	Cheemeni|Cheruvathur|Kayyur|Kodakkad|Maniyat|North Thrikkaripur|Pilicode|Thimiri|Thuruthy|Kilayikode|Padne|South Thrikkaripur|Udinoor|Valiyaparmbu	rmJ_iFHomAMXmDHEkfDKjlAliWFKjoH3d3Ho
+Parappa	Balal|Belur|Bheemanady|Cheemeni II|Chittarikkal|Kallar|Kinanoor|Palavayal|Parappa|Thayanur|Karindalam|Kodom|Maloth|Panathady|West Eleri	ukZOlSX9xRSXq3J858SXu0dDqIQs_ePwr1XOlXUo
+#Kollam	76.48	8.79	0.6	0.35
+	Ayanivelikulangara|Karunagappally|Kottappuram|Punalur|Thrikkadavoor|Kilikollur|Kollam East|Kollam West|Mundackal|Sakthikulangara|Vadakkevila	EluQGF5cNkngvNp-L2Yg
+Anchal	Anchal|Arackal|Ayiranalloor|Channappetta|Edamon|Eroor|Karavaloor|Kulathupuzha|Thenmala|Alayamon|Arienkavu|Edamulackal|Thinkalkarikkakom	uRZFoyc72hjJzBR81jnAxRaSvbjK9YVo_Cgk
+Chadayamangalam	Chadayamangalam|Chithara|Ittiva|Kadakkal|Kottukkal|Kummil|Nilamel|Velinalloor|Elamad|Mancode	phPLz_EkusNHutGetVTexFADq7GLhUOI
+Chavara	Chavara|Neendakara|Panmana|Thekkumbhagom|Thevalakkara|Vadakkumthala	F4h4G0bLGBntIbfCKIooEluQ
+Chittumala	Mulavana|Panayam|Perayam|Perinad|Thrikkaruva|Kizhakkekallada|Mundrothuruth	VEkWOtbDUXjYAX7uMqdQ
+Ithikkara	Adichanalloor|Chirakkara|Kalluvathukkal|Meenad|Paravoor|Parippally|Poothakkulam|Mangad	YrQgZXKMccH4W8LCUDA3dzEHXfC3
+Kottarakkara	Ezhukone|Kareepra|Kottarakkara|Neduvathoor|Odanavattam|Veliyam|Pooyappally	ZGioZOcufVnDc_l2fKa_etXk
+Mukhathala	Elampalloor|Kottamkara|Mayyanad|Nedumpana|Thazhuthala|Thrikkovilvattom|Eravipuram|Pallimon	USeSRyYhR5I0WuVkUcPVT1SQ
+Oachira	Adinad|Clappana|Kallelibhagom|Oachira|Pavumba|Thazhava|Thodiyoor|Alappad|Kulasekharapuram	Dm02B-5zIUwQDf_HLy6jH84VKb0p
+Pathanapuram	Pattazhy|Pidavoor|Piravanthur|Punnala|Thalavoor|Vilakkudy|Pathanapuram|Pattazhy Vadakkekara|Valacode	nJq3oM0Qsdy3iyrbmNvhper7
+Sasthamcottah	Mynagappally|Poruvazhy|Sooranad North|Kunnathur|Sasthamkotta|Sooranad South|West Kallada	KhtCTI3EPV62
+Vettikkavala	Chakkuvarakkal|Kalayapuram|Kulakkada|Melila|Mylom|Puthur|Ummannoor|Valakam|Vettikkavala|Pavithreswaram	pQlde7wPcr0glXnSf_rSYwuDkXaHmteLk9mM
+#Kottayam	76.39	9.42	0.5	0.42
+	Kottayam|Nattakam|Vazhappally East|Veloor	Q0ZbP5TG
+Erattupetta	Erattupetta|Kondoor|Moonilavu|Poonjar|Teekoy|Melukavu|Poonjar Nadubhagam|Poonjar Thekkekara|Thalanadu|Thalappalam	xxow15q0yYyA0MmY2lqn
+Ettumanoor	Aimanam|Athirampuzha|Kaipuzha|Kumarakam|Perumbaikad|Arpookara|Chengalam West|Ettumanoor|Onamthuruth|Peroor|Thiruvarpu	OVc4SXlwO6mCFjbbSFeN
+Kaduthuruthy	Kaduthuruthy|Mulakulam|Muttuchira|Njeezhoor|Vadayar|Velloor|Kallara	NH0_ML3nOJzDUH3hHV2zKU8z
+Kanjirappally	Edakkunnam|Koottickal|Koovappally|Manimala|Mundakayam|Erumeli North|Erumeli South|Kanjirappally|Koruthode	5UUH_bY94DP5uSLG_eSB
+Lalam	Bharananganam|Kadanad|Lalam|Poovarany|Puliyannoor|Meenachil|Vallichira	rKrpoC3anrtNnPnsh0rJ
+Madappally	Changanassery|Madappally|Paippad|Thrikkodithanam|Vakathanam|Chethipuzha|Thottackad|Vazhappally West	SsDXaDGVY7AtZJD_YAO9
+Pallom	Ayarkunnam|Panachikkad|Puthuppally|Vijayapuram|Kurichy|Muttampalam	b0hETSQuXqU9V6aF
+Pampady	Akalakunnam|Elamgulam|Pampady|Anikkad|Chengalam East|Elikkulam|Kidangoor|Kooroppada|Manarcad|Meenadam	iagyrfcajaWW
+Uzhavoor	Kadaplamattom|Kanakkari|Kurichithanam|Manjoor|Monippally|Ramapuram|Uzhavoor|Veliyannoor|Vellilappally|Elackad|Kothanalloor|Kuravilangad	a1vHSRrgbr0OOhsNXf7viu6Fcb4ub9-pjK4e
+Vaikom	Chempu|Kulasekharamangalam|Thalayazham|Vaikom|Vechoor|Naduvile|T V Puram|Udayanapuram|Vadakkemuri	A07TBI4fEjseA0yEEGn6
+Vazhoor	Cheruvally|Chirakkadavu|Kangazha|Karukachal|Nedumkunnam|Vazhoor|Vellavoor	v0OWwkTCkmSRfJMMjONNoYVSrOH1
+#Kozhikode	75.56	11.13	0.48	0.65
+	Chevayur|Puthiyangadi|Beypore|Elathur	iPPqarRM
+Balusseri	Avitanallur|Balusseri|Kanthalad|Kinalur|Koorachundu|Kottur|Naduvannur|Sivapuram|Ulliyeri|Unnikulam|Panangad|Viyyur	iIj4j-fNrvn3okhkl9oWd-kHc1jAnLeFcKfhrUfB
+Chelannur	Chelannur|Kakkodi|Kakkur|Narikkuni|Thalakkulathur|Nanmanda	hAWVf5SZjMZ4oXXVaZWB
+Koduvally	Kattippara|Kedavur|Kizhakkoth|Kodencheri|Koodaranji|Koodathayi|Madavoor|Nellipoyil|Puthuppadi|Puthur|Thiruvambadi|Engapuzha|Koduvally|Raroth|Vavad	vKjIwycFtIWd67dd_fVM1BamrNWi_rej57is0LXa8DXD
+Kozhikode	Chelavur|Feroke|Kadalundi|Karuvanthuruthy|Kottuli|Nagaram|Olavanna|Pantheeramkavu|Ramanattukara|Kasaba|Katchery|Nellikode|Panniankara|Valayanad|Vengeri	mAPrlhE6jhAujAEJgMN0djMXkVItm5J5nDID
+Kunnamangalam	Chathamangalam|Kunnamangalam|Kuruvattur|Kuttikkattoor|Mavoor|Perumanna|Peruvayal|Poolacode|Thazhecode|Kakkad|Kodiyathur|Kumaranallur|Neeleswaram	uuRjqkRYk_TbpjNcvjNdqWKyuINAz_Rs3bS9
+Kunnummal	Kayakkodi|Kunnummal|Kuttiadi|Maruthonkara|Narippatta|Thinoor|Kavilumpara|Velom	ZK2jR01kZ1zmeryvRq3iUg5S
+Melday	Iringal|Keezhariyur|Kozhukkallur|Meppayyur|Payyoli|Thikkody|Thurayur	HjqRRwkVTvl3UInuM_nEHjiyM0nD
+Panthalayani	Atholi|Chemancheri|Chengottukavu|Moodadi|Arikkulam|Panthalayani	aoZdWMarUUcsNcik
+Perambra	Chakkittapara|Cheruvannur|Eravattur|Kayanna|Koothali|Menhaniam|Nochad|Palery|Perambra|Changaroth|Chempanoda	icr1TkrAXysTfqoJbesyanqIcEoGa0wmaeqc
+Thodannur	Ayancheri|Kottappally|Maniyur|Palayad|Thiruvallur|Villiappally	PfwzNjvkK-o9JBprOytXIzwl
+Thuneri	Chekkiad|Edacheri|Nadapuram|Purameri|Thuneri|Valayam|Vanimel|Vatakara|Vilangad|Nadakkuthazha	K750Ip2UMq2mGx2xJx5GOp6RSc5cC3uDZ8_J
+Vadakara	Azhiyur|Chorode|Eramala|Onchiam	AB3eEMxAEC2HBy0J
+#Malappuram	75.83	10.71	0.52	0.68
+	Kottakkal|Malappuram|Manjeri|Narukara|Payyanad|Perinthalmanna|Tirur|Ezhuvathiruthy|Melmuri|Panakkad|Pathaikkara|Ponnani Nagaram|Thrikandiyur	VrbYe9fPjrmmfsmuoEmNwqZJLOTL
+Areakode	Cheekkode|Kavanoor|Kizhuparamba|Kuzhimanna|Pulpatta|Urangattiri|Vettilappara|Areekode|Edavanna|Perakamanna	Tlw6c8tgVxynXWrOfTpwgOxFbOzh
+Kalikavu	Amarambalam|Chokkad|Edappatta|Kalikavu|Karuvarakundu|Vellayur|Karulai|Kerala Estate|Thuvvur	2Wwd9bwl3ajQ8qr79Gl_3vpD
+Kondotty	Chelambra|Cherukavu|Kondotty|Pallikal|Pulikkal|Vazhakkad|Vazhayur|Muthuvallur|Nediyiruppu	FKpfJrrlQtorLyoNLWrbPEyfImvv
+Kuttippuram	Edayoor|Irimbiliyam|Kattipparuthi|Kuttippuram|Marakkara|Naduvattom|Athavanad|Kalpakancheri|Kurumbathur|Melmuri	hkUggROWbgPbYfMaWyWLVKP_
+Malappuram	Anakkayam|Kodur|Morayur|Othukkungal|Ponmala|Pandalur|Pookkottur	j6jTdjcuW-n7YFdhZ4eE
+Mankada	Koottilangadi|Kuruva|Mankada|Puzhakkattiri|Vadakkangara|Moorkkanad	h0fYi1czqkdFoSZAnAc3
+Nilambur	Chungathara|Edakkara|Kurumbilangode|Moothedam|Nilambur|Vazhikkadavu|Akampadam|Pothukallu|Pullipadam	2u6u6d83zA8f696e0T1e-z_R
+Perinthalmanna	Anamangad|Angadippuram|Arakkuparamba|Keezhattur|Kuruvambalam|Melattur|Nenmini|Valambur|Aliparamba|Elamkulam|Kariavattom|Pulamanthole|Thazhekode|Vettathur	1PVftsZK8OaDz6gSpOVd2og7vBf1u5cD
+Perumpadappu	Alamcode|Marancheri|Nannamukku|Perumpadappa|Veliyankode	ZNDZR2CPYWAd
+Ponnani	Edappal|Kalady|Tavanur|Vattamkulam	V5G6VtKTSeNJXuHH
+Tanur	Cheriyamundam|Niramaruthur|Ozhur|Perumanna|Ponmundam|Tanalur|Tanur|Valavannur|Pariyapuram	PkWXICTzJcX7PXamPlXQJzWvFlZnRJW-
+Tirur	Ananthavoor|Mangalam|Purathur|Talakkad|Thirunavaya|Triprangode|Vettom	UNReLaNDLZJ7NjQ3S3PMOmMc
+Tirurangadi	Ariyallur|Moonniyur|Nannambra|Neduva|Parappanangadi|Peruvallur|Thenhippalam|Tirurangadi|Vallikkunnu	CWjIJAg6JmajEigoDmfzMinEGbnvLhdmAHmO
+Vengara	Abdu Rahiman Nagar|Kannamangalam|Thennala|Urakam|Vengara|Edarikode|Parappur	NZh3TGiZM7arYxiRSLgV
+Wandoor	Elankur|Karakunnu|Mambad|Pandikkad|Porur|Trikkalangode|Vettikkattiri|Wandoor|Chembrasseri|Thiruvali	raqkk9qyrGyawckYzJqHkGpkuhnxxqtx
+#Palakkad	76.04	10.52	0.86	0.64
+	Yakkara|Ottappalam I|Ottappalam II|Palakkad I|Palakkad II|Palakkad III|Shornur I|Shornur II	tiXQ
+Alathur	Alathur|Erimayur-I|Erimayur-II|Kannambra-I|Kannambra-II|Kavasseri-I|Kavasseri-II|Kizhakkencheri-I|Kizhakkencheri-II|Puducode|Tarur-I|Tarur-II|Vadakkancheri-I|Vadakkancheri-II	
+Attappadi	Agali|Kallamala|Kottathara|Padavayal|Pudur|Sholayur	tb6SnL1Qv_9Ko86fs8_pw71x
+Chittur	Chittur|Elappully-I|Elappully-II|Eruthempathy|Kozhinjampara|Moolathara|Ozhalapathy|Polpully|Vandithavalam|Kozhipathy|Nalleppilly|Perumatty|Thekkedesom|Vadakarapathy|Valiyavallampathy	0nR-07Xv07Xv9RVe7JV09fNc_VbtzEVG0RN5
+Kollengode	Koduvayur 1|Kollengode-I|Kollengode-II|Pattanchery|Peruvemba|Puthunagaram|Thathamangalam|Vadavannur|Koduvayur-II|Muthalamada-I|Muthalamada-II	tyQaw7JHw7JHzwM_wMR5wLQSxWQPwgML
+Kuzhalmannam	Kottayi-I|Kottayi-II|Peringottukurissi-I|Peringottukurissi-II|Kannadi-I|Kannadi-II|Kuthannur-I|Kuthannur-II|Kuzhalmannam-I|Kuzhalmannam-II|Mathur -I|Mathur -II|Thenkurissi-I|Thenkurissi-II	jlZ5jlZ5iBXliBXl
+Malampuzha	Kodumba|Pudussery Central|Pudussery West|Puthuppariyaram 1|Akathethara|Malampuzha-I|Malampuzha-II|Marutharode|Pudussery East|Puthuppariyaram-II	xqXG3gX0zLazrTcW
+Mannarkad	Kumaramputhur|Palakkayam|Payyanadam|Pottassery- I|Pottassery- II|Thachampara|Alanallur-I|Alanallur-II|Alanallur-III|Karimba -I|Karimba -II|Kottoppadam-I|Kottoppadam-II|Kottoppadam-III|Mannarkad-I|Mannarkad-II|Thachanattukara-I|Thachanattukara-II	dNuvmWsWdtxminvpinvpiwr9
+Nemmara	Ayiloor|Elavancherry|Kairady|Mangalam Dam|Nelliyampathy|Nemmara|Vallanghy|Vandazhi-I|Vandazhi-II|Melarcode|Pallassana|Thiruvazhiyad	nZFis9HcoJCWk-Aqv8BTpZHXqBHqkDFSkDFS
+Ottappalam	Chalavara|Nellaya|Vallapuzha|Vaniyamkulam- II|Vaniyamkulam-I|Ambalapara - I|Ambalapara - II|Ananganadi|Lakkidi-Perur- I|Lakkidi-Perur- II|Thrikkadeeri -I|Thrikkadeeri -II	UIfsSqjTP2fhV2aTV2aT
+Palakkad	Keralassery|Mankara|Mannur|Pirayiri|Kongad-I|Kongad-II|Mundur-I|Mundur-II|Parli-I|Parli-II	iYeiifaegTcLrKZI
+Pattambi	Koppam|Kulukkallur|Muthuthala|Pattambi|Thiruvegapura|Vilayur|Ongallur -I|Ongallur -II|Parudur	K5ibOOiXI8flKmcKGJjhLHlR
+Sreekrishnapuram	Pookkottukavu|Vellinezhi|Cherpulacherry|Kadampazhipuram-I|Kadampazhipuram-II|Karakurissi|Karimpuzha-I|Karimpuzha-II|Sreekrishnapuram -I|Sreekrishnapuram -II	aLhsWqmG
+Trithala	Anakkara|Chalissery|Kappur|Nagalassery|Pattithara|Thirumittacode -II|Thirumittacode-I|Thrithala	AqdHD4VmCAZXHcXpEVdUI_VLI_VLGpcT
+#Pathanamthitta	76.5	9.09	0.48	0.36
+	Adoor|Pathanamthitta|Thiruvalla|Kuttappuzha	e7LulxfaJ_z1
+Elanthoor	Chenneerkara|Elanthoor|Kozhenchery|Omalloor|Cherukole|Mallapuzhassery|Naranganam	eGZne8ktb2rpiocj
+Koipuram	Eraviperoor|Ezhumattoor|Thelliyoor|Ayiroor|Koipuram|Puramattam|Thottapuzhassery	Sz0Gbl7WYX2c
+Konni	Konni|Malayalapuzha|Thannithode|Vallicode-Kottayam|Aruvappulam|Iravan|Konnithazham|Mylapra|Pramadom|Vallicode	uiYarNjN4WeKqAUx
+Mallappally	Kaviyoor|Kottangal|Kunnamthanam|Mallappally|Perumpetty|Anicad|Kallooppara	O_3OfS_sO09UU8_RgR8h
+Pandlam	Aranmula|Kidangannur|Kulanada|Kurampala|Mezhuveli|Pandalam|Pandalam Thekkekara|Thumpamon	YcppZCkvW3bcZgUWYzhDXyYBd4TZceWg
+Parakode	Angadickal|Enadimangalam|Enathu|Ezhamkulam|Kalanjoor|Kodumon|Koodal|Pallickal|Peringanadu|Erathu|Kadampanadu	miUmqSIbiaAKj8Jxt0FNkLREzzIEYHJTcLJb
+Pulikeezhu	Kadapra|Nedumpuram|Niranam|Peringara|Kavumbhagom|Kuttoor	EqtJHexGA3tvFyza
+Ranni	Angadi|Athikkayam|Chethakkal|Chittar|Kollamula|Ranni|Seethathodu|Vadasserikkara|Pazhavangadi|Perunad	k63Mtw00pb8N41quy99emO0n-wqRr-sv
+#Thiruvananthapuram	76.69	8.35	0.51	0.47
+	Kazhakkoottam|Kudappanakkunnu|Nedumangad|Neyyattinkara|Pangappara|Pattom|Peroorkada|Perumpazhuthur|Pettah|Uliyazhathura|Ulloor|Vanchiyoor|Vattiyoorkavu|Attipra|Cheruvackal|Kadakampalli|Karuppur|Kawdiar|Manacadu|Muttathara|Nemom|Sasthamangalam|Thirumala|Thiruvallam|Thycaud|Varkala	XGdlh-bbnEiZsgXtbAc7fJXziyZ0v5LbeLTzdKfieFY7fHTQlgXy
+Athiyannoor	Athiyannur|Kanjiramkulam|Kottukal|Venganoor|Vizhinjam|Karumkulam	u5F3t4BXqqDSmkGclgEe
+Chirayinkeezhu	Attingal|Chirayinkeezhu|Edakkode|Kadakkavoor|Keezhattingal|Kizhuvilam|Sarkara|Vakkom|Anjuthengu|Avanavancherry|Elamba|Kunthallur|Mudakkal	PsvHLVpRUUtCSXsdMwvfPRrAMQqQJtt5
+Kilimanoor	Alamcode|Karavaram|Kilimanoor|Koduvazhannoor|Madavoor|Nagaroor|Navaikulam|Pulimath|Vellalloor|Kudavoor|Pallickal|Pazhayakunnummel	QFy6Pk21Qx6OVt04Qb-3TC1WMY7JY11NTM35
+Nedumangad	Anad|Aruvikkara|Karakulam|Panavoor|Vattappara|Theakada|Vembayam	mBq7iNdGmodrk6q3gtg5
+Nemom	Balaramapuram|Kalliyoor|Malayinkeezhu|Pallichal|Vilappil|Vilavoorkkal|Maranalloor	s1K8ohLErlTGouOZr6XcprWE
+Parassala	Chenkal|Parassala|Parasuvaikkal|Poovar|Thirupuram|Karode|Kulathoor	zaCX6OD74NCBwBA3wnBe
+Perumkadavila	Amboori|Anavoor|Keezharoor|Kunnathukal|Ottasekharamangalam|Perumkadavila|Vazhichal|Vellarada|Kallikkad|Kollayil	-7U04hL-6pXE35RQ2BLR_WOJ76Tw_RNo
+Pothencode	Andoorkonam|Azhoor|Iroopara|Kadinamkulam|Melthonnakkal|Menamkulam|Pallippuram|Veiloor|Keezhthonnakkal	XgidNroDcOjDPjjlTOoiUyd0U1hQaqig
+Vamanapuram	Kallara|Kurupuzha|Manikkal|Palode|Pangode|Peringamala|Thennoor|Vamanapuram|Koliyakode|Nellanad|Pullampara	fJ23qQqIdLq1qXyLip4ksizWvSv9Y6yL
+Varkala	Ayiroor|Chemmaruthy|Cherunniyoor|Edava|Manamboor|Ottoor|Vettoor	Ee4_H15HIazZAu4bNFznJ42wE2xy
+Vellanad	Aryanad|Kulathummal|Perumkulam|Vellanad|Vithura|Mannoorkara|Tholicode|Uzhamalackal|Veeranakavu	yMgKxHVbw-VJv0fav_sI
+#Thrissur	75.99	10.14	0.45	0.62
+	Aranattukara|Arthat|Chiyyaram|Enkakkad|Guruvayur|Iringaprom|Kunnamkulam|Lokamaleswaram|Madayikonam|Methala|Minalur|Ollukkara|Ollur|Parlikad|Peringandoor|Peringavu|Pookode|Porathissery|Pullazhi|Pullut|Thaikkad|Thrissur|Viyyur|Wadakkanchery|Anjur|Ayyanthole|Chavakkad|Chembookkavu|Edakkunni|Kanimangalam|Koorkkanchery|Kumaranellur|Manathala|Mundathikode|Nettissery|Perakam|Poonkunnam|Puthuruthy|Vilvattom	dPmaI6x-h8kXl01bHRu5I5wiK80ScxIvheX5dLJkg6yDl0oZimhuhpzNdsyBgjpzHfx6eFYZYdnRfEKwKHungPm4hpqokf1t
+Anthikkad	Anthicad|Chazhoor|Eravu|Karamuck|Kizhakkummuri|Kizhuppillikkara|Kurumpilavu|Manakkody|Manalur|Padiyam|Parakkad|Thanniyam|Vadakkummuri|Veluthur|Alappad|Inchamudi|Pullu	Ssg3V7eZUmkGQRjhTFhSVbafZWb-ZjjrQGkUQEgRXVlNUYcjXWcqX7kd
+Chalakkudy	Kizhakkummuri|Kuttichira|Melur|Muringur Vadakkummuri|Pariyaram|Potta|Athirappally|East Chalakkudy|Elanjipra|Kallur Vadakkummuri|Kodassery|Muringoor Thekkmmuri|Perambra|West Chalakkudy	2rLe98Tr07PtxjPY2SSixUSp
+Chavakkad	Edakkazhiyur|Kadappuram|Kadikkad|Orumanayur|Punnayur|Punnayurkulam|Vadakkekad|Vylathur	A5xmFSpTFVsAGGrlBTxPAv02DK1rDqzh
+Cherpu	Avinissery|Cherpu|Chevvoor|Kodannur|Oorakam|Palissery|Paralam|Vallachira|Venginissery|Arattupuzha|Pallippuram	iIiDfTeqfxg6bUhdciddkDhCdCg7huezdMhf
+Chowannur	Akathiyoor|Aloor|Chemmanthatta|Chiramanangad|Chiranellur|Choondal|Chowwannur|Eranellur|Eyyal|Kadavallur|Kandanassery|Kanipayyur|Karikkad|Kiralur|Pazhanji|Perumpilavu|Thayyur|Vellarakkad|Vellattanjur|Velur|Kadangode|Kattakampal|Mangad|Porkulam	Oy3yQwvtQp0RSK40Vay0PVyKNd1VTcxJRm2CLW7VOdxGMhzZM-5RYyxTIr4gOg5qY212TW3pWY1dZvzr
+Irinjalakkuda	Anandapuram|Irinjalakuda|Karalam|Kattur|Manavalassery|Muriyad|Nellayi|Parappukkara|Pullur|Thottippal	mvZEfdU5cBbOZJYEZ8W2mUXIp7aMnsayikU9jKbe
+Kodakara	Amballur|Chengallur|Kallur|Kodakara|Mattathur|Mupliyam|Nandipulam|Nenmenikkara|Trikkur|Varandarappilly|Vellikulangara|Thoravu	nTeNs6bXoEe8riW6zOX9yRa0wFbNlkeKoThLw3dO7uW8
+Mala	Alur|Annallur|Kakkulissery|Kallettumkara|Kuruvilassery|Madathumpady|Poyya|Thazhekkad|Vadakkumbhagom|Vadama|Alathur|Kallur Thekkummuri|Pallippuram|Thirumukkulam	qlTMp1PlqUIWnjVDpJIXoNGojgHppLTL8sAMnVNJ
+Mathilakam	Ala|Azhikode|Chendrappini|Edathiruthy|Edavilangu|Eriyad|Kaipamangalam|Koolimuttam|Panangad|Pappinivattom|Perinjanam|Padinjare Vemballur	b1LuZHGWTqWPT3Y_ZvKWXuItVOUIUtPGaRNtX8P3XSSf
+Mullassery	Annakara|Brahmakulam|Elavally|Irimbranallur|Kundazhiyur|Mullassery|Pavaratty|Venkitangu|Venmanad	RQrYLRtkL3slPvmAMfmgNlogKLr5ORnrI1qR
+Ollukkara	Kainoor|Kozhukkully|Kurichikkara|Madakkathara|Mannamangalam|Marathakkara|Mulayam|Pananchery|Puthur|Vellanikkara|Nadathara|Peechi	ozlMpIngl0sjmPsBx6kolHiwqrnfzqqdqDkDlcqS
+Pazhayannur	Chelakkara|Cheruthuruthi|Elanad|Kaniyarkode|Killimangalam|Kondazhy|Kurumala|Mayannur|Nedumpura|Painkulam|Panjal|Pazhayannur|Thonnurkara|Vadakkethara|Venganellur|Vennur|Chelakode|Pampady|Pangarappilly|Pulakode|Thiruvilwamala	yU5Eod-h5jyT_H-WuQ7y656qxG3h38_FnB9LsT-ms07c-w4Evo5W9v4r0I7f5d0m
+Puzhakkal	Adat|Anjur|Avanur|Chalakkal|Chittilappilly|Choolissery|Edakkalathur|Kaiparamba|Killannur|Kuttoor|Peramangalam|Pottore|Puranattukara|Puzhakkal|Thangalur|Tholur|Velappaya|Kolazhy	VyphXZunZVvzSNrWXIr8c4uHS8uxVMwVgbvZd1rNYts4eOtUXsp1asqBblxLgDt6fMvI
+Thalikkulam	Engandiyur|Nattika|Talikkulam|Vadanappally|Valappad	KOlbPYdiNFeVNBh2Rjax
+Vellangallur	Edathirinji|Poomangalam|Thekkumkara|Vadakkumkara|Vellookkara|Kaduppassery|Karumathra|Kottanellur|Padiyur|Puthenchira|Vallivattom	axToc2RrfvOpgjQ8gJS6
+Wadakkanchery	Attoor|Chittanda|Desamangalam|Kariyannur|Karumathara|Kottappuram|Manalithara|Mullurkara|Nelluwaya|Pallur|Pilakkad|Thalassery|Thichur|Varavoor|Viruppakka|Arangottukara|Kanjirakode|Thekkumkara	qc55ch4Zib_dW43qn50pcW34pozLmS5qa58yiZ_5cU8fgX-sbI7kgF8kp2zs
+#Wayanad	75.85	11.56	0.5	0.35
+Kalpetta	Chundale|Kalpetta|Kavumannam|Kottathara|Kuppadithara|Muttil South|Pozhuthana|Vengappally|Achooranam|Kottappadi|Kunnathidavaka|Muppainad|Muttil North|Padinharethara|Thariyode|Thrikkaipatta|Vellarimala	aqCgd4I6USOVYhTNT5YRgpNTViFAZDJR
+Mananthavady	Mananthavady|Nalloornad|Payyampally|Periya|Thirunelly|Thrissilery|Valat|Vellamunda|Edavaka|Kanjirangad|Porunnanore|Thavinhal|Thondernad	TssaUkg6aVtxA5ygTL_uX10TF4qLLTfj
+Panamaram	Irulam|Kaniambetta|Nadavayal|Padichira|Panamaram|Poothadi|Pulpalli|Anchukunnu|Cherukottur	s6i1diYridhGqGzIckgqjEc5ofqd
+Sulthan Bathery	Ambalavayal|Cheeral|Krishnagiri|Kuppadi|Noolpuzha|Purakkadi|Sulthanbathery|Thomattuchal|Kidanganad|Nenmeni	uOKq7LIzrzSS1_WU_TH6n4V30DSuvWBm

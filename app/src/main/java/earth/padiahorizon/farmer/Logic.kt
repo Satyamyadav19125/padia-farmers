@@ -2,10 +2,6 @@ package earth.padiahorizon.farmer
 
 import kotlin.math.abs
 
-/** Hindi first, English with one tap. */
-var hindi = false
-fun w(en: String, hi: String) = if (hindi) hi else en
-
 /** Example rules. The real ones come from the developer's rulebook and the farmer's contract. */
 object Rule {
     const val SOIL = 15      // the ruler stands on the bottom of the pipe, so the soil is at 15 cm

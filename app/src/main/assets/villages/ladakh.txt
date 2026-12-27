@@ -1,0 +1,65 @@
+#Kargil	76.09	34.36	0.31	0.25
+Barsoo		
+Bhimbat		
+Drass		
+Gm Pora (Trespone)		
+Kargil	Hardass|Minjee|Poyen|Safi|Shilikchey|Batambis|Choskore|Chuliskamboo|Drelong (Latoo)|Kaksar|Karkit	By-0CEg1IDzyJgAxHi5l
+Karsha		
+Lotsum	Darket|Karit|Kukstay|Lochum|Skamboo|Tacha|Numunchey	nVVzz6qdlwnchVdRfBZ7tziS
+Lungnak		
+Pashkum	Pashkum	
+Sankoo		
+Shaker Chaktan	Chiktan|Hagnis|Lamsoo Sandoo|Samrah|Sanjak|Shakar|Stakchey|Youkma Kharboo	
+Shargol	Karamba|Khachey|Mulbekh|Wakha|Phoo|Shergole|Tingdoo	hUGsi2HM5GE2-_D2
+Soudh	Apatee|Barchey|Lalung|Tumail|Yourbaltak|Akchamal|Chulichan|Silmoo	ZM1ac924q87GXmzjWP3f
+Taisuru		
+Zansker		
+#Sham	76.56	34.22	0.66	0.23
+Khaltsi	Kanji|Khaltse|Leido|Nurla|Takmachik|Temisgam|Tia|Lamayouro|Skinlingyong	EaDTfDcRLy-8o8W2TntKpfc-nyi2
+Nimoo	Likir	_KTv
+Saspol	Alchi|Saspochey|Suspol|Giramangu|Hemishok Pachan|Tarhipti	7eA16MZG6fHQ
+Shaker Chaktan	Bodhkharboo|Kukshow|Haniskote	A3gvGL_g
+Singay Lalok Wanla	Wanla|Fotoksar	aOH5
+Soudh	Darchiks|Garkone	
+Sukerbachan	Dah|Damkhar|Hanoo|Skur Buchan	
+#Changthang	77.5	32.66	1.5	1.38
+Durbuk	Chushul|Shachukul|Tangtse|Durbuk|Kargyam|Man Pangong|Phulaks	xBrqZ89ocl_v
+Nyoma	Anlay|Mood|Nyoma|Demjok|Kuyul	_8GFy-ZMxEZR
+Rong	Chumathang|Kerey|Skitmang|Tarchit|Teri|Tukla|Hemya|Kumgyam|Liktse	j3gbatl1g_hjSvwOW5p6UuyY
+Rupsho	Chumoor|Kharnak|Karzok|Samad Rakchan	uwAZARna
+#Nubra	76.79	34.4	0.92	0.55
+Bhinmal		
+Deskit	Diskit|Hunder Dok|Khalsar|Khardong|Lakjung|Largyab|Skampuk|Skuru|Udmaru|Digger|Hunder|Hunderi|Khema Khungru|Partapur|Tangyar|Terchey|Waris Fastan	1SRSroMJ_cKo8PAF5gVzXEZWs0aKi6fphJjm
+Panamic	Khemi|Panamik|Chamshan Charasa|Kubed|Sumoor|Tiger	sP_b0IsK
+Turtuk	Bogdang|Chulungkha|Thang|Turtuk Farol|Turtuk Yul|Tyakshi	Rbu6KIxOAm9E
+#Zanskar	76.56	33.06	0.67	0.65
+Karsha	Abran|Ating|Karsha|Rantaksha|Tungri|Aksho|Hemiling|Langmi Riging|Phay|Ramilskyagam|Techakhasar	AO_EScxAgyt5TQxtVvu4
+Lungnak	Kargyak|Pipcha|Testa|Chah|Icher|Raru Money|Shunshday	_rAWjtg15_Lp
+Taisuru	Rangdom	
+Zansker	Padum|Rukruk|Salapi Gyapak|Sani|Zangla|Thungday Khumi|Uptipipiting	emnXeHqobtqeYEryog6h
+#Drass	75.63	34.41	0.37	0.14
+Bhimbat	Chowkiyal|Gindiyal|Kharboo|Shimsha|Thasgam|Bhimbat|Jasgound|Throungos|Youlboo	jQH_ccK_-58W5bqn0geT
+Drass	Goshan|Holiyal|Muradbagh|Mushkoo|Pandrass|Batokol|Haripora|Matayeen|Rambirpur (Drass)|Trongion	T7LKNXJvRJKWG2MPAdA1
+#Sankoo	75.87	34.11	0.29	0.32
+Barsoo	Barsoo|Bartoo|Khandi|Shargandi|Itcho|Karchey Khar	mOeI6EWlsxZg-jVU
+Gm Pora (Trespone)	Kanoor|Saliskote|Tambis|Trespone|Gound Mangalpore	oa-Lfy7vnB7tnH-L
+Sankoo	Faroona|Lankarchey|Sangrah|Stakpa|Umba|Nagmakusar|Thangdumbur|Thasgam Thuina	Wu1lUIqOWPWqLVm0BLrp
+Taisuru	Kargee|Karpokhar|Namsuru|Panikhar|Purtikchey|Taisuru|Achambore|Choskore|Gailing|Khawos|Khochik|Parkachik|Printee|Tangole|Thulus Pursa|Youljok	SaFZWPbnU1ExQ-BqNWSpSuCa
+#Leh Ladakh	77.27	33.65	0.66	0.63
+	Gompa Gangless|Leh Khas|Sankar Yourtung|Skara	
+Chuchot	Chuchot Gongma|Chuchot Shama|Chuchot Yokma|Matho|Stakna|Stok	krnXiJp1gIrqi5jInqkKbCql
+Deskit		
+Durbuk		
+Khaltsi		
+Kharu	Changa|Chemrey|Gia|Igoo|Kharoo|Matselang|Meroo|Phuktse|Sakti|Shang|Shara|Upshi|Hamis|Langokor|Sharnose	sAdNyzfks_AW0iaMwBdvtUZqvKJP_HSU0Wh8ppVT8WNm1bRE
+Leh	Choglamsar|Phey|Saboo|Spituk|Fiang	eXuwTJw6jIwpZdv8
+Nimoo	Basgo|Ney|Nimoo|Rumbak|Taru|Umla|Chiling Sumda|Sku Markha	AP6gCq_YGK3fPqpGPc4NMy7s
+Nyoma		
+Panamic		
+Rong		
+Rupsho		
+Saspol		
+Singay Lalok Wanla	Dipling|Lingshet|Youl Chung	
+Sukerbachan		
+Thiksay	Nang|Rambir Por|Shey|Thiksey	ttoNnjmejxqymao8
+Turtuk		

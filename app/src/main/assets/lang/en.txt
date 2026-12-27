@@ -1,0 +1,387 @@
+Take photo
+Help
+Home
+Choose your language
+Baseline survey
+AWD training
+Welcome
+Hello {0}
+Farm ID
+Your field cannot join now
+Closed
+Complete
+Opens after step {0}
+You did not agree
+{0} of {1} complete
+Continue
+Fill in after the harvest
+Start here
+Open
+Your field cannot join the project now.
+If an answer is wrong, open the pre-enrollment and change it.
+Please complete step {0} first.
+Another farmer
+Open the app for another farmer?
+Your answers stay on this phone. Write your mobile number in step 1 to open them again.
+Yes
+No, go back
+The training needs internet. Please switch it on and try again.
+Try again
+There are 7 steps. Do them one after the other, from top to bottom. The step with the green light is next. A green tick means it is complete.
+Your next step is: {0}.
+The baseline survey has three parts. Do them one after the other.
+Here you see your answers. You can change them.
+Hold the phone still. Everything must be inside the picture.
+This is the AWD training. Move the page up and read each part. Then you can answer the questions of the quiz.
+Close
+Listen
+OK
+Listen to this page
+Opens after the part above
+You can leave answers empty
+{0} questions left
+Please complete the part above first.
+Choose a year.
+Choose a season.
+Go on
+Not answered
+No
+{0} acres
+{0} kg per acre
+Saved
+Signed
+Farm ID: {0}
+Your answers are saved on this phone.
+Change the answers
+Mobile number
+Page {0} of {1}
+Submit
+Next
+I do not know yet
+Name
+Village
+acres
+All of these years
+I agree to all points
+From {0} acres: {1} quintal
+Choose
+Choose the date
+Your name in this language. Correct it if it is wrong.
+Write the name
+Same as {0}
+Remove {0}
+How many acres?
+Which variety?
+Choose the crop
+Add another crop
+Search
+Other: write the name
+Total: {0} kg for one acre
+For {0} acres: {1} kg
+How many bags for one acre?
+How many kg is one bag?
+Choose the state first.
+Choose the district first.
+Your place is saved.
+Please check the answers below. You can change them.
+Finding your place…
+Stand under the open sky.
+Your place was not found. Fill in the answers below.
+Use my location
+Find my place again
+Which of these is your village?
+{0} km
+If it is not here, choose it below.
+Walk along the edge of the field, once around.
+Tap each corner of your field on the map.
+Your field: {0} acres
+You are back at the start. Your field is marked.
+I have walked around the field
+Undo
+Clear
+Show where I am
+Walk around the field instead
+Closer
+Farther
+Take it again
+Remove
+Hide the first 8 numbers of the Aadhaar card. Move your finger over them. Only the last 4 numbers may be seen.
+Save photo
+First move your finger over the first 8 numbers.
+The photo was not saved. Try again.
+Sign again
+Sign in the box with your finger.
+First finish the walk around the field.
+Please look at the red lines.
+Change the answer
+Yes, it is right
+Welcome back, {0}. All your answers are here.
+Some answers are missing. Please fill them in.
+This is your farm ID
+All your answers belong to this farm ID.
+You did not agree, so we stop here. You can change this answer later.
+{0}: complete. Your answers are saved on this phone.
+Choose a year. Then tell us the crops of each season: Kharif, Rabi and Zaid.
+Choose a season and tell us which crops you grew.
+Then press the green button.
+You can choose: {0}.
+Kharif {0}
+Rabi {0}
+Zaid {0}
+June to October
+November to April
+March to June
+Other
+I don’t know
+No crop
+Paddy
+Basmati paddy
+Maize
+Pulses
+Vegetables
+Fodder
+Cotton
+Sugarcane
+Soybean
+Groundnut
+Wheat
+Mustard
+Potato
+Gram
+Hybrid
+Local variety
+Bt hybrid
+Green gram (moong)
+Black gram (urad)
+Pigeon pea (arhar)
+Lentil (masoor)
+Tomato
+Onion
+Chilli
+Brinjal
+Okra
+Cauliflower
+Peas
+Berseem
+Sorghum (jowar)
+Pearl millet (bajra)
+Oats
+Urea
+DAP
+Single super phosphate (SSP)
+Potash (MOP)
+Zinc
+Gypsum
+Aadhaar card
+Farmer ID (AgriStack)
+Voter card
+Kisan Credit Card
+Ration card
+Driving licence
+PAN card
+quintal per acre
+kg per acre
+tonnes per acre
+Is this right?
+Jamabandi (Fard)
+Khatauni
+Khasra Girdawari
+7/12 extract (Satbara)
+RTC (Pahani)
+Patta or Chitta
+Khatian (Record of Rights)
+Adangal or 1-B
+Registry (sale deed)
+Write the full name.
+Write the acres of each crop.
+All crops together are {0} acres, but your land is {1} acres.
+Choose each fertiliser that you gave to this crop.
+No fertiliser
+Write the number of bags and the weight of one bag.
+{0}: this is too much for one acre. Please correct it.
+{0}: this is more than usual for one acre.
+Yield means: how much you harvest from one acre. 1 quintal is 100 kg. An estimate is enough.
+This is too much. Please correct it.
+Usually it is 8 to 35 quintal per acre.
+Choose the date.
+This date is in the future.
+This date must be later than the date before it.
+This date is unusual for {0}.
+10 numbers
+Write a mobile number with 10 numbers. It starts with 6, 7, 8 or 9.
+Your full name
+As on your ID card
+Where are you now?
+Press the button. Your state, district and village are filled in. You can change them.
+State
+District
+Block
+Your details
+On how many acres do you grow paddy?
+Where does the water for your paddy come from?
+You can choose more than one.
+In which years did you grow paddy here?
+In none of them
+What was on this land 10 years ago?
+Is this land already in another carbon project?
+Have you done AWD on this land before?
+AWD means: the field dries a little before you give water again.
+How do you plant your paddy?
+Which ID card do you have?
+Last 4 numbers or letters of the ID card
+Do not write the full number.
+Write only the last 4 numbers or letters.
+Photo of the ID card
+Details of the farmer
+Who is answering?
+I am the farmer
+Family member
+Farm manager
+Name of the person who is answering
+Mobile number of this person
+About the AWD project
+Did you understand this?
+Please press Listen and hear it again before you sign.
+How many acres do you want to put in the project?
+Write a number above 0.
+You said that you grow paddy on {0} acres. This is more.
+Your consent
+Do you agree?
+Why do you not agree?
+I do not want to join
+I will ask my family first
+I do not want to share my details
+I need more information
+An independent auditor checks the project. May the auditor see the records of your farm?
+Without this permission the farm cannot join the project.
+Read each point and tick it
+I will do AWD on this farm
+AWD pipes may be put in my field
+The team may visit, measure and take photos
+I will take the AWD training
+The carbon credits of this land go to the project
+This land will not join another carbon project
+Tick all points. Without them the farm cannot join.
+The agreement
+Your signature
+Are you a man or a woman?
+Man
+Woman
+How old are you?
+The age must be from 18 to 100.
+Name on the bank account
+The project money comes to this account.
+Bank account number
+Write only the numbers of the account.
+IFSC code
+It is in the passbook, for example SBIN0001234.
+An IFSC code has 11 letters and numbers. The fifth is 0.
+Photo of the passbook
+How many acres is this land in all?
+In the project: {0} acres
+This is less than the land you put in the project.
+Mark your field
+Mark the project land on the map, or walk around it.
+Mark all corners of the field.
+The lines cross. Mark the corners one after the other, around the field.
+On the map the field is {0} acres. You wrote {1} acres.
+Whose land is it?
+My own land
+Family land, in another name
+Rented or shared land
+Some my own, some rented
+Name of the land owner
+Mobile number of the land owner
+Will you farm this land for the whole season?
+The project needs the same farmer for the whole season.
+Who gets the project money?
+Me
+The land owner
+Both of us
+Letter of the land owner (NOC)
+Does the land owner agree?
+I have not asked yet
+The farm can join only when the land owner agrees.
+Signature of the land owner
+Name of the land record
+Choose it from the list. If it is not there, choose Other and write it.
+Number of the land record
+Khasra, khata, khewat or plot number
+Whose name is on the land record?
+Photo of the land record
+{0}: which crops did you grow?
+Choose the crop, then its acres and its variety. You can add more than one crop.
+When did you sow?
+When did you transplant?
+When did you harvest?
+What was the yield of {0} from one acre?
+Which fertilisers did you use?
+{0}: which crops will you grow?
+Fill in only what you know today. You can leave everything empty.
+When will you transplant?
+When will you sow?
+Which fertilisers will you use?
+When will it flower?
+When will you harvest?
+What yield of {0} do you expect from one acre?
+Fill this in after the harvest. What you planned is already here. Change it if it was different.
+When did it flower?
+Registration
+Pre-enrollment
+Project KYC
+Farmer and Farm KYC
+Crops of the last 5 years
+Last year
+Coming year
+End of season survey
+Please answer this.
+Write the name.
+Write a number.
+Cover the first 8 numbers and save the photo.
+Your field gets only rain water. AWD needs a pump or a canal.
+No paddy was grown here in the last three years.
+This land was forest or wetland 10 years ago.
+This land is already in another carbon project.
+AWD is already done on this land.
+You are joining an AWD project. AWD means: the paddy field dries a little before you give water again.
+This saves water. It also reduces methane, a gas that warms the earth.
+The saved gas is measured and checked. It can then be sold as carbon credits, and you get a part of the money.
+The amount of money is not fixed. It is paid only after the check and the sale.
+We ask about you, your farm and your crops, and we mark your field on a map.
+During the season our team visits the field and measures the water.
+We use this information only for the project. Your name and your ID are kept private.
+The programme is completely voluntary.
+This agreement is between you and ____________ (project developer).
+1. I join by my own choice and do AWD on the land in this form.
+2. AWD pipes, visits, measuring and photos are allowed on this land.
+3. The carbon credits of this land go to the project developer. The land joins no other carbon project.
+4. The project developer gives training and help, and pays me the agreed part of the money.
+5. What I have written here is true.
+I own this land. This land may join the AWD project.
+AWD pipes and visits of the team are allowed on it.
+The project money is paid as written in this form. I will not ask for anything more.
+Pump
+Canal
+Rain
+Field
+Forest
+Wetland
+By hand
+By machine
+Direct seeding
+The app needs the camera to take the photo. Allow the camera in your phone’s settings.
+Put the card inside the frame
+Show the whole paper
+The camera didn’t open. Close other apps that use it, then try again.
+Less
+More
+Location is not allowed
+The app needs it to save the place of your field.
+Allow location
+Location is off
+Turn it on, then come back here.
+Turn on location
+This phone has no voice for this language. It can be added in the phone’s settings.
+Add a voice
+Back
+Your photo

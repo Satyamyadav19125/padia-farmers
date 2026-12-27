@@ -1,0 +1,779 @@
+andaman_and_nicobar_islands	South Andamans	92.24	11.55	0.5	0.24
+andaman_and_nicobar_islands	Nicobars	92.71	7.96	0.87	1.28
+andhra_pradesh	Ananthapuramu	76.78	14.25	1.36	0.97
+andhra_pradesh	Chittoor	78.2	12.64	1.57	1.07
+andhra_pradesh	Y.S.R. Kadapa	78	13.91	1.23	1.28
+andhra_pradesh	East Godavari	81.35	16.69	0.72	0.62
+andhra_pradesh	Guntur	80.14	16.01	0.65	0.56
+andhra_pradesh	Krishna	80.66	15.83	0.84	0.85
+andhra_pradesh	Kurnool	76.97	15.14	1.28	0.82
+andhra_pradesh	Sri Potti Sriramulu Nellore	79.11	13.99	1.06	1.11
+andhra_pradesh	Prakasam	79.32	14.99	0.9	1.15
+andhra_pradesh	Srikakulam	83.59	18.09	1.14	1.07
+andhra_pradesh	Visakhapatnam	83.14	17.65	0.36	0.4
+andhra_pradesh	Vizianagaram	83.02	17.85	0.81	0.82
+andhra_pradesh	West Godavari	81.34	16.36	0.52	0.59
+andhra_pradesh	Parvathipuram Manyam	83.03	18.34	0.86	0.79
+andhra_pradesh	Anakapalli	82.35	17.27	0.82	0.81
+andhra_pradesh	Alluri Sitharama Raju	82	17.58	1.26	0.96
+andhra_pradesh	Kakinada	81.96	16.72	0.63	0.79
+andhra_pradesh	Dr. B.R. Ambedkar Konaseema	81.71	16.33	0.56	0.58
+andhra_pradesh	Eluru	80.72	16.39	0.93	1.23
+andhra_pradesh	Ntr	80.02	16.49	0.82	0.65
+andhra_pradesh	Bapatla	80.04	15.64	0.85	0.6
+andhra_pradesh	Palnadu	79.29	15.87	1.13	0.86
+andhra_pradesh	Tirupati	79.03	13.33	1.14	1.01
+andhra_pradesh	Annamayya	78.1	13.15	0.88	1.15
+andhra_pradesh	Sri Sathya Sai	76.94	13.69	1.5	0.94
+andhra_pradesh	Nandyal	77.69	14.93	1.03	1.07
+andhra_pradesh	Markapuram	78.82	15.04	0.94	1.22
+andhra_pradesh	Polavaram	80.9	17.25	1.42	0.72
+arunachal_pradesh	Changlang	95.62	26.98	1.39	0.6
+arunachal_pradesh	Dibang Valley	95.55	28.4	0.61	0.6
+arunachal_pradesh	East Kameng	92.82	27.22	0.39	0.57
+arunachal_pradesh	East Siang	95.12	27.83	0.42	0.38
+arunachal_pradesh	Kurung Kumey	93.04	27.67	0.58	0.49
+arunachal_pradesh	Lohit	95.87	27.57	0.54	0.47
+arunachal_pradesh	Lower Dibang Valley	95.51	27.83	0.59	0.58
+arunachal_pradesh	Lower Subansiri	93.79	27.49	0.11	0.15
+arunachal_pradesh	Papum Pare	93.28	26.92	0.83	0.62
+arunachal_pradesh	Tawang	91.64	27.48	0.36	0.26
+arunachal_pradesh	Tirap	95.38	26.85	0.29	0.4
+arunachal_pradesh	Upper Siang	94.75	28.18	0.53	0.96
+arunachal_pradesh	Upper Subansiri	93.2	27.84	1.32	0.6
+arunachal_pradesh	West Kameng	92.06	26.91	0.73	0.57
+arunachal_pradesh	West Siang	94.45	28.02	0.41	0.36
+arunachal_pradesh	Anjaw	96.39	27.82	0.66	0.51
+arunachal_pradesh	Longding	95.17	26.67	0.29	0.43
+arunachal_pradesh	Kra Daadi	93.53	27.63	0.41	0.58
+arunachal_pradesh	Namsai	95.77	27.54	0.5	0.31
+arunachal_pradesh	Siang	94.58	28.1	0.59	0.56
+arunachal_pradesh	Kamle	93.9	27.47	0.41	0.52
+arunachal_pradesh	Lower Siang	94.31	27.54	0.77	0.46
+arunachal_pradesh	Pakke Kessang	92.97	26.91	0.33	0.44
+arunachal_pradesh	Leparada	94.51	27.84	0.36	0.21
+arunachal_pradesh	Shi Yomi	94.06	28.49	0.5	0.36
+arunachal_pradesh	Keyi Panyor	93.59	27.32	0.24	0.3
+arunachal_pradesh	Bichom	92.44	27.28	0.45	0.41
+assam	Barpeta	90.67	26.1	0.6	0.47
+assam	Bongaigaon	90.41	26.17	0.45	0.36
+assam	Cachar	92.42	24.46	0.8	0.57
+assam	Darrang	91.76	26.23	0.46	0.43
+assam	Dhemaji	94.29	27.28	1.07	0.59
+assam	Dhubri	89.71	25.81	0.77	0.57
+assam	Dibrugarh	94.74	27.1	0.73	0.5
+assam	Goalpara	90.12	25.9	0.97	0.56
+assam	Golaghat	93.34	25.86	0.9	0.97
+assam	Hailakandi	92.45	24.21	0.22	0.64
+assam	Jorhat	94	26.4	0.51	0.54
+assam	Kamrup	91	25.75	0.81	0.74
+assam	Karbi Anglong	92.89	25.68	0.98	0.92
+assam	Sribhumi	92.22	24.25	0.36	0.67
+assam	Kokrajhar	89.82	26.03	0.61	0.64
+assam	Lakhimpur	93.71	26.84	0.84	0.61
+assam	Marigaon	91.97	26.06	0.62	0.41
+assam	Nagaon	92.42	26.04	0.84	0.58
+assam	Nalbari	91.23	26.18	0.35	0.39
+assam	Dima Hasao	92.57	25	0.88	0.82
+assam	Sivasagar	94.42	26.77	0.5	0.49
+assam	Sonitpur	92.33	26.53	0.76	0.41
+assam	Tinsukia	94.54	26.89	1.44	1.08
+assam	Chirang	90.36	26.44	0.5	0.37
+assam	Baksa	90.91	26.44	0.59	0.35
+assam	Udalguri	91.69	26.51	0.71	0.38
+assam	Kamrup Metro	91.55	25.96	0.62	0.29
+assam	Biswanath	92.98	26.65	0.8	0.34
+assam	Majuli	94	26.84	0.49	0.29
+assam	South Salmara Mancachar	89.84	25.48	0.15	0.31
+assam	Charaideo	94.79	26.93	0.57	0.27
+assam	Hojai	92.74	25.72	0.49	0.42
+assam	West Karbi Anglong	92.15	25.6	0.87	0.56
+assam	Bajali	91.04	26.41	0.22	0.18
+assam	Tamulpur	91.48	26.45	0.3	0.34
+bihar	Araria	87.06	25.94	0.64	0.64
+bihar	Aurangabad	84.03	24.5	0.72	0.61
+bihar	Banka	86.55	24.57	0.62	0.59
+bihar	Begusarai	85.69	25.27	0.76	0.53
+bihar	Bhagalpur	86.6	25.06	0.93	0.54
+bihar	Bhojpur	84.28	25.11	0.54	0.62
+bihar	Buxar	83.78	25.2	0.62	0.52
+bihar	Darbhanga	85.68	25.72	0.99	0.72
+bihar	Gaya	84.3	24.31	1.24	1.15
+bihar	Gopalganj	83.91	26.2	0.97	0.44
+bihar	Jamui	85.82	24.54	0.74	0.51
+bihar	Jehanabad	84.76	24.71	0.44	0.6
+bihar	Kaimur (Bhabua)	83.32	24.55	0.53	0.85
+bihar	Katihar	87.23	25.24	0.84	0.64
+bihar	Khagaria	86.29	25.28	0.56	0.45
+bihar	Kishanganj	87.63	26.04	0.65	0.52
+bihar	Lakhisarai	85.93	24.98	0.45	0.33
+bihar	Madhepura	86.63	25.48	0.48	0.64
+bihar	Madhubani	85.76	26.06	0.93	0.6
+bihar	Munger	86.33	24.95	0.4	0.47
+bihar	Muzaffarpur	84.86	25.9	0.88	0.47
+bihar	Nalanda	85.15	24.99	0.7	0.45
+bihar	Nawada	85.27	24.52	0.68	0.59
+bihar	Pashchim Champaran	83.88	26.61	0.87	0.81
+bihar	Patna	84.69	25.16	1.35	0.69
+bihar	Purbi Champaran	84.41	26.3	0.88	0.85
+bihar	Purnia	87	25.46	0.87	0.65
+bihar	Rohtas	83.66	24.51	0.77	0.87
+bihar	Saharsa	86.32	25.6	0.55	0.48
+bihar	Samastipur	85.53	25.53	0.86	0.55
+bihar	Saran	84.42	25.67	0.77	0.55
+bihar	Sheikhpura	85.6	24.99	0.42	0.3
+bihar	Sheohar	85.19	26.34	0.21	0.32
+bihar	Sitamarhi	85.23	26.28	0.58	0.59
+bihar	Siwan	84.01	25.89	0.77	0.49
+bihar	Supaul	86.4	26.01	0.76	0.55
+bihar	Vaishali	85	25.51	0.65	0.5
+bihar	Arwal	84.46	25.05	0.45	0.24
+chhattisgarh	Bastar	81.36	18.56	0.86	0.96
+chhattisgarh	Bilaspur	81.74	21.71	0.72	0.87
+chhattisgarh	Dakshin Bastar Dantewada	81.13	18.41	0.63	0.8
+chhattisgarh	Dhamtari	81.41	20.05	0.76	1
+chhattisgarh	Durg	81.16	20.85	0.46	0.69
+chhattisgarh	Janjgir-Champa	82.31	21.66	0.53	0.6
+chhattisgarh	Jashpur	83.38	22.34	1.01	0.89
+chhattisgarh	Uttar Bastar Kanker	80.41	19.74	1.38	0.81
+chhattisgarh	Kabeerdham	80.84	21.62	0.76	0.88
+chhattisgarh	Korba	82.16	22.04	0.97	0.94
+chhattisgarh	Korea	82.28	23.14	0.47	0.67
+chhattisgarh	Mahasamund	82	20.83	1.28	0.72
+chhattisgarh	Raigarh	82.96	21.69	0.81	1.06
+chhattisgarh	Raipur	81.53	20.96	0.63	0.65
+chhattisgarh	Rajnandgaon	80.45	20.69	0.77	0.68
+chhattisgarh	Surguja	82.48	22.51	1.08	0.72
+chhattisgarh	Bijapur	80.27	18.15	1.2	1.17
+chhattisgarh	Narayanpur	80.84	19.27	0.63	0.74
+chhattisgarh	Sukma	80.97	17.79	0.99	0.98
+chhattisgarh	Kondagaon	81.29	19.23	0.71	0.95
+chhattisgarh	Balodabazar-Bhatapara	81.68	21.28	1.06	0.62
+chhattisgarh	Gariyaband	81.88	19.79	0.84	1.28
+chhattisgarh	Balod	80.82	20.38	0.69	0.68
+chhattisgarh	Mungeli	81.45	21.82	0.58	0.66
+chhattisgarh	Surajpur	82.48	22.92	1.14	1.02
+chhattisgarh	Balrampur-Ramanujganj	82.26	21.65	1.8	2.36
+chhattisgarh	Bemetara	81.14	21.34	0.78	0.67
+chhattisgarh	Gaurela-Pendra-Marwahi	81.74	22.43	0.48	0.68
+chhattisgarh	Khairagarh-Chhuikhadan-Gandai	80.72	21.24	0.47	0.59
+chhattisgarh	Manendragarh-Chirmiri-Bharatpur(M C B)	81.62	22.94	0.83	0.97
+chhattisgarh	Mohla-Manpur-Ambagarh Chouki	80.39	20.13	0.61	0.74
+chhattisgarh	Sakti	82.76	21.69	0.55	0.47
+chhattisgarh	Sarangarh-Bilaigarh	82.62	21.35	0.85	0.43
+dadra_and_nagar_haveli_and_daman_and_diu	Daman	72.83	20.38	0.06	0.09
+dadra_and_nagar_haveli_and_daman_and_diu	Dadra and Nagar Haveli	72.94	20.07	0.27	0.26
+delhi	South East	77.28	28.49	0.05	0.08
+delhi	East	77.27	28.58	0.07	0.06
+delhi	Outer North	76.95	28.65	0.26	0.21
+delhi	Central North	77.1	28.66	0.08	0.06
+delhi	North	77.13	28.7	0.1	0.1
+delhi	North East	77.24	28.67	0.07	0.07
+delhi	North West	77.05	28.67	0.06	0.06
+delhi	South	77.11	28.42	0.14	0.15
+delhi	South West	76.86	28.52	0.27	0.14
+delhi	West	77.01	28.6	0.12	0.08
+goa	North Goa	73.68	15.42	0.56	0.37
+goa	South Goa	73.83	15.16	0.26	0.37
+goa	Kushavati	73.97	14.94	0.3	0.48
+gujarat	Ahmedabad	71.86	22.09	0.96	1.37
+gujarat	Amreli	70.8	20.81	0.86	1.21
+gujarat	Anand	72.39	22.24	0.81	0.48
+gujarat	Banas Kantha	71.66	23.85	1.37	0.85
+gujarat	Bharuch	72.55	21.44	0.93	0.77
+gujarat	Bhavnagar	71.51	21.01	0.79	1.11
+gujarat	Dangs	73.48	20.56	0.45	0.5
+gujarat	Dahod	73.82	22.52	0.65	0.81
+gujarat	Gandhinagar	72.38	23.02	0.64	0.54
+gujarat	Jamnagar	69.74	21.57	0.84	1.27
+gujarat	Junagadh	69.98	21.02	0.94	0.65
+gujarat	Kachchh	68.5	22.8	2.61	1.11
+gujarat	Kheda	72.52	22.51	0.88	0.74
+gujarat	Mahesana	71.97	23.06	0.88	1.03
+gujarat	Narmada	73.31	21.41	0.64	0.66
+gujarat	Navsari	72.62	20.5	0.89	0.83
+gujarat	Panch Mahals	73.37	22.3	0.55	0.8
+gujarat	Patan	71.09	23.42	1.38	0.72
+gujarat	Porbandar	69.38	21.3	0.76	0.65
+gujarat	Rajkot	70.05	21.54	1.44	1.04
+gujarat	Sabar Kantha	72.75	23.24	0.64	1.24
+gujarat	Surat	72.62	20.82	1.04	0.71
+gujarat	Surendranagar	71.05	22.13	1.08	1.39
+gujarat	Vadodara	72.88	21.83	0.67	0.98
+gujarat	Valsad	72.74	20.15	0.5	0.51
+gujarat	Tapi	73.2	20.82	1.12	0.75
+gujarat	Chhotaudepur	73.5	21.88	0.76	0.68
+gujarat	Mahisagar	73.26	22.92	0.74	0.52
+gujarat	Arvalli	72.97	23.07	0.67	0.82
+gujarat	Morbi	70.47	22.41	0.84	0.75
+gujarat	Devbhumi Dwarka	68.95	21.81	0.97	0.66
+gujarat	Gir Somnath	70.27	20.71	0.94	0.44
+gujarat	Botad	71.41	21.76	0.59	0.63
+gujarat	Vav-Tharad	71.29	23.94	0.73	0.73
+haryana	Ambala	76.57	30.1	0.63	0.46
+haryana	Bhiwani	75.51	28.39	0.82	0.66
+haryana	Faridabad	77.16	28.22	0.34	0.27
+haryana	Nuh	76.87	27.65	0.45	0.68
+haryana	Fatehabad	75.25	29.28	0.69	0.52
+haryana	Palwal	77.13	27.86	0.39	0.41
+haryana	Gurugram	76.66	28.2	0.58	0.33
+haryana	Hisar	75.36	28.94	0.72	0.61
+haryana	Jhajjar	76.3	28.4	0.66	0.41
+haryana	Jind	75.94	29.09	0.81	0.73
+haryana	Kaithal	76.18	29.52	0.52	0.66
+haryana	Karnal	76.49	29.47	0.7	0.51
+haryana	Kurukshetra	76.43	29.88	0.69	0.37
+haryana	Mahendragarh	75.94	27.8	0.41	0.64
+haryana	Panchkula	76.81	30.48	0.33	0.43
+haryana	Charkhi Dadri	75.84	28.39	0.61	0.41
+haryana	Panipat	76.66	29.17	0.48	0.33
+haryana	Rewari	76.29	27.98	0.52	0.48
+haryana	Rohtak	76.25	28.71	0.6	0.36
+haryana	Sirsa	74.55	29.24	0.75	0.72
+haryana	Sonipat	76.5	28.8	0.71	0.48
+haryana	Yamunanagar	77.01	29.94	0.57	0.53
+haryana	Hansi	75.81	28.97	0.5	0.43
+himachal_pradesh	Bilaspur	76.4	31.21	0.52	0.38
+himachal_pradesh	Chamba	75.85	32.19	0.9	0.96
+himachal_pradesh	Hamirpur	76.31	31.43	0.41	0.46
+himachal_pradesh	Kangra	75.6	31.69	1.27	0.71
+himachal_pradesh	Kinnaur	77.83	31.39	0.8	0.66
+himachal_pradesh	Kullu	76.96	31.37	0.73	0.95
+himachal_pradesh	Lahaul and Spiti	76.54	31.92	2.07	0.96
+himachal_pradesh	Mandi	76.55	31.16	1.17	0.92
+himachal_pradesh	Shimla	77	30.8	1.01	0.82
+himachal_pradesh	Sirmaur	76.1	30.39	1.72	1.62
+himachal_pradesh	Solan	76.6	30.78	0.66	0.56
+himachal_pradesh	Una	75.95	31.31	0.51	0.54
+jammu_and_kashmir	Anantnag	75.06	33.47	0.35	0.58
+jammu_and_kashmir	Poonch	74	33.35	0.43	0.53
+jammu_and_kashmir	Pulwama	74.74	33.79	0.45	0.29
+jammu_and_kashmir	Rajouri	74.06	33	0.59	0.57
+jammu_and_kashmir	Srinagar	74.66	34.03	0.25	0.2
+jammu_and_kashmir	Udhampur	74.98	32.67	0.64	0.48
+jammu_and_kashmir	Budgam	74.5	33.81	0.4	0.31
+jammu_and_kashmir	Baramulla	73.9	34.02	0.77	0.39
+jammu_and_kashmir	Doda	75.37	32.92	0.62	0.37
+jammu_and_kashmir	Jammu	74.37	32.48	0.77	0.57
+jammu_and_kashmir	Kishtwar	75.51	33.1	0.86	0.89
+jammu_and_kashmir	Ramban	74.98	33.1	0.41	0.41
+jammu_and_kashmir	Kulgam	74.8	33.54	0.34	0.23
+jammu_and_kashmir	Bandipora	74.54	34.16	0.71	0.48
+jammu_and_kashmir	Samba	74.88	32.42	0.45	0.28
+jammu_and_kashmir	Shopian	74.66	33.64	0.38	0.59
+jammu_and_kashmir	Ganderbal	74.66	34.16	0.48	0.17
+jammu_and_kashmir	Reasi	74.55	32.91	0.43	0.52
+jammu_and_kashmir	Kathua	75.2	32.29	0.71	0.51
+jammu_and_kashmir	Kupwara	73.77	34.32	0.72	0.37
+jharkhand	Bokaro	85.6	23.41	0.87	0.57
+jharkhand	Chatra	84.46	23.69	0.89	0.84
+jharkhand	Deoghar	86.46	24.05	0.59	0.56
+jharkhand	Dhanbad	86.13	23.65	0.69	0.44
+jharkhand	Dumka	86.89	23.98	0.81	0.67
+jharkhand	East Singhbum	86.07	22.21	0.82	0.8
+jharkhand	Garhwa	83.34	23.58	0.71	0.94
+jharkhand	Giridih	85.68	23.88	0.89	0.9
+jharkhand	Godda	87.05	24.53	0.49	0.7
+jharkhand	Gumla	84.04	22.73	0.97	0.85
+jharkhand	Hazaribagh	85.02	23.65	0.89	0.87
+jharkhand	Jamtara	86.47	23.8	0.82	0.42
+jharkhand	Koderma	85.41	24.27	0.52	0.53
+jharkhand	Latehar	83.99	23.34	0.96	0.7
+jharkhand	Lohardaga	84.33	23.28	0.6	0.4
+jharkhand	Pakur	87.39	24.24	0.53	0.57
+jharkhand	Palamu	83.81	23.82	0.84	0.81
+jharkhand	Ranchi	84.88	22.89	1	0.82
+jharkhand	Sahebganj	87.47	24.71	0.45	0.62
+jharkhand	Saraikela Kharsawan	85.53	22.49	0.69	0.67
+jharkhand	Simdega	84.01	22.36	1.06	0.47
+jharkhand	West Singhbhum	85.07	21.98	0.95	0.96
+jharkhand	Khunti	84.94	22.63	0.7	0.64
+jharkhand	Ramgarh	85.21	23.44	0.65	0.52
+karnataka	Bagalkote	75	15.68	1.32	1.05
+karnataka	Bengaluru Urban	77.33	12.66	0.51	0.57
+karnataka	Bengaluru Rural	77.19	12.89	0.84	0.64
+karnataka	Belagavi	74.21	15.41	1.25	1.53
+karnataka	Ballari	76.38	14.88	0.77	0.94
+karnataka	Bidar	76.71	17.6	0.93	0.83
+karnataka	Vijayapura	75.38	16.17	1.08	1.31
+karnataka	Chamarajanagar	76.55	11.63	1.06	0.62
+karnataka	Chikkamagaluru	75.12	12.99	1.25	0.94
+karnataka	Chitradurga	75.88	13.5	1.1	1.51
+karnataka	Dakshina Kannada	74.78	12.5	0.86	0.7
+karnataka	Davanagere	75.42	13.82	1.09	0.9
+karnataka	Dharwad	74.74	15.05	0.76	0.64
+karnataka	Gadag	75.28	14.95	0.76	0.94
+karnataka	Kalaburagi	76.09	16.63	1.57	1.13
+karnataka	Hassan	75.62	12.53	1	1.01
+karnataka	Haveri	75.02	14.29	0.79	0.85
+karnataka	Kodagu	75.5	11.96	0.57	0.91
+karnataka	Kolar	77.86	12.77	0.72	0.82
+karnataka	Koppal	75.8	15.16	1	0.9
+karnataka	Mandya	76.33	12.23	0.99	0.81
+karnataka	Mysuru	75.93	11.83	1.2	0.81
+karnataka	Raichur	76.05	15.55	1.5	1
+karnataka	Shivamogga	74.67	13.5	1.21	1.15
+karnataka	Tumakuru	76.3	12.76	1.19	1.58
+karnataka	Udupi	74.62	13.1	0.53	0.79
+karnataka	Uttara Kannada	74.1	13.92	0.99	1.59
+karnataka	Chikkaballapura	77.3	13.23	0.98	0.7
+karnataka	Bengaluru South	77.07	12.28	0.55	0.91
+karnataka	Yadgir	76.29	16.27	1.17	0.66
+karnataka	Vijayanagara	75.68	14.53	1.05	0.83
+kerala	Alappuzha	76.3	9.13	0.36	0.74
+kerala	Ernakulam	76.18	9.79	0.6	0.47
+kerala	Idukki	76.68	9.55	0.58	0.73
+kerala	Kannur	75.19	11.72	0.7	0.58
+kerala	Kasaragod	74.88	12.14	0.53	0.64
+kerala	Kollam	76.48	8.79	0.6	0.35
+kerala	Kottayam	76.39	9.42	0.5	0.42
+kerala	Kozhikode	75.56	11.13	0.48	0.65
+kerala	Malappuram	75.83	10.71	0.52	0.68
+kerala	Palakkad	76.04	10.52	0.86	0.64
+kerala	Pathanamthitta	76.5	9.09	0.48	0.36
+kerala	Thiruvananthapuram	76.69	8.35	0.51	0.47
+kerala	Thrissur	75.99	10.14	0.45	0.62
+kerala	Wayanad	75.85	11.56	0.5	0.35
+ladakh	Kargil	76.09	34.36	0.31	0.25
+ladakh	Sham	76.56	34.22	0.66	0.23
+ladakh	Changthang	77.5	32.66	1.5	1.38
+ladakh	Nubra	76.79	34.4	0.92	0.55
+ladakh	Zanskar	76.56	33.06	0.67	0.65
+ladakh	Drass	75.63	34.41	0.37	0.14
+ladakh	Sankoo	75.87	34.11	0.29	0.32
+ladakh	Leh Ladakh	77.27	33.65	0.66	0.63
+madhya_pradesh	Anuppur	81.13	22.73	1.05	0.69
+madhya_pradesh	Ashoknagar	77.48	24.19	0.8	0.8
+madhya_pradesh	Balaghat	79.55	21.37	1.46	1.03
+madhya_pradesh	Barwani	74.44	21.38	1.09	0.76
+madhya_pradesh	Betul	77.06	21.37	1.47	0.99
+madhya_pradesh	Bhind	78.22	25.91	0.91	0.86
+madhya_pradesh	Bhopal	77.17	23.08	0.47	0.81
+madhya_pradesh	Burhanpur	76.01	21.09	0.78	0.49
+madhya_pradesh	Chhatarpur	78.99	24.13	1.44	1.27
+madhya_pradesh	Chhindwara	78.26	21.61	1.14	1.17
+madhya_pradesh	Damoh	79.06	23.17	0.87	1.26
+madhya_pradesh	Datia	78.16	25.41	0.73	0.88
+madhya_pradesh	Dewas	75.82	22.3	1.31	1
+madhya_pradesh	Dhar	74.51	22.04	1.19	1.08
+madhya_pradesh	Dindori	80.51	22.48	1.18	0.88
+madhya_pradesh	Khandwa (East Nimar)	76.01	21.55	1.08	0.85
+madhya_pradesh	Guna	76.73	23.89	0.99	1.22
+madhya_pradesh	Gwalior	77.7	22.55	1.17	3.81
+madhya_pradesh	Harda	76.79	21.88	0.85	0.76
+madhya_pradesh	Narmadapuram	77.22	22.23	1.47	0.74
+madhya_pradesh	Indore	75.43	22.36	0.77	0.72
+madhya_pradesh	Jabalpur	79.35	22.84	1.24	0.77
+madhya_pradesh	Jhabua	74.33	22.53	0.69	0.71
+madhya_pradesh	Katni	79.85	23.31	1.05	0.8
+madhya_pradesh	Khargone (West Nimar)	75.26	21.37	1.01	1.16
+madhya_pradesh	Mandla	79.98	22.24	1.18	0.93
+madhya_pradesh	Mandsaur	74.88	23.79	1.03	0.94
+madhya_pradesh	Morena	77.17	26.02	1.37	0.82
+madhya_pradesh	Narsimhapur	78.46	22.62	1.16	0.62
+madhya_pradesh	Neemuch	74.72	24.23	0.82	0.8
+madhya_pradesh	Panna	79.71	23.62	0.94	1.51
+madhya_pradesh	Raisen	77.4	22.72	1.41	1.08
+madhya_pradesh	Rajgarh	76.22	23.47	1.01	0.8
+madhya_pradesh	Ratlam	74.51	23.09	1.17	0.82
+madhya_pradesh	Rewa	81.05	24.37	0.88	0.81
+madhya_pradesh	Sagar	78.08	23.2	1.25	1.23
+madhya_pradesh	Satna	80.36	24.22	0.9	0.92
+madhya_pradesh	Sehore	76.44	22.44	1.59	1.24
+madhya_pradesh	Seoni	79.21	21.61	1.07	1.33
+madhya_pradesh	Shahdol	81.03	23.03	0.95	1.32
+madhya_pradesh	Shajapur	76.17	23.06	0.85	0.65
+madhya_pradesh	Sheopur	76.5	25.29	1.18	0.92
+madhya_pradesh	Shivpuri	77.14	24.65	1.24	1.24
+madhya_pradesh	Sidhi	81.32	23.82	1.05	0.78
+madhya_pradesh	Tikamgarh	78.63	24.45	0.71	0.82
+madhya_pradesh	Ujjain	75.15	22.85	1.1	0.88
+madhya_pradesh	Umaria	80.53	23.2	0.82	0.84
+madhya_pradesh	Vidisha	77.26	23.35	1.04	1
+madhya_pradesh	Singrauli	81.9	23.81	0.91	0.85
+madhya_pradesh	Alirajpur	74.03	21.93	0.69	0.69
+madhya_pradesh	Agar-Malwa	75.7	23.55	0.7	0.72
+madhya_pradesh	Niwari	78.49	25.08	0.48	0.47
+madhya_pradesh	Mauganj	81.61	24.5	0.64	0.41
+madhya_pradesh	Maihar	80.46	24	0.91	0.5
+madhya_pradesh	Pandhurna	78.37	21.48	0.57	0.43
+maharashtra	Ahilyanagar	73.66	18.33	1.92	1.66
+maharashtra	Akola	76.7	20.3	0.93	0.94
+maharashtra	Amravati	76.65	20.51	1.79	1.25
+maharashtra	Chhatrapati Sambhajinagar	74.61	19.38	1.42	1.69
+maharashtra	Beed	74.82	18.51	1.91	0.9
+maharashtra	Bhandara	79.5	20.61	0.59	0.98
+maharashtra	Buldhana	75.94	19.84	0.87	1.39
+maharashtra	Chandrapur	78.81	19.46	1.17	1.28
+maharashtra	Dhule	73.86	20.51	1.31	1.11
+maharashtra	Gadchiroli	79.75	18.71	1.13	2.12
+maharashtra	Gondia	79.8	20.66	0.84	0.97
+maharashtra	Hingoli	76.59	19.14	0.89	0.87
+maharashtra	Jalgaon	74.79	20.27	1.59	1.14
+maharashtra	Jalna	75.6	19.28	0.9	1.26
+maharashtra	Kolhapur	73.74	15.76	0.95	1.31
+maharashtra	Latur	76.26	17.88	1.07	0.95
+maharashtra	Mumbai Suburban	72.78	19.03	0.19	0.22
+maharashtra	Nagpur	78.26	20.59	1.38	1.09
+maharashtra	Nanded	76.95	18.27	1.4	1.64
+maharashtra	Nandurbar	73.66	21.03	1.09	0.93
+maharashtra	Nashik	73.26	19.61	1.67	1.24
+maharashtra	Dharashiv	75.29	17.67	1.48	1.01
+maharashtra	Parbhani	76.21	18.75	0.97	1.08
+maharashtra	Pune	73.33	17.91	1.8	1.47
+maharashtra	Raigad	72.81	17.88	0.8	1.25
+maharashtra	Ratnagiri	73.04	16.51	0.74	1.48
+maharashtra	Sangli	73.89	16.74	1.77	0.86
+maharashtra	Satara	73.58	17.1	1.3	1.07
+maharashtra	Sindhudurg	73.28	15.64	4.04	3.54
+maharashtra	Solapur	74.63	17.19	1.79	1.33
+maharashtra	Thane	72.79	18.71	0.98	1.01
+maharashtra	Wardha	78.02	20.3	1.19	1.05
+maharashtra	Washim	76.62	19.89	1.13	0.89
+maharashtra	Yavatmal	77.3	19.43	1.85	1.27
+maharashtra	Palghar	72.66	19.33	0.82	0.87
+manipur	Bishnupur	93.71	24.33	0.22	0.41
+manipur	Chandel	93.77	23.85	0.48	0.68
+manipur	Churachandpur	93.29	24	0.59	0.64
+manipur	Imphal East	93.9	24.66	0.22	0.37
+manipur	Imphal West	93.79	24.53	0.15	0.4
+manipur	Senapati	93.8	25.18	0.6	0.37
+manipur	Tamenglong	93.12	24.69	0.68	0.73
+manipur	Thoubal	93.88	24.52	0.25	0.2
+manipur	Ukhrul	94.11	24.89	0.47	0.74
+manipur	Kakching	93.85	24.32	0.18	0.32
+manipur	Kangpokpi	93.66	24.61	0.51	0.67
+manipur	Jiribam	93.08	24.6	0.11	0.22
+manipur	Noney	93.2	24.54	0.51	0.51
+manipur	Pherzawl	93.02	24.09	0.36	0.62
+manipur	Tengnoupal	94.01	24.11	0.39	0.52
+manipur	Kamjong	94.1	24.52	0.61	0.59
+meghalaya	East Garo Hills	90.32	25.44	0.64	0.42
+meghalaya	East Khasi Hills	91.36	25.13	0.78	0.56
+meghalaya	West Jaintia Hills	92	25.13	0.64	0.6
+meghalaya	Ri Bhoi	91.43	25.64	0.84	0.48
+meghalaya	South Garo Hills	90.23	25.14	0.69	0.39
+meghalaya	West Garo Hills	89.89	25.2	0.54	0.82
+meghalaya	West Khasi Hills	90.75	25.32	0.69	0.55
+meghalaya	North Garo Hills	90.33	25.74	0.71	0.26
+meghalaya	East Jaintia Hills	92.22	25.05	0.53	0.41
+meghalaya	South West Khasi Hills	91.02	25.17	0.59	0.29
+meghalaya	South West Garo Hills	89.82	25.26	0.34	0.37
+meghalaya	Eastern West Khasi Hills	91.41	25.44	0.39	0.36
+mizoram	Aizawl	92.62	23.35	0.38	1.01
+mizoram	Champhai	93.19	23.04	0.2	0.74
+mizoram	Kolasib	92.59	23.88	0.22	0.62
+mizoram	Lawngtlai	92.53	22.08	0.55	0.69
+mizoram	Lunglei	92.37	22.61	0.55	0.78
+mizoram	Mamit	92.26	23.26	0.37	0.98
+mizoram	Siaha	92.87	22.01	0.32	0.53
+mizoram	Serchhip	92.7	23.08	0.45	0.48
+mizoram	Hnahthial	92.89	22.81	0.22	0.34
+mizoram	Saitual	92.93	23.52	0.38	0.55
+mizoram	Khawzawl	93.05	23.24	0.21	0.49
+nagaland	Dimapur	93.68	25.86	0.11	0.11
+nagaland	Kohima	94	25.53	0.24	0.34
+nagaland	Mokokchung	94.33	26.22	0.41	0.54
+nagaland	Mon	94.83	26.37	0.39	0.61
+nagaland	Phek	94.21	25.51	0.38	0.32
+nagaland	Tuensang	94.58	26.22	0.46	0.2
+nagaland	Wokha	93.9	25.98	0.46	0.51
+nagaland	Zunheboto	94.24	25.75	0.45	0.46
+nagaland	Peren	93.41	25.24	0.52	0.44
+nagaland	Kiphire	94.61	25.69	0.4	0.32
+nagaland	Longleng	94.71	26.38	0.18	0.4
+nagaland	Noklak	94.9	25.87	0.23	0.42
+nagaland	Tseminyu	94.11	25.87	0.17	0.14
+nagaland	Chumoukedima	93.54	25.69	0.42	0.21
+nagaland	Niuland	93.77	25.84	0.25	0.29
+nagaland	Shamator	94.68	25.95	0.18	0.23
+nagaland	Meluri	94.58	25.53	0.27	0.23
+odisha	Angul	84.27	20.6	1.13	1.04
+odisha	Balangir	82.68	20.17	0.99	0.99
+odisha	Balasore	86.36	21.06	1.13	0.91
+odisha	Bargarh	82.64	20.73	1.27	1.04
+odisha	Bhadrak	84.95	20.54	2.01	0.7
+odisha	Boudh	83.59	20.39	1.2	0.5
+odisha	Cuttack	84.88	20.04	1.4	0.72
+odisha	Deogarh	84.42	21.14	0.79	0.64
+odisha	Dhenkanal	85.12	20.51	0.9	0.72
+odisha	Gajapati	83.79	18.76	0.64	0.88
+odisha	Ganjam	84.14	18.94	1.04	1.67
+odisha	Jagatsinghpur	86.01	20.01	0.65	0.39
+odisha	Jajpur	85.71	20.58	0.91	0.59
+odisha	Jharsuguda	83.42	21.61	0.95	0.42
+odisha	Kalahandi	82.55	19.3	1.24	1.14
+odisha	Kandhamal	83.5	19.58	1.09	1.1
+odisha	Kendrapara	85.02	20.14	1.98	0.65
+odisha	Keonjhar	85.2	21.02	1.18	1.15
+odisha	Khordha	84.68	19.68	1.38	1.34
+odisha	Koraput	82.14	18.27	1.27	0.93
+odisha	Malkangiri	81.45	17.83	0.95	0.9
+odisha	Mayurbhanj	85.67	21.33	1.52	1.23
+odisha	Nabarangpur	81.87	19.12	0.96	0.94
+odisha	Nayagarh	84.48	19.91	0.97	0.65
+odisha	Nuapada	82.34	20	0.52	1.08
+odisha	Puri	85.16	19.47	1.16	0.72
+odisha	Rayagada	82.87	18.91	1.16	1.06
+odisha	Sambalpur	83.79	20.79	0.95	1.4
+odisha	Subarnapur	83.46	20.53	0.81	0.66
+odisha	Sundargarh	83.54	21.6	1.83	0.92
+puducherry	Puducherry	79.69	11.86	0.12	0.13
+punjab	Amritsar	74.51	31.49	0.86	0.53
+punjab	Bathinda	74.67	29.78	0.67	0.79
+punjab	Faridkot	74.48	30.38	0.56	0.45
+punjab	Fatehgarh Sahib	76.08	30.45	0.51	0.42
+punjab	Ferozepur	74.23	30.61	0.9	0.54
+punjab	Gurdaspur	74.92	31.61	0.67	0.61
+punjab	Hoshiarpur	75.5	31.14	0.84	0.93
+punjab	Jalandhar	75.09	30.97	0.85	0.6
+punjab	Kapurthala	75	31.15	0.9	0.5
+punjab	Ludhiana	75.38	30.58	0.94	0.43
+punjab	Mansa	75.18	29.57	0.59	0.62
+punjab	Moga	74.95	30.52	0.52	0.57
+punjab	Sri Muktsar Sahib	74.29	29.92	0.5	0.75
+punjab	Shaheed Bhagat Singh Nagar (Nawanshahr)	75.8	30.94	0.71	0.34
+punjab	Patiala	75.95	29.81	0.79	0.79
+punjab	Rupnagar (Ropar)	76.32	30.73	0.39	0.69
+punjab	Sangrur	75.58	29.74	0.61	0.76
+punjab	Barnala	75.27	30.22	0.42	0.38
+punjab	S.A.S. Nagar (Mohali)	76.53	30.36	0.4	0.57
+punjab	Tarn Taran	74.51	31.12	0.75	0.48
+punjab	Fazilka	73.9	29.95	0.54	0.72
+punjab	Pathankot	75.33	32.11	0.58	0.39
+punjab	Malerkotla	75.67	30.39	0.41	0.29
+rajasthan	Ganganagar	72.68	28.75	1.57	1.4
+rajasthan	Hanumangarh	73.91	28.8	1.6	0.95
+rajasthan	Jaipur	74.94	26.33	1.33	1.13
+rajasthan	Jaisalmer	69.82	26.03	2.27	1.81
+rajasthan	Jalore	71.29	24.62	1.76	1.18
+rajasthan	Jhalawar	75.47	23.79	1.47	1.11
+rajasthan	Jhunjhunu	75.04	27.67	1.05	0.83
+rajasthan	Jodhpur	72.06	25.88	1.78	1.09
+rajasthan	Karauli	76.52	26.08	0.86	0.91
+rajasthan	Kota	74.37	24.55	2.21	1.92
+rajasthan	Nagaur	73.11	26.42	1.42	1.1
+rajasthan	Pali	72.79	24.82	1.25	1.33
+rajasthan	Rajsamand	73.48	24.72	0.81	1.14
+rajasthan	Sawai Madhopur	75.99	25.75	0.97	0.94
+rajasthan	Sikar	74.69	27.12	1.4	1.08
+rajasthan	Sirohi	72.27	24.35	0.87	0.88
+rajasthan	Tonk	75.13	25.65	1.17	0.9
+rajasthan	Udaipur	73.03	23.82	1.33	1.25
+rajasthan	Pratapgarh	74.25	23.54	0.73	0.97
+rajasthan	Deeg	76.89	27.2	0.65	0.62
+rajasthan	Didwana-Kuchaman	74.23	26.58	1.13	1.13
+rajasthan	Khairthal-Tijara	76.35	27.68	0.61	0.54
+rajasthan	Phalodi	71.78	26.49	1.34	1.44
+rajasthan	Beawar	73.81	25.55	0.89	0.9
+rajasthan	Balotra	71.18	24.98	1.65	1.36
+rajasthan	Salumbar	73.65	23.91	0.78	0.52
+rajasthan	Kotputli-Behror	75.97	27.27	0.53	0.9
+rajasthan	Ajmer	74.25	25.69	1.09	1.29
+rajasthan	Alwar	76.12	27.07	1.08	0.7
+rajasthan	Banswara	73.98	23.06	0.79	0.86
+rajasthan	Baran	76.2	24.33	1.21	1.1
+rajasthan	Barmer	70.17	24.71	1.75	1.79
+rajasthan	Bharatpur	76.96	26.75	0.79	0.59
+rajasthan	Bhilwara	74.02	25.04	1.56	0.91
+rajasthan	Bikaner	71.97	27.21	2.32	1.81
+rajasthan	Bundi	75.28	25.03	1.07	0.84
+rajasthan	Chittorgarh	74.11	24.28	1.71	0.95
+rajasthan	Churu	73.88	27.52	1.77	1.45
+rajasthan	Dausa	76.15	26.39	0.91	0.84
+rajasthan	Dholpur	77.22	26.37	1.05	0.58
+rajasthan	Dungarpur	73.37	23.35	1	0.65
+sikkim	Gangtok	88.45	27.24	0.37	0.16
+sikkim	Mangan	88.46	27.38	0.19	0.36
+sikkim	Namchi	88.28	27.09	0.22	0.29
+sikkim	Gyalshing	88.11	27.24	0.22	0.16
+sikkim	Pakyong	88.55	27.17	0.23	0.11
+sikkim	Soreng	88.08	27.14	0.24	0.11
+tamil_nadu	Chennai	80.04	12.88	0.27	0.39
+tamil_nadu	Coimbatore	76.75	10.52	0.53	0.87
+tamil_nadu	Cuddalore	78.89	11.16	0.9	0.84
+tamil_nadu	Dharmapuri	77.79	11.81	0.93	0.66
+tamil_nadu	Dindigul	77.33	10.07	0.98	0.75
+tamil_nadu	Erode	76.88	11.03	1.02	0.75
+tamil_nadu	Kancheepuram	79.56	12.55	0.61	0.5
+tamil_nadu	Kanniyakumari	77.12	8.08	0.46	0.35
+tamil_nadu	Karur	77.79	10.64	0.79	0.44
+tamil_nadu	Krishnagiri	77.59	12.15	1.08	0.73
+tamil_nadu	Madurai	77.67	9.63	0.8	0.67
+tamil_nadu	Nagapattinam	79.64	10.28	0.21	0.64
+tamil_nadu	Namakkal	77.72	11.03	0.73	0.68
+tamil_nadu	Perambalur	78.71	11.07	0.42	0.42
+tamil_nadu	Pudukkottai	78.44	9.85	0.8	0.87
+tamil_nadu	Ramanathapuram	78.27	9.13	0.95	0.8
+tamil_nadu	Salem	77.41	11.37	1.43	0.59
+tamil_nadu	Sivaganga	78.15	9.55	0.84	0.84
+tamil_nadu	Thanjavur	78.81	10.19	0.75	0.99
+tamil_nadu	The Nilgiris	76.37	11.21	0.64	0.36
+tamil_nadu	Theni	77.28	9.73	0.37	0.41
+tamil_nadu	Thiruvallur	79.28	12.74	1.06	0.81
+tamil_nadu	Thiruvarur	79.27	10.38	0.49	0.76
+tamil_nadu	Tiruchirappalli	78.17	10.33	0.84	0.97
+tamil_nadu	Tirunelveli	77.4	8.15	0.54	0.88
+tamil_nadu	Tiruvannamalai	78.65	12.01	1.1	0.86
+tamil_nadu	Thoothukkudi	77.68	8.36	0.69	1
+tamil_nadu	Vellore	78.68	12.68	0.64	0.42
+tamil_nadu	Viluppuram	79.17	11.8	0.76	0.64
+tamil_nadu	Virudhunagar	77.45	9.22	1	0.55
+tamil_nadu	Ariyalur	78.97	10.89	0.53	0.52
+tamil_nadu	Tiruppur	77.03	10.43	0.85	0.91
+tamil_nadu	Kallakurichi	78.64	11.52	0.82	0.55
+tamil_nadu	Chengalpattu	79.65	12.23	0.61	0.93
+tamil_nadu	Ranipet	79.2	12.63	0.67	0.56
+tamil_nadu	Tirupathur	78.42	12.26	0.53	0.58
+tamil_nadu	Tenkasi	77.19	8.74	0.67	0.61
+tamil_nadu	Mayiladuthurai	79.51	10.94	0.35	0.43
+telangana	Adilabad	78	18.89	0.95	0.94
+telangana	Karimnagar	78.96	18.15	0.51	0.48
+telangana	Khammam	79.8	16.79	1.07	0.72
+telangana	Mahabubnagar	77.7	16.39	2.08	1.73
+telangana	Medak	77.8	17.68	0.77	0.5
+telangana	Nalgonda	78.72	16.45	0.95	0.9
+telangana	Nizamabad	77.74	18.49	0.88	0.58
+telangana	Ranga Reddy	77.94	16.75	1	0.75
+telangana	Warangal	79.5	17.63	0.48	0.46
+telangana	Nirmal	77.77	18.75	1.16	0.54
+telangana	Jagitial	78.53	18.58	0.75	0.49
+telangana	Peddapalli	79.12	18.4	0.7	0.44
+telangana	Rajanna Sircilla	78.53	17.87	0.98	0.72
+telangana	Mancherial	78.9	18.68	1.06	0.73
+telangana	Kamareddy	77.55	18.09	1.01	0.46
+telangana	Hanumakonda	79.28	17.81	0.54	0.44
+telangana	Jayashankar Bhupalapally	79.61	18.17	0.63	0.69
+telangana	Mahabubabad	78.81	17.34	1.45	1.1
+telangana	Jangaon	78.88	17.51	0.68	0.47
+telangana	Bhadradri Kothagudem	80.21	17.2	1.04	0.99
+telangana	Sangareddy	77.46	17.48	0.96	0.77
+telangana	Siddipet	78.5	17.62	0.76	0.66
+telangana	Wanaparthy	77.68	15.97	0.63	0.64
+telangana	Nagarkurnool	78.14	16.04	1	2.24
+telangana	Jogulamba Gadwal	77.5	15.86	0.69	0.49
+telangana	Suryapet	79.37	16.69	0.68	0.8
+telangana	Yadadri Bhuvanagiri	78.69	17.07	0.73	0.73
+telangana	Vikarabad	77.39	16.92	1.74	0.77
+telangana	Kumuram Bheem Asifabad	78.89	19.06	1.07	0.55
+telangana	Medchal Malkajgiri	78.36	17.38	0.78	0.86
+telangana	Mulugu	79.87	18	0.88	0.58
+telangana	Narayanpet	77.27	16.35	0.92	0.77
+tripura	Dhalai	91.81	23.77	0.2	0.44
+tripura	North Tripura	92.13	23.86	0.16	0.67
+tripura	South Tripura	91.32	23.1	0.25	0.25
+tripura	West Tripura	91.21	23.61	0.3	0.45
+tripura	Khowai	91.52	23.8	0.12	0.28
+tripura	Sepahijala	91.16	23.33	0.22	0.64
+tripura	Gomati	91.39	23.48	0.25	0.19
+tripura	Unakoti	91.97	24.1	0.21	0.26
+uttar_pradesh	Agra	77.44	26.75	1.4	0.66
+uttar_pradesh	Aligarh	77.51	27.59	1.08	0.59
+uttar_pradesh	Prayagraj	81.53	24.84	0.83	0.9
+uttar_pradesh	Ambedkar Nagar	82.23	26.17	0.95	0.48
+uttar_pradesh	Auraiya	79.24	26.4	0.51	0.58
+uttar_pradesh	Azamgarh	82.67	25.56	0.86	0.84
+uttar_pradesh	Baghpat	77.14	28.78	0.36	0.51
+uttar_pradesh	Bahraich	81.08	27.08	0.91	1.26
+uttar_pradesh	Ballia	83.69	25.56	0.87	0.64
+uttar_pradesh	Balrampur	81.98	27.06	0.76	0.73
+uttar_pradesh	Banda	80.14	25	0.89	0.9
+uttar_pradesh	Bara Banki	80.93	26.53	0.84	0.82
+uttar_pradesh	Bareilly	79	27.77	0.98	1.12
+uttar_pradesh	Basti	82.23	26.55	0.98	0.69
+uttar_pradesh	Bijnor	77.97	29.01	0.88	0.75
+uttar_pradesh	Budaun	78.58	27.65	0.93	0.82
+uttar_pradesh	Bulandshahr	77.62	28.07	0.84	0.64
+uttar_pradesh	Chandauli	83.03	24.63	0.52	1.05
+uttar_pradesh	Chitrakoot	80.67	24.95	0.87	0.56
+uttar_pradesh	Deoria	83.48	26.13	0.7	0.62
+uttar_pradesh	Etah	78.18	27.33	1.08	0.45
+uttar_pradesh	Etawah	78.76	26.44	0.58	0.56
+uttar_pradesh	Ayodhya	81.56	26.41	0.91	0.45
+uttar_pradesh	Farrukhabad	79.12	27.17	0.62	0.54
+uttar_pradesh	Fatehpur	80.21	25.45	1.12	0.74
+uttar_pradesh	Firozabad	78.2	26.9	0.62	0.61
+uttar_pradesh	Gautam Buddha Nagar	77.31	28.09	0.52	0.57
+uttar_pradesh	Ghaziabad	77.22	28.51	0.48	0.44
+uttar_pradesh	Ghazipur	83.07	25.31	0.92	0.59
+uttar_pradesh	Gonda	81.52	26.74	1.05	0.75
+uttar_pradesh	Gorakhpur	83.04	26.22	0.62	0.95
+uttar_pradesh	Hamirpur	79.38	25.41	0.97	0.75
+uttar_pradesh	Hardoi	79.69	26.9	1.13	0.88
+uttar_pradesh	Jalaun	78.94	25.79	0.99	0.65
+uttar_pradesh	Jaunpur	81.2	25.37	1.89	0.87
+uttar_pradesh	Jhansi	78.32	25.11	1.07	0.82
+uttar_pradesh	Amroha	78.09	28.43	0.56	0.71
+uttar_pradesh	Kannauj	79.34	26.78	0.67	0.44
+uttar_pradesh	Kanpur Dehat	79.51	26.1	0.67	0.71
+uttar_pradesh	Kanpur Nagar	79.9	25.94	0.66	1.05
+uttar_pradesh	Kaushambi	81.15	25.27	0.51	0.5
+uttar_pradesh	Kheri	80.02	27.69	1.26	1.01
+uttar_pradesh	Kushinagar	83.17	26.57	1.23	0.64
+uttar_pradesh	Lalitpur	78.21	24.22	0.77	0.96
+uttar_pradesh	Lucknow	80.52	26.51	0.93	0.91
+uttar_pradesh	Hathras	77.89	27.32	0.69	0.52
+uttar_pradesh	Mahrajganj	83.13	26.54	0.77	0.93
+uttar_pradesh	Mahoba	79.29	25.05	0.92	0.56
+uttar_pradesh	Mainpuri	78.72	26.95	0.78	0.51
+uttar_pradesh	Mathura	77.3	27.24	0.63	0.72
+uttar_pradesh	Mau	82.98	25.8	0.82	0.5
+uttar_pradesh	Meerut	77.45	28.77	0.68	0.48
+uttar_pradesh	Mirzapur	82.12	24.63	1.05	0.8
+uttar_pradesh	Moradabad	78.52	28.49	0.46	0.77
+uttar_pradesh	Muzaffarnagar	77.32	29.19	0.8	0.51
+uttar_pradesh	Pilibhit	79.63	28.1	0.82	0.78
+uttar_pradesh	Pratapgarh	81.34	25.59	1.1	0.59
+uttar_pradesh	Rae Bareli	80.69	25.82	0.92	0.78
+uttar_pradesh	Rampur	78.86	28.43	0.55	0.73
+uttar_pradesh	Saharanpur	77.15	29.57	0.72	0.75
+uttar_pradesh	Sant Kabir Nagar	82.85	26.43	0.41	0.67
+uttar_pradesh	Bhadohi	82.27	25.22	0.44	0.31
+uttar_pradesh	Shahjahanpur	79.32	27.5	1.02	0.86
+uttar_pradesh	Shrawasti	81.61	27.41	0.57	0.53
+uttar_pradesh	Siddharthnagar	82.44	27.01	0.84	0.49
+uttar_pradesh	Sitapur	80.22	26.71	1.14	1.18
+uttar_pradesh	Sonbhadra	82.6	23.87	0.92	1.24
+uttar_pradesh	Sultanpur	81.76	25.98	0.93	0.56
+uttar_pradesh	Unnao	80.1	26.13	0.95	0.91
+uttar_pradesh	Varanasi	82.5	25.17	0.99	0.8
+uttar_pradesh	Kasganj	78.48	27.56	0.71	0.45
+uttar_pradesh	Amethi	81.36	26.03	0.7	0.62
+uttar_pradesh	Sambhal	78.3	28.07	0.66	0.73
+uttar_pradesh	Shamli	77.1	29.28	0.39	0.4
+uttar_pradesh	Hapur	77.56	28.56	0.63	0.32
+uttarakhand	Almora	79.08	29.42	0.96	0.56
+uttarakhand	Bageshwar	79.34	29.64	0.83	0.51
+uttarakhand	Chamoli	79.08	29.94	0.81	0.84
+uttarakhand	Champawat	79.82	29.01	0.48	0.51
+uttarakhand	Dehradun	77.62	29.99	0.67	1.03
+uttarakhand	Haridwar	77.72	29.58	0.61	0.54
+uttarakhand	Nainital	78.96	29.09	0.95	0.51
+uttarakhand	Pauri Garhwal	78.25	29.59	0.98	0.67
+uttarakhand	Pithoragarh	79.83	29.45	1.03	0.86
+uttarakhand	Rudraprayag	78.83	30.19	0.36	0.43
+uttarakhand	Tehri Garhwal	77.94	30.06	0.93	0.61
+uttarakhand	Udham Singh Nagar	78.73	28.77	1.33	0.59
+uttarakhand	Uttarkashi	77.82	30.49	0.87	0.69
+west_bengal	North 24 Parganas	88.38	22.22	0.64	1.02
+west_bengal	South 24 Parganas	88.04	21.58	0.91	1.31
+west_bengal	Bankura	86.62	22.63	1.14	1
+west_bengal	Purba Bardhaman	87.45	22.95	0.96	0.89
+west_bengal	Birbhum	87.11	23.55	0.91	1.02
+west_bengal	Cooch Behar	88.79	25.97	0.98	0.55
+west_bengal	Darjeeling	88.12	26.52	0.32	0.6
+west_bengal	Dakshin Dinajpur	88.17	25.18	0.84	0.43
+west_bengal	Uttar Dinajpur	87.83	25.26	0.67	1.21
+west_bengal	Hooghly	87.53	22.61	0.95	0.61
+west_bengal	Howrah	87.55	22.08	1.01	1.35
+west_bengal	Jalpaiguri	88.43	26.27	0.69	0.72
+west_bengal	Malda	87.76	24.69	0.7	0.85
+west_bengal	Purba Medinipur	87.42	21.62	0.75	0.89
+west_bengal	Paschim Medinipur	87.07	21.76	0.82	1.18
+west_bengal	Murshidabad	87.82	23.73	0.91	1.11
+west_bengal	Nadia	88.14	22.89	0.63	1.2
+west_bengal	Purulia	85.83	22.72	1.07	0.97
+west_bengal	Alipurduar	89.05	26.41	0.8	0.44
+west_bengal	Kalimpong	88.42	26.97	0.06	0.08
+west_bengal	Jhargram	86.57	21.86	0.69	0.93
+west_bengal	Paschim Bardhaman	86.83	23.41	0.7	0.45
