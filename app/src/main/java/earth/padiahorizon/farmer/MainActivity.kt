@@ -33,9 +33,9 @@ import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.abs
 
-/** Padia Farmers: WELCOME (language), HOME (the seven parts), PROJ (the parts of the baseline survey), PQ (questions), REVIEW (answers), TRAIN, CAMERA. Padia Horizon: LOGIN, SIGNUP, PASS, ROLE, PROJECT, TEAM, FARMER, ENR, EDIT, SENT, STOPPED.
+/** Padia Farmers: WELCOME (language), HOME (the eight parts), PROJ (the parts of a mother section: KYC, baseline survey, measurement), ADVISER, DEMO (the demo forms), PQ (questions), REVIEW (answers), TRAIN, CAMERA. Padia Horizon: LOGIN, SIGNUP, PASS, ROLE, PROJECT, TEAM, FARMER, ENR, EDIT, SENT, STOPPED.
  *  MEASURE, CHECK and PLACE are the water reading with the ruler. No page leads there at present. */
-enum class Screen { HOME, EDIT, MEASURE, CAMERA, CHECK, PLACE, WELCOME, LOGIN, SIGNUP, PASS, ROLE, PROJECT, REVIEW, TRAIN, TEAM, FARMER, ENR, SENT, STOPPED, PROJ, PQ, YEARS, SEASONS }
+enum class Screen { HOME, EDIT, MEASURE, CAMERA, CHECK, PLACE, WELCOME, LOGIN, SIGNUP, PASS, ROLE, PROJECT, REVIEW, TRAIN, TEAM, FARMER, ENR, SENT, STOPPED, PROJ, PQ, YEARS, SEASONS, ADVISER, DEMO }
 
 private const val LINE = .55f   // where the water line sits on the camera screen, from the top
 
@@ -67,10 +67,14 @@ class MainActivity : ComponentActivity() {
         @Deprecated("Needed on old phones") override fun onStatusChanged(p: String?, s: Int, e: Bundle?) {} }
     internal val permit = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { if (!wantCam) { if (at == Screen.PLACE) go(at) else if (wantWalk && has(ACCESS_FINE_LOCATION)) { wantWalk = false; closeHelp(); walkNow?.invoke() } else redraw() } else { wantCam = false; if (has(CAMERA)) go(Screen.CAMERA) else help(w("The app needs the camera to take the photo. Allow the camera in your phone’s settings.", "फ़ोटो के लिए ऐप को कैमरा चाहिए। फ़ोन की सेटिंग में कैमरे की इजाज़त दीजिए।")) } }
 
+    /** The phone listens and gives back what the farmer asked the adviser. */
+    internal val ears = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r -> heardQuestion(r.data?.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS)?.firstOrNull().orEmpty(), r.resultCode) }
+
     /** Small phones show everything a little smaller, so that a page fits on the screen. */
     override fun attachBaseContext(c: android.content.Context) { val g = c.resources.configuration; val w = g.smallestScreenWidthDp; super.attachBaseContext(if (TEAM || w !in 200..399) c else c.createConfigurationContext(android.content.res.Configuration(g).apply { densityDpi = g.densityDpi * w / 400 })) }
     override fun onCreate(b: Bundle?) {
-        super.onCreate(b); enableEdgeToEdge(SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT), SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT))
+        super.onCreate(b); if (!TEAM) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)   // no screenshots and no screen recording, and no picture of the page in the list of open apps
+        enableEdgeToEdge(SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT), SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT))
         store = Store(this); root = FrameLayout(this); behind = ImageView(this).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
         val base = FrameLayout(this).apply { setBackgroundColor(Color.WHITE); addView(behind, FrameLayout.LayoutParams(FULL, FULL)); addView(root, FrameLayout.LayoutParams(FULL, FULL)) }; setContentView(base)
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, i -> val s = i.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime() or WindowInsetsCompat.Type.displayCutout()); v.setPadding(s.left, s.top, s.right, s.bottom); i }
@@ -88,10 +92,10 @@ class MainActivity : ComponentActivity() {
     internal fun motion() = getSystemService(android.hardware.SensorManager::class.java)
     override fun onStop() { super.onStop(); deaf(); if (at == Screen.PQ) closeHelp(); if (TEAM) { Lean.stop(motion()); contentResolver.unregisterContentObserver(watch) }; hush(); stopGps() }
     override fun onDestroy() { super.onDestroy(); trainer?.takeIf { it.act === this }?.let { it.web.destroy(); trainer = null }; worker.shutdown(); net.shutdown(); tts?.shutdown() }
-    override fun onStart() { super.onStart(); listen(); if (TEAM) { Lean.start(motion()); contentResolver.registerContentObserver(Settings.Global.getUriFor("padia_background"), false, watch); watch.onChange(false) }; if (walking) startGps() else if (at == Screen.PLACE) go(at) else if (at == Screen.CAMERA || at == Screen.CHECK) startGps() else if (at == Screen.HOME) { if (sheet == null) { store.load(); go(at) } } else if (at == Screen.MEASURE || at == Screen.TEAM || at == Screen.PROJECT) go(at) }
+    override fun onStart() { super.onStart(); listen(); if (TEAM) { Lean.start(motion()); contentResolver.registerContentObserver(Settings.Global.getUriFor("padia_background"), false, watch); watch.onChange(false) }; if (walking || at == Screen.PQ && placeChanged != null) startGps() else if (at == Screen.PLACE) go(at) else if (at == Screen.CAMERA || at == Screen.CHECK) startGps() else if (at == Screen.HOME) { if (sheet == null) { store.load(); go(at) } } else if (at == Screen.MEASURE || at == Screen.TEAM || at == Screen.PROJECT) go(at) }
 
     internal fun goBack() { hush(); when (at) {
-        Screen.TRAIN -> trainingBack(); Screen.MEASURE, Screen.PROJ -> go(Screen.HOME); Screen.PQ, Screen.REVIEW, Screen.YEARS, Screen.SEASONS -> sectionBack()
+        Screen.TRAIN -> trainingBack(); Screen.MEASURE, Screen.PROJ, Screen.ADVISER, Screen.DEMO -> go(Screen.HOME); Screen.PQ, Screen.REVIEW, Screen.YEARS, Screen.SEASONS -> sectionBack()
         Screen.ENR -> if (store.step > 0) { store.step--; go(at) } else go(Screen.FARMER)
         Screen.EDIT -> go(ret); Screen.SIGNUP -> go(Screen.LOGIN); Screen.PASS, Screen.TEAM -> go(Screen.PROJECT); Screen.FARMER, Screen.SENT, Screen.STOPPED -> go(base)
         Screen.CAMERA -> go(if (doc != null) from else Screen.MEASURE); Screen.CHECK -> go(Screen.CAMERA); Screen.PLACE -> go(Screen.CHECK); else -> finish() } }
@@ -110,7 +114,7 @@ class MainActivity : ComponentActivity() {
             if (photo == 0) behind.setImageDrawable(if (sky) Sky() else null) else behind.setImageResource(photo)
             behind.layoutParams = FrameLayout.LayoutParams(FULL, if (open || sky) FULL else dp(high + 30) + maxOf(root.paddingTop, dp(40))); cover(if (!reg || open || sky) null else .6f)
             val page = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(12), dp(20), dp(if (open) 14 else if (to in CALM || !TEAM) 26 else 120)) }
-            when (to) { Screen.WELCOME -> welcomePage(page); Screen.LOGIN -> login(page); Screen.SIGNUP -> signup(page); Screen.PASS -> pass(page); Screen.ROLE -> role(page); Screen.HOME -> homePage(page); Screen.EDIT, Screen.ENR -> question(page); Screen.PROJ -> baselinePage(page); Screen.PQ -> questionsPage(page); Screen.REVIEW -> reviewPage(page); Screen.YEARS -> yearsPage(page); Screen.SEASONS -> seasonsPage(page); Screen.MEASURE -> measure(page); Screen.PLACE -> place(page)
+            when (to) { Screen.WELCOME -> welcomePage(page); Screen.LOGIN -> login(page); Screen.SIGNUP -> signup(page); Screen.PASS -> pass(page); Screen.ROLE -> role(page); Screen.HOME -> homePage(page); Screen.EDIT, Screen.ENR -> question(page); Screen.PROJ -> groupPage(page); Screen.ADVISER -> adviserPage(page); Screen.DEMO -> demoPage(page); Screen.PQ -> questionsPage(page); Screen.REVIEW -> reviewPage(page); Screen.YEARS -> yearsPage(page); Screen.SEASONS -> seasonsPage(page); Screen.MEASURE -> measure(page); Screen.PLACE -> place(page)
                 Screen.PROJECT -> project(page); Screen.TEAM -> team(page); Screen.FARMER -> farmer(page); Screen.SENT -> sent(page); Screen.STOPPED -> stopped(page); else -> check(page) }
             val all = if (!reg) page else LinearLayout(this).apply { orientation = LinearLayout.VERTICAL
                 addView(onPhoto(false), LinearLayout.LayoutParams(FULL, dp(high)))
@@ -118,7 +122,7 @@ class MainActivity : ComponentActivity() {
             root.addView(ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFillViewport = true; addView(all) })
         }
         if (at == Screen.PROJECT || at == Screen.TEAM) base = at
-        if (!TEAM) { (root.getChildAt(0) as? ScrollView)?.let { s -> if (moved && moves()) { s.alpha = .3f; s.animate().alpha(1f).setDuration(170) } }; if (at !in setOf(Screen.TRAIN, Screen.HOME, Screen.PROJ, Screen.PQ, Screen.REVIEW, Screen.YEARS, Screen.SEASONS) && (at != Screen.CAMERA || doc == null)) helper() } else if (at !in OPEN && at !in CALM && at != Screen.PASS) helper()
+        if (!TEAM) { (root.getChildAt(0) as? ScrollView)?.let { s -> if (moved && moves()) { s.alpha = .3f; s.animate().alpha(1f).setDuration(170) } }; if (at !in setOf(Screen.TRAIN, Screen.HOME, Screen.PROJ, Screen.PQ, Screen.REVIEW, Screen.YEARS, Screen.SEASONS, Screen.ADVISER, Screen.DEMO) && (at != Screen.CAMERA || doc == null)) helper() } else if (at !in OPEN && at !in CALM && at != Screen.PASS) helper()
     }
 
     /* ---------- screens ---------- */
@@ -130,7 +134,7 @@ class MainActivity : ComponentActivity() {
     internal fun pill() = tongue(TextView(this)).apply { minHeight = dp(42); setPadding(dp(16), dp(3), dp(16), dp(3)); background = shape(Color.WHITE, 21) }
     /** The row that lies on a photo: back on the left, listen and language on the right. */
     internal fun onPhoto(back: Boolean) = LinearLayout(this).apply { gravity = Gravity.TOP; setPadding(dp(16), dp(10), dp(16), 0)
-        if (back) addView(back(Color.WHITE), LinearLayout.LayoutParams(dp(46), dp(46))); if (!TEAM && at == Screen.HOME) addView(helpPill()); addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
+        if (back) addView(back(Color.WHITE), LinearLayout.LayoutParams(dp(46), dp(46))); if (!TEAM && at == Screen.HOME) { addView(helpPill()); addView(demoPill(), LinearLayout.LayoutParams(WRAP, WRAP).apply { marginStart = dp(8) }) }; addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
         addView(pill()) }
     /** An opening page: photo behind, the name on top, then whatever comes at the bottom. */
     internal fun LinearLayout.opening(back: Boolean, name: Boolean = true) { if (flat) { setPadding(dp(26), dp(14), dp(26), dp(26)); mark(back, 170) { pill() }; addView(View(context), LinearLayout.LayoutParams(1, 0, 1f)); return }
@@ -360,7 +364,7 @@ class MainActivity : ComponentActivity() {
     internal fun camera() {
         val view = PreviewView(this).apply { implementationMode = PreviewView.ImplementationMode.COMPATIBLE }; root.addView(view, FrameLayout.LayoutParams(FULL, FULL))
         root.addView(back(Color.WHITE), FrameLayout.LayoutParams(dp(52), dp(52)).apply { setMargins(dp(12), dp(12), 0, 0) })
-        root.addView(TextView(this).apply { style(when (doc?.id) { null -> w("Put the line where the water touches the ruler", "लाइन को वहाँ रखिए, जहाँ पानी रूलर को छूता है"); "photo" -> w("Show your face", "अपना चेहरा दिखाइए"); "tphoto" -> w("Show the farmer and the pipe", "किसान और पाइप दिखाइए"); "idc", "p.id_photo", "p.resp_id_photo" -> w("Put the card inside the frame", "कार्ड को चौखट के अंदर रखिए"); else -> w("Show the whole paper", "पूरा काग़ज़ दिखाइए") }, 18f, true); background = shape(Color.WHITE, 14); setPadding(dp(14), dp(9), dp(14), dp(9)) }, FrameLayout.LayoutParams(WRAP, WRAP).apply { setMargins(dp(12), dp(76), dp(12), 0) })
+        root.addView(TextView(this).apply { style(when (doc?.id) { null -> w("Put the line where the water touches the ruler", "लाइन को वहाँ रखिए, जहाँ पानी रूलर को छूता है"); "photo" -> w("Show your face", "अपना चेहरा दिखाइए"); "tphoto" -> w("Show the farmer and the pipe", "किसान और पाइप दिखाइए"); "idc", "p.id_photo", "p.resp_id_photo" -> w("Put the card inside the frame", "कार्ड को चौखट के अंदर रखिए"); "p.r_photo" -> w("Show the scale and the water", "स्केल और पानी दिखाइए"); "p.r_around" -> w("Show the field around the pipe", "पाइप के आसपास का खेत दिखाइए"); else -> w("Show the whole paper", "पूरा काग़ज़ दिखाइए") }, 18f, true); background = shape(Color.WHITE, 14); setPadding(dp(14), dp(9), dp(14), dp(9)) }, FrameLayout.LayoutParams(WRAP, WRAP).apply { setMargins(dp(12), dp(76), dp(12), 0) })
         val press = !TEAM && doc != null; val shutter = (if (press) cameraButton() else if (TEAM) View(this) else ico("cam", 38).apply { scaleType = ImageView.ScaleType.CENTER }).apply { contentDescription = w("Take photo", "फ़ोटो लीजिए"); isEnabled = false; alpha = .5f; if (!press) background = shape(Color.WHITE, 40, ink, 6) }
         root.addView(shutter, if (press) FrameLayout.LayoutParams(FULL, WRAP, Gravity.BOTTOM).apply { setMargins(dp(14), 0, dp(14), dp(22)) } else FrameLayout.LayoutParams(dp(80), dp(80), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(26) })
         if (!TEAM && doc != null) root.addView(FrameView(this, if (doc?.id?.endsWith("id_photo") == true) .63f else 1.1f), 1, FrameLayout.LayoutParams(FULL, FULL))

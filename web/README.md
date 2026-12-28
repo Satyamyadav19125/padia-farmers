@@ -1,0 +1,37 @@
+# Padia Farmers, website
+
+The farmer app as a website: the same eight steps, questions, rules, pictures and 13 languages as the Android app. Below 900 pixels it looks like the Android app. From 900 pixels on, the eight steps stand on the left and the questions beside them.
+
+`build.mjs` copies its texts, villages and pictures into `web/site`, so both versions share them.
+
+**On this computer:** open `Open website.bat`, address http://localhost:4100.
+
+**Vercel:** import the repository and press Deploy. The settings are in `vercel.json`: build command `node web/build.mjs`, output folder `web/site`.
+
+**Median:** enter the address from Vercel, and switch on the permissions for location, camera and microphone. A website cannot block screenshots by itself, so switch on the screenshot protection of Median too, if your plan has it. Switch the setting "Offline page" off, otherwise Median shows its own page without internet instead of the stored app.
+
+**Adviser with AI:** without a key the Adviser uses the 20 stored questions and answers. With a key it answers every question. On Vercel, add `ANTHROPIC_API_KEY` under Settings, Environment Variables, and deploy again. Set a spending limit in the Claude Console, because every question costs money. The model (Claude Opus 5.6) needs the 30-day data retention of Anthropic. On this computer: `npm install`, then
+
+    ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+
+and start with `ADVISER=on`. `npm run dev` works without all this.
+
+**Without internet:** the first opening needs internet, until "Works without internet" stands under the eight steps (about 5 MB once). After that all steps, languages, villages, photos, the signature and the map work without internet. Only the AWD training page, satellite pictures that were not opened before and the natural voices of Help need internet. A new version is loaded in the background and opens with the home page. On Android service workers work directly in Median. On iPhone, Median has to add "App-Bound Domains" (https://docs.median.co/docs/service-workers).
+
+**Tests:** `node --test web/test.mjs`
+
+## Good to know
+- The questions and rules stand twice: in `Project.kt` for Android and in `project.js` for the website. A change has to be made in both. A new sentence also needs its line in the language files.
+- The answers and photos stay in the browser of each device, under the mobile number. There is no server yet, so they do not appear in the Android app or on another device.
+- **Screenshots:** a browser does not let a website block them. The page is covered when the app goes to the background, when it loses the focus and when Print Screen is pressed. Only the Android app blocks them completely.
+- Listening in the Adviser is done by the browser. Chrome and Edge can do it, Firefox cannot, and apps made with Median often cannot. The microphone of the keyboard always works.
+- Help speaks with a voice of the browser. A voice from the internet gets no names, numbers or answers. The browser part inside Android apps has no voice of its own, so Help shows only the text there.
+
+| File | What is in it |
+|---|---|
+| `app.js`, `style.css` | the pages and the look |
+| `project.js` | questions, rules, farm ID |
+| `lang.js`, `names.js`, `words.json` | languages, names in every script, sentences only of the website |
+| `places.js`, `map.js` | villages near the farmer, satellite map |
+| `adviser.js`, `../api/adviser.mjs` | search in the stored answers; answers of the AI |
+| `store.js`, `sw.js` | answers and photos in the browser, opening without internet |

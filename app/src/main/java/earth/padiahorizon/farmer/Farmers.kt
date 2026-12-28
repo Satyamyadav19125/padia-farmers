@@ -12,7 +12,7 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT as WRAP
 import android.webkit.*
 import android.widget.*
 
-/* The first pages of Padia Farmers: the language, the home page with its seven parts, the training and the helper. The questions are in ProjectPages.kt. */
+/* The first pages of Padia Farmers: the language, the home page with its eight parts, the training and the helper. The questions are in ProjectPages.kt. */
 private val GREEN = Color.parseColor("#1d7a4c")
 internal val heard = mutableSetOf<String>()   // helper texts already spoken since the app was started
 internal val ART = mapOf("pump" to R.drawable.a_pump, "canal" to R.drawable.a_canal, "rain" to R.drawable.a_rain, "farm" to R.drawable.a_farm, "wild" to R.drawable.a_wild, "wet" to R.drawable.a_wet, "free" to R.drawable.a_free, "flag" to R.drawable.a_flag, "dunno" to R.drawable.a_dunno, "hand" to R.drawable.a_hand, "mach" to R.drawable.a_mach, "seed" to R.drawable.a_seed)
@@ -49,30 +49,33 @@ private fun MainActivity.languages(p: LinearLayout, f: (String) -> Unit) = LANGS
 /** The small button on every page: shows the language and changes it. */
 internal fun MainActivity.languageSheet() = sheet { b -> b.head(w("Choose your language", "भाषा चुनिए")); languages(b) { closeHelp(); choose(it); redraw() } }
 
-/* ---------- home: seven parts, one below the other ---------- */
+/* ---------- home: eight parts, one below the other ---------- */
 private class Part(val id: String, val pic: Int, val secs: List<Sec>, val name: String)
-private fun parts() = listOf(Part("reg", R.drawable.a_t_profile, listOf(REGISTRATION), REGISTRATION.text), Part("pre", R.drawable.a_t_form, listOf(PRE), PRE.text), Part("project", R.drawable.a_flag, listOf(PROJECT), PROJECT.text), Part("farm", R.drawable.a_field, listOf(FARM), FARM.text),
-    Part("five", R.drawable.a_farm, BASELINE, w("Baseline survey", "बेसलाइन सर्वे")), Part("awd", R.drawable.a_t_awd, emptyList(), w("AWD training", "AWD ट्रेनिंग")), Part("end", R.drawable.a_hand, listOf(END), END.text))
-private fun MainActivity.nextStep(): String? { val a = get(); return parts().firstOrNull { x -> isOpen(x.id, a) && !(if (x.id == "awd") a("awd_seen") != "" else x.secs.all { full(it, a) }) }?.name }
+private fun parts() = listOf(Part("reg", R.drawable.a_t_profile, listOf(REGISTRATION), REGISTRATION.text), Part("pre", R.drawable.a_t_form, listOf(PRE), PRE.text), Part("kyc", R.drawable.a_flag, GROUPS.getValue("kyc"), "KYC"),
+    Part("five", R.drawable.a_farm, BASELINE, w("Baseline survey", "बेसलाइन सर्वे")), Part("awd", R.drawable.a_t_awd, emptyList(), w("AWD training", "AWD ट्रेनिंग")), Part("end", R.drawable.a_hand, listOf(END), END.text), Part("adviser", R.drawable.pipe, emptyList(), w("Adviser", "सलाहकार")), Part("measure", R.drawable.a_t_measure, GROUPS.getValue("measure"), w("Measurement", "नाप")))
+private fun done(x: Part, a: A) = when (x.id) { "adviser" -> false; "awd" -> a("awd_seen") != ""; "measure" -> full(PIPE, a); else -> x.secs.all { full(it, a) } }
+/** The pipe is fixed before the harvest, so it comes before the survey at the end of the season. The adviser can be asked at any time. */
+private fun next(all: List<Part>, a: A) = listOf("reg", "pre", "kyc", "five", "awd", "measure", "end").map { id -> all.first { it.id == id } }.firstOrNull { isOpen(it.id, a) && !done(it, a) }
+private fun MainActivity.nextStep(): String? = next(parts(), get())?.name
 internal fun MainActivity.homePage(p: LinearLayout) { val a = get(); val all = parts(); val id = a("farm_id")
+    if (store.demo > 0) p.box(GOLD) { words(say("Demo {0}", "डेमो {0}", store.demo), 18f, true); line(this, w("Close the demo", "डेमो बंद कीजिए"), "cross") { closeDemo() } }
     p.words(if (a("name").isEmpty() || !full(REGISTRATION, a)) w("Welcome", "नमस्ते") else say("Hello {0}", "नमस्ते {0}", shownName(a("name"), a)), 20f, true)
     if (id.isNotEmpty()) p.addView(TextView(this).apply { style(w("Farm ID", "खेत आईडी") + ": " + id, 15f, true); background = shape(pale, 10); setPadding(dp(12), dp(5), dp(12), dp(5)) }, wide(4)); p.space(2)
-    fun done(x: Part) = if (x.id == "awd") a("awd_seen") != "" else x.secs.all { full(it, a) }
-    val next = all.firstOrNull { !done(it) && isOpen(it.id, a) }
-    all.forEachIndexed { i, x -> val ok = isOpen(x.id, a) && done(x); val open = isOpen(x.id, a); val closed = full(PRE, a) && ruledOut(a).isNotEmpty(); val out = x.id == "project" && closed
-        val says = if (x.id == "pre" && closed) w("Your field cannot join now", "आपका खेत अभी शामिल नहीं हो सकता") else if (closed && !open) w("Closed", "बंद") else if (ok) w("Complete", "पूरा हुआ") else if (out) w("Your field cannot join now", "आपका खेत अभी शामिल नहीं हो सकता") else if (!open) say("Opens after step {0}", "चरण {0} के बाद खुलेगा", if (x.id == "awd") 3 else if (x.id == "end") 5 else i) else if (x.id == "project" && a("consent") == "no" && full(PROJECT, a)) w("You did not agree", "आप सहमत नहीं हुए") else if (x.secs.size > 1) say("{0} of {1} complete", "{1} में से {0} पूरे", x.secs.count { full(it, a) }, x.secs.size) else if (x.secs.isNotEmpty() && x.secs.any { s -> pages(s, a).any { g -> g.qs.any { !told(it) && a(it.id) != "" } } }) w("Continue", "आगे भरिए") else if (x.id == "end") w("Fill in after the harvest", "कटाई के बाद भरिए") else if (x === next) w("Start here", "यहाँ से शुरू कीजिए") else w("Open", "खुला है")
+    val next = next(all, a)
+    all.forEachIndexed { i, x -> val after = when (x.id) { "five", "awd", "measure" -> 3; "end" -> 4; else -> i }; val ok = isOpen(x.id, a) && done(x, a); val open = isOpen(x.id, a); val closed = full(PRE, a) && ruledOut(a).isNotEmpty(); val out = x.id == "kyc" && closed
+        val says = if (x.id == "adviser") w("Ask anything about paddy and AWD", "धान और AWD के बारे में कुछ भी पूछिए") else if (x.id == "pre" && closed) w("Your field cannot join now", "आपका खेत अभी शामिल नहीं हो सकता") else if (closed && !open) w("Closed", "बंद") else if (ok && x.id == "measure") say("Readings: {0}", "नाप: {0}", readings(a("readings")).size) else if (ok) w("Complete", "पूरा हुआ") else if (out) w("Your field cannot join now", "आपका खेत अभी शामिल नहीं हो सकता") else if (!open) say("Opens after step {0}", "चरण {0} के बाद खुलेगा", after) else if (x.id == "kyc" && a("consent") == "no" && full(PROJECT, a)) w("You did not agree", "आप सहमत नहीं हुए") else if (x.id == "measure") w("First fix the pipe", "पहले पाइप लगाइए") else if (x.secs.size > 1) say("{0} of {1} complete", "{1} में से {0} पूरे", x.secs.count { full(it, a) }, x.secs.size) else if (x.secs.isNotEmpty() && x.secs.any { s -> pages(s, a).any { g -> g.qs.any { !told(it) && a(it.id) != "" } } }) w("Continue", "आगे भरिए") else if (x.id == "end") w("Fill in after the harvest", "कटाई के बाद भरिए") else if (x === next) w("Start here", "यहाँ से शुरू कीजिए") else w("Open", "खुला है")
         tile(p, x.pic, "${i + 1}. ${x.name}", says, ok, !open, x === next, x.id == "pre" && closed) { when {
             closed && !open -> talk(w("Your field cannot join the project now.", "आपका खेत अभी प्रोजेक्ट में शामिल नहीं हो सकता।") + " " + ruledOut(a).joinToString(" ") + " " + w("If an answer is wrong, open the pre-enrollment and change it.", "कोई जवाब गलत हो, तो प्री-एनरोलमेंट खोलकर बदलिए।"), "lock")
-            !open -> talk(say("Please complete step {0} first.", "पहले चरण {0} पूरा कीजिए।", if (x.id == "awd") 3 else if (x.id == "end") 5 else i), "lock")
-            x.id == "awd" -> go(Screen.TRAIN); x.secs.size > 1 -> go(Screen.PROJ); else -> openSection(x.secs[0]) } } }
+            !open -> talk(say("Please complete step {0} first.", "पहले चरण {0} पूरा कीजिए।", after), "lock")
+            x.id == "awd" -> go(Screen.TRAIN); x.id == "adviser" -> go(Screen.ADVISER); x.secs.size > 1 -> openGroup(x.id); else -> openSection(x.secs[0]) } } }
     if (isOpen("awd", a)) p.postDelayed({ if (p.isAttachedToWindow && at == Screen.HOME && !isDestroyed) training() }, 1200)
-    if (a("fixed") != "") { p.space(6); line(p, w("Another farmer", "दूसरे किसान"), "undo") { sheet { b -> b.head(w("Open the app for another farmer?", "दूसरे किसान के लिए ऐप खोलें?")); b.words(w("Your answers stay on this phone. Write your mobile number in step 1 to open them again.", "आपके जवाब इस फ़ोन में रहेंगे। इन्हें फिर से खोलने के लिए चरण 1 में अपना मोबाइल नंबर लिखिए।"))
+    if (a("fixed") != "" && store.demo == 0) { p.space(6); line(p, w("Another farmer", "दूसरे किसान"), "undo") { sheet { b -> b.head(w("Open the app for another farmer?", "दूसरे किसान के लिए ऐप खोलें?")); b.words(w("Your answers stay on this phone. Write your mobile number in step 1 to open them again.", "आपके जवाब इस फ़ोन में रहेंगे। इन्हें फिर से खोलने के लिए चरण 1 में अपना मोबाइल नंबर लिखिए।"))
         glow(b, w("Yes", "हाँ"), "next") { closeHelp(); store.leave(); go(Screen.HOME) }; b.second(w("No, go back", "नहीं, वापस जाइए")) { closeHelp() } } } }
 }
 
 /* ---------- AWD training: the training tool of Padia Horizon ---------- */
 private const val TRAINING = "https://awd-training-tool.vercel.app/"
-/** The training site. It is loaded quietly while the home page is open, so that it is there at once when the farmer opens step 6. */
+/** The training site. It is loaded quietly while the home page is open, so that it is there at once when the farmer opens step 5. */
 @SuppressLint("SetJavaScriptEnabled") internal class Trainer(val act: MainActivity) {
     val web = WebView(act); var ready = false; var failed = false; var changed: () -> Unit = {}
     private fun seen() { if (!ready && !failed) { ready = true; changed() } }
@@ -109,8 +112,9 @@ internal fun MainActivity.trainingPage() { val page = LinearLayout(this).apply {
 
 /* ---------- the helper: explains the page, in writing and with the voice ---------- */
 private fun MainActivity.tipFor(): String = when (at) { Screen.WELCOME -> "भाषा चुनिए। Choose your language."
-    Screen.HOME -> w("There are 7 steps. Do them one after the other, from top to bottom. The step with the green light is next. A green tick means it is complete.", "यहाँ 7 चरण हैं। ऊपर से नीचे, एक के बाद एक कीजिए। जो हरा चमक रहा है, वह अगला चरण है। हरा निशान, यानी चरण पूरा हो गया।") + (nextStep()?.let { " " + say("Your next step is: {0}.", "आपका अगला चरण है: {0}।", it) } ?: "")
-    Screen.PROJ -> w("The baseline survey has three parts. Do them one after the other.", "बेसलाइन सर्वे के तीन हिस्से हैं। एक के बाद एक भरिए।"); Screen.REVIEW -> w("Here you see your answers. You can change them.", "यहाँ आपके जवाब हैं। आप इन्हें बदल सकते हैं।")
+    Screen.HOME -> w("There are 8 steps. Do them one after the other, from top to bottom. The step with the green light is next. A green tick means it is complete.", "यहाँ 8 चरण हैं। ऊपर से नीचे, एक के बाद एक कीजिए। जो हरा चमक रहा है, वह अगला चरण है। हरा निशान, यानी चरण पूरा हो गया।") + (nextStep()?.let { " " + say("Your next step is: {0}.", "आपका अगला चरण है: {0}।", it) } ?: "")
+    Screen.ADVISER -> w("Write or speak your question. The Adviser explains paddy and AWD.", "अपना सवाल लिखिए या बोलिए। सलाहकार धान और AWD के बारे में समझाता है।"); Screen.DEMO -> demoText()
+    Screen.PROJ -> if (group == "kyc") w("The KYC has two parts. Do them one after the other.", "KYC के दो हिस्से हैं। एक के बाद एक भरिए।") else if (group == "measure") w("First fix the AWD pipe in the field. Then you can take readings.", "पहले खेत में AWD पाइप लगाइए। फिर आप नाप ले सकते हैं।") else w("The baseline survey has three parts. Do them one after the other.", "बेसलाइन सर्वे के तीन हिस्से हैं। एक के बाद एक भरिए।"); Screen.REVIEW -> w("Here you see your answers. You can change them.", "यहाँ आपके जवाब हैं। आप इन्हें बदल सकते हैं।")
     Screen.CAMERA -> w("Hold the phone still. Everything must be inside the picture.", "फ़ोन को स्थिर रखिए। सब कुछ फ़ोटो में आना चाहिए।")
     Screen.TRAIN -> w("This is the AWD training. Move the page up and read each part. Then you can answer the questions of the quiz.", "यह AWD की ट्रेनिंग है। पेज को ऊपर खिसकाइए और हर भाग पढ़िए। फिर क्विज़ के सवालों के जवाब दीजिए।")
     else -> questionTip() }

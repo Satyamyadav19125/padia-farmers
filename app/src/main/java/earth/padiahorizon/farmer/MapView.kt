@@ -16,12 +16,14 @@ private const val DEEP = 18   // the closest satellite pictures that exist almos
  *  The pictures are the same as in Padia Field (Esri World Imagery). They stay on the phone, so a place that was open once also opens without internet. */
 @SuppressLint("ViewConstructor") class MapView(c: Context, val corners: MutableList<Pair<Double, Double>>, start: Pair<Double, Double>?) : View(c) {
     var changed: (() -> Unit)? = null; var frozen = false
+    /** closed: the finished field is only shown. pipe: the place of the pipe. pinned: a tap marks a place. */
+    var closed = false; var pipe: Pair<Double, Double>? = null; set(v) { field = v; invalidate() }; var pinned: ((Pair<Double, Double>) -> Unit)? = null
     /** Where the farmer stands. */
     var me: Pair<Double, Double>? = null; set(v) { field = v; invalidate() }
     private val d = resources.displayMetrics.density; private val tile = 256 * d.coerceAtMost(2.5f)
     private var zoom = if (corners.isNotEmpty() || start != null) 17.5 else 4.2; private var lat = 22.5; private var lon = 80.0
     private val pic = Paint(Paint.FILTER_BITMAP_FLAG); private val fill = Paint(1).apply { color = 0x665fae6d }; private val line = Paint(1).apply { color = 0xffffffff.toInt(); style = Paint.Style.STROKE; strokeWidth = 3 * d; strokeJoin = Paint.Join.ROUND }
-    private val dot = Paint(1).apply { color = 0xff1d7a4c.toInt() }; private val blue = Paint(1).apply { color = 0xff2f7de1.toInt() }; private val white = Paint(1).apply { color = Color.WHITE }; private val small = Paint(1).apply { color = Color.WHITE; textSize = 11 * d; setShadowLayer(3f, 0f, 0f, Color.BLACK) }
+    private val dot = Paint(1).apply { color = 0xff1d7a4c.toInt() }; private val blue = Paint(1).apply { color = 0xff2f7de1.toInt() }; private val pin = Paint(1).apply { color = 0xffe2571c.toInt() }; private val white = Paint(1).apply { color = Color.WHITE }; private val small = Paint(1).apply { color = Color.WHITE; textSize = 11 * d; setShadowLayer(3f, 0f, 0f, Color.BLACK) }
     private val memory = object : LruCache<String, Bitmap>(24 * 1024) { override fun sizeOf(k: String, b: Bitmap) = b.byteCount / 1024 }
     private val asked = mutableSetOf<String>(); private var work = Executors.newFixedThreadPool(4); private val dir = File(c.cacheDir, "tiles").apply { mkdirs() }
     init { (if (corners.isNotEmpty()) corners.map { it.first }.average() to corners.map { it.second }.average() else start)?.let { lat = it.first; lon = it.second } }
@@ -35,8 +37,9 @@ private const val DEEP = 18   // the closest satellite pictures that exist almos
     override fun onDraw(c: Canvas) { c.drawColor(0xff4a5a4f.toInt()); val z = floor(zoom + .3).toInt().coerceIn(2, DEEP); val n = 1 shl z; val s = scale() / n; val x0 = wx(lon) * n - width / 2 / s; val y0 = wy(lat) * n - height / 2 / s
         for (ty in floor(y0).toInt()..floor(y0 + height / s).toInt()) for (tx in floor(x0).toInt()..floor(x0 + width / s).toInt()) { if (ty !in 0 until n) continue; val l = ((tx - x0) * s).toFloat(); val t = ((ty - y0) * s).toFloat(); val r = RectF(l, t, l + s.toFloat() + 1, t + s.toFloat() + 1); val x = Math.floorMod(tx, n)
             val b = picture(z, x, ty); if (b != null) c.drawBitmap(b, null, r, pic) else for (up in 1..3) { val q = memory.get("${z - up}_${x shr up}_${ty shr up}") ?: continue; val k = 256 shr up; val a = (x - ((x shr up) shl up)) * k; val e = (ty - ((ty shr up) shl up)) * k; c.drawBitmap(q, Rect(a, e, a + k, e + k), r, pic); break } }
-        if (corners.isNotEmpty()) { val p = Path(); corners.forEachIndexed { i, (a, o) -> if (i == 0) p.moveTo(px(o), py(a)) else p.lineTo(px(o), py(a)) }; if (corners.size > 2 && !frozen) { p.close() }; if (corners.size > 2) c.drawPath(p, fill); c.drawPath(p, line)
+        if (corners.isNotEmpty()) { val p = Path(); corners.forEachIndexed { i, (a, o) -> if (i == 0) p.moveTo(px(o), py(a)) else p.lineTo(px(o), py(a)) }; if (corners.size > 2 && (closed || !frozen)) { p.close() }; if (corners.size > 2) c.drawPath(p, fill); c.drawPath(p, line)
             if (!frozen || corners.size == 1) corners.forEach { (a, o) -> c.drawCircle(px(o), py(a), 9 * d, white); c.drawCircle(px(o), py(a), 6.5f * d, dot) } }
+        pipe?.let { (a, o) -> val x = px(o); val y = py(a); val r = 13 * d; val top = y - 25 * d; val s = Path().apply { moveTo(x, y); cubicTo(x - 5 * d, y - 11 * d, x - r, y - 16 * d, x - r, top); arcTo(RectF(x - r, top - r, x + r, top + r), 180f, 180f); cubicTo(x + r, y - 16 * d, x + 5 * d, y - 11 * d, x, y); close() }; c.drawPath(s, pin); c.drawPath(s, line); c.drawCircle(x, top, 4.5f * d, white) }
         me?.let { (a, o) -> c.drawCircle(px(o), py(a), 9 * d, white); c.drawCircle(px(o), py(a), 6.5f * d, blue) }
         c.drawText("Esri", width - 30 * d, height - 7 * d, small) }
 
@@ -57,6 +60,6 @@ private const val DEEP = 18   // the closest satellite pictures that exist almos
         when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { lx = e.x; ly = e.y; far = false; two = false; held = if (frozen) -1 else corners.indices.minByOrNull { hypot(px(corners[it].second) - e.x, py(corners[it].first) - e.y) }?.takeIf { hypot(px(corners[it].second) - e.x, py(corners[it].first) - e.y) < 26 * d } ?: -1 }
             MotionEvent.ACTION_POINTER_DOWN -> { two = true; held = -1 }
             MotionEvent.ACTION_MOVE -> if (!two) { if (!far && hypot(e.x - lx, e.y - ly) > 8 * d) { far = true; if (held < 0) { lx = e.x; ly = e.y } }; if (far) { if (held >= 0) { corners[held] = at(e.x, e.y); invalidate() } else { move(e.x - lx, e.y - ly); lx = e.x; ly = e.y } } }
-            MotionEvent.ACTION_UP -> if (!two) { if (far && held >= 0) changed?.invoke() else if (!far && held < 0 && !frozen) { corners += at(e.x, e.y); invalidate(); changed?.invoke() } } }
+            MotionEvent.ACTION_UP -> if (!two) { if (far && held >= 0) changed?.invoke() else if (!far && pinned != null) pinned?.invoke(at(e.x, e.y)) else if (!far && held < 0 && !frozen) { corners += at(e.x, e.y); invalidate(); changed?.invoke() } } }
         return true }
 }

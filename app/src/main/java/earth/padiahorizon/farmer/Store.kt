@@ -24,6 +24,15 @@ class Store(c: Context) {
     /** The answers given so far move to this number. */
     fun move(phone: String) { val had = a.toMap(); p.edit().remove(key + "a").commit(); now = phone; use(phone); putAll(had) }
     fun leave() { now = ""; use("") }
+    /* Padia Farmers, demo forms: up to 10, each with its own answers under "demo1" to "demo10". The farmer who used the app before is remembered. */
+    val demo: Int get() = if (key.startsWith("demo")) key.drop(4).toIntOrNull() ?: 0 else 0
+    fun demos() = (1..10).filter { p.contains("demo${it}a") }
+    /** The answers of a demo form that is not open. */
+    fun peek(n: Int) = map(p.getString("demo${n}a", "{}")!!)
+    fun openDemo(n: Int) { if (demo == 0) p.edit().putString("real", key).commit(); now = "demo$n"; use(now); if ("p.demo" !in a) putAll(mapOf("p.demo" to "1", "p.farm_id" to "DEMO_FARM_%02d".format(java.util.Locale.ENGLISH, n))) }
+    fun closeDemo() { if (demo == 0) return; val real = p.getString("real", "")!!; p.edit().remove("real").commit(); now = real; use(real) }
+    /** Removes a demo form and gives its answers back, so that its photos can be deleted. */
+    fun dropDemo(n: Int): Map<String, String> { val had = peek(n); if (demo == n) closeDemo(); p.edit().remove("demo${n}a").commit(); return had }
     private fun s(k: String) = p.getString(key + k, "")!!; private fun s(k: String, v: String) { p.edit().putString(key + k, v).commit() }
     private fun b(k: String) = p.getBoolean(key + k, false); private fun b(k: String, v: Boolean) { p.edit().putBoolean(key + k, v).commit() }
     /** This phone's secret key. The server knows the farmer by it. */
