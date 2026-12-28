@@ -34,9 +34,9 @@ import java.util.*
 import kotlin.math.abs
 
 /** Padia Farmers: WELCOME, HOME, then FORM (pre-enrollment), ADVISOR and JOIN (project enrollment). Padia Horizon: LOGIN, SIGNUP, PASS, ROLE, TEAM, FARMER, ENR, SENT, STOPPED. */
-enum class Screen { HOME, ADVISOR, JOIN, PROFILE, EDIT, MEASURE, CAMERA, CHECK, PLACE, WELCOME, LOGIN, SIGNUP, PASS, ROLE, PROJECT, FORM, REVIEW, TRAIN, TEAM, FARMER, ENR, SENT, STOPPED, PROJ, PQ, PDONE, YEARS, SEASONS, WEB }
-/** The pages of the six steps of the project enrollment. PROJ: the baseline survey. PQ: questions. PDONE: the answers. WEB: the training site. */
-internal val STEPS = setOf(Screen.PROJ, Screen.PQ, Screen.PDONE, Screen.YEARS, Screen.SEASONS, Screen.WEB)
+enum class Screen { HOME, ADVISOR, JOIN, PROFILE, EDIT, MEASURE, CAMERA, CHECK, PLACE, WELCOME, LOGIN, SIGNUP, PASS, ROLE, PROJECT, FORM, REVIEW, TRAIN, TEAM, FARMER, ENR, SENT, STOPPED, PROJ, PQ, PDONE, YEARS, SEASONS, WEB, DEMO }
+/** The pages of the six steps of the project enrollment. PROJ: the parts of a mother section (KYC, baseline survey, measurement). DEMO: the demo forms. PQ: questions. PDONE: the answers. WEB: the training site. */
+internal val STEPS = setOf(Screen.PROJ, Screen.PQ, Screen.PDONE, Screen.YEARS, Screen.SEASONS, Screen.WEB, Screen.DEMO)
 
 private const val LINE = .55f   // where the water line sits on the camera screen, from the top
 
@@ -75,7 +75,8 @@ class MainActivity : ComponentActivity() {
     internal fun allow(p: String, then: (Boolean) -> Unit) { if (has(p)) then(true) else { allowed = then; ask1.launch(p) } }
 
     override fun onCreate(b: Bundle?) {
-        super.onCreate(b); enableEdgeToEdge(SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT), SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT))
+        super.onCreate(b); if (!TEAM) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)   // no screenshots and no screen recording, and no picture of the page in the list of open apps
+        enableEdgeToEdge(SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT), SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT))
         store = Store(this); root = FrameLayout(this); behind = ImageView(this).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
         val base = FrameLayout(this).apply { setBackgroundColor(Color.WHITE); addView(behind, FrameLayout.LayoutParams(FULL, FULL)); addView(root, FrameLayout.LayoutParams(FULL, FULL)) }; setContentView(base)
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, i -> val s = i.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime() or WindowInsetsCompat.Type.displayCutout()); v.setPadding(s.left, s.top, s.right, s.bottom); i }
@@ -88,8 +89,8 @@ class MainActivity : ComponentActivity() {
     /** The steps of the project enrollment have more on one page, so everything there is a little smaller. */
     internal val slim get() = at in STEPS
     internal val good2 = Color.parseColor("#1c8a4f"); internal val sea = Color.parseColor("#3fa6d3")
-    /** The demo app: a random number that belongs to nobody (Indian mobile numbers never start with 5), a name, and nothing remembered. */
-    private fun demo() { File(filesDir, "photos").deleteRecursively(); typing = false; scan = null; heard.clear(); advisorClose(); store.startAgain(); store.put("phone", "55${(10000000..99999999).random()}"); store.put("name", "Demo Farmer") }
+    /** The demo app: a random number that belongs to nobody (Indian mobile numbers never start with 5), a name, and nothing remembered. Only the demo forms stay (Field.kt), with their photos. */
+    private fun demo() { val stay = store.forget(); File(filesDir, "photos").listFiles()?.forEach { if (it.name !in stay) it.delete() }; typing = false; scan = null; heard.clear(); advisorClose(); store.put("phone", "55${(10000000..99999999).random()}"); store.put("name", "Demo Farmer") }
     /** The icon was tapped while the app was still open: the demo starts again. Coming back another way (after a message, a call, the camera) goes on where it was. */
     override fun onNewIntent(i: android.content.Intent) { super.onNewIntent(i); if (BuildConfig.DEMO && i.action == android.content.Intent.ACTION_MAIN) { closeHelp(); demo(); go(Screen.WELCOME) } }
     internal fun first() = if (TEAM) (if (store.me.isEmpty()) Screen.LOGIN else if (store.role.isEmpty()) Screen.ROLE else Screen.PROJECT) else if (store.status != Status.NEW) Screen.HOME else Screen.WELCOME
@@ -99,14 +100,14 @@ class MainActivity : ComponentActivity() {
     internal fun motion() = getSystemService(android.hardware.SensorManager::class.java)
     override fun onStop() { super.onStop(); deaf(); if (at == Screen.PQ) closeHelp(); if (at == Screen.ADVISOR) advisorQuiet(); if (TEAM) { Lean.stop(motion()); contentResolver.unregisterContentObserver(watch) }; hush(); stopGps() }
     override fun onDestroy() { super.onDestroy(); advisorClose(); trainer?.takeIf { it.act === this }?.let { it.web.destroy(); trainer = null }; worker.shutdown(); net.shutdown(); tts?.shutdown() }
-    override fun onStart() { super.onStart(); listen(); if (TEAM) { Lean.start(motion()); contentResolver.registerContentObserver(Settings.Global.getUriFor("padia_background"), false, watch); watch.onChange(false) }; if (walking) startGps() else if (at == Screen.PLACE) go(at) else if (at == Screen.CAMERA || at == Screen.CHECK) startGps() else if (at == Screen.ADVISOR) go(at) else if (at == Screen.HOME || at == Screen.JOIN || at == Screen.PROFILE) { if (sheet == null) { store.load(); go(at) } } else if (at == Screen.MEASURE || at == Screen.TEAM || at == Screen.PROJECT) go(at) }
+    override fun onStart() { super.onStart(); listen(); if (TEAM) { Lean.start(motion()); contentResolver.registerContentObserver(Settings.Global.getUriFor("padia_background"), false, watch); watch.onChange(false) }; if (walking || at == Screen.PQ && placeChanged != null) startGps() else if (at == Screen.PLACE) go(at) else if (at == Screen.CAMERA || at == Screen.CHECK) startGps() else if (at == Screen.ADVISOR) go(at) else if (at == Screen.HOME || at == Screen.JOIN || at == Screen.PROFILE) { if (sheet == null) { store.load(); go(at) } } else if (at == Screen.MEASURE || at == Screen.TEAM || at == Screen.PROJECT) go(at) }
 
     internal fun goBack() { hush(); when (at) {
         Screen.FORM -> if (formStep > 0) { formStep--; go(at) } else go(Screen.HOME)
         Screen.TRAIN -> if (lesson > 0) { lesson--; go(at) } else go(Screen.JOIN)
         Screen.WEB -> trainingBack(); Screen.PROJ -> go(Screen.JOIN); Screen.PQ, Screen.PDONE, Screen.YEARS, Screen.SEASONS -> sectionBack()
         Screen.ENR -> if (store.step > 0) { store.step--; go(at) } else go(if (TEAM) Screen.FARMER else Screen.JOIN)
-        Screen.EDIT -> go(if (ret == Screen.ADVISOR && !mapped()) Screen.HOME else ret); Screen.SIGNUP -> go(Screen.LOGIN); Screen.PASS, Screen.TEAM -> go(Screen.PROJECT); Screen.PROFILE, Screen.MEASURE -> go(Screen.JOIN); Screen.ADVISOR -> advisorBack(); Screen.REVIEW, Screen.JOIN -> go(Screen.HOME); Screen.FARMER, Screen.SENT, Screen.STOPPED -> go(if (TEAM) base else Screen.JOIN)
+        Screen.EDIT -> go(if (ret == Screen.ADVISOR && !mapped()) Screen.HOME else ret); Screen.SIGNUP -> go(Screen.LOGIN); Screen.PASS, Screen.TEAM -> go(Screen.PROJECT); Screen.PROFILE, Screen.MEASURE -> go(Screen.JOIN); Screen.ADVISOR -> advisorBack(); Screen.REVIEW, Screen.JOIN, Screen.DEMO -> go(Screen.HOME); Screen.FARMER, Screen.SENT, Screen.STOPPED -> go(if (TEAM) base else Screen.JOIN)
         Screen.CAMERA -> go(if (doc != null) from else Screen.MEASURE); Screen.CHECK -> go(Screen.CAMERA); Screen.PLACE -> go(Screen.CHECK); else -> leave() } }
     /** Back on the first page stays in the app; the Home button of the phone leaves it. */
     private fun leave() {}
@@ -126,7 +127,7 @@ class MainActivity : ComponentActivity() {
             if (photo == 0) behind.setImageDrawable(if (sky) Sky() else null) else behind.setImageResource(photo)
             behind.layoutParams = FrameLayout.LayoutParams(FULL, if (open || sky) FULL else dp(high + 30) + maxOf(root.paddingTop, dp(40))); cover(if (!reg || open || sky) null else if (q.id == "other" && asks) .72f else .6f)
             val page = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(12), dp(20), dp(if (open) 14 else if (to in CALM || to in STEPS) 26 else 120)) }
-            when (to) { Screen.WELCOME -> welcomePage(page); Screen.LOGIN -> login(page); Screen.SIGNUP -> signup(page); Screen.PASS -> pass(page); Screen.ROLE -> role(page); Screen.HOME -> homePage(page); Screen.PROFILE -> profilePage(page); Screen.JOIN -> joinPage(page); Screen.FORM -> askPage(page); Screen.EDIT -> if (TEAM) question(page) else askPage(page); Screen.ENR -> if (TEAM) question(page) else selfPage(page); Screen.REVIEW -> reviewPage(page); Screen.TRAIN -> trainPage(page); Screen.MEASURE -> measure(page); Screen.PLACE -> place(page); Screen.PROJ -> baselinePage(page); Screen.PQ -> questionsPage(page); Screen.PDONE -> answersPage(page); Screen.YEARS -> yearsPage(page); Screen.SEASONS -> seasonsPage(page)
+            when (to) { Screen.WELCOME -> welcomePage(page); Screen.LOGIN -> login(page); Screen.SIGNUP -> signup(page); Screen.PASS -> pass(page); Screen.ROLE -> role(page); Screen.HOME -> homePage(page); Screen.PROFILE -> profilePage(page); Screen.JOIN -> joinPage(page); Screen.FORM -> askPage(page); Screen.EDIT -> if (TEAM) question(page) else askPage(page); Screen.ENR -> if (TEAM) question(page) else selfPage(page); Screen.REVIEW -> reviewPage(page); Screen.TRAIN -> trainPage(page); Screen.MEASURE -> measure(page); Screen.PLACE -> place(page); Screen.PROJ -> groupPage(page); Screen.DEMO -> demoPage(page); Screen.PQ -> questionsPage(page); Screen.PDONE -> answersPage(page); Screen.YEARS -> yearsPage(page); Screen.SEASONS -> seasonsPage(page)
                 Screen.PROJECT -> project(page); Screen.TEAM -> team(page); Screen.FARMER -> farmer(page); Screen.SENT -> sent(page); Screen.STOPPED -> stopped(page); else -> check(page) }
             val all = if (!reg) page else LinearLayout(this).apply { orientation = LinearLayout.VERTICAL
                 addView(onPhoto(asks), LinearLayout.LayoutParams(FULL, dp(high)))
@@ -146,7 +147,7 @@ class MainActivity : ComponentActivity() {
     internal fun pill() = TextView(this).apply { style(if (hindi) "English" else "हिन्दी", 16f, true); gravity = Gravity.CENTER; minHeight = dp(46); setPadding(dp(18), dp(4), dp(18), dp(4)); background = shape(Color.WHITE, 23); setOnClickListener { store.hi = !store.hi; hindi = store.hi; redraw() } }
     /** The row that lies on a photo: back on the left, listen and language on the right. */
     internal fun onPhoto(back: Boolean) = LinearLayout(this).apply { gravity = Gravity.TOP; setPadding(dp(16), dp(10), dp(16), 0)
-        if (back) addView(back(Color.WHITE), LinearLayout.LayoutParams(dp(46), dp(46))); addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
+        if (back) addView(back(Color.WHITE), LinearLayout.LayoutParams(dp(46), dp(46))); if (!TEAM && at == Screen.HOME) addView(demoPill()); addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
         if (at == Screen.FORM) addView(ImageView(context).apply { setImageResource(R.drawable.listen); scaleType = ImageView.ScaleType.CENTER; background = shape(Color.WHITE, 23); contentDescription = w("Read this page aloud", "यह पेज पढ़कर सुनाइए"); setOnClickListener { page()?.let { read(it) } } }, LinearLayout.LayoutParams(dp(46), dp(46)).apply { rightMargin = dp(10) })
         addView(pill()) }
     /** An opening page: photo behind, the name on top, then whatever comes at the bottom. */
@@ -384,7 +385,7 @@ class MainActivity : ComponentActivity() {
     internal fun camera() {
         val view = PreviewView(this).apply { implementationMode = PreviewView.ImplementationMode.COMPATIBLE }; root.addView(view, FrameLayout.LayoutParams(FULL, FULL))
         root.addView(back(Color.WHITE), FrameLayout.LayoutParams(dp(52), dp(52)).apply { setMargins(dp(12), dp(12), 0, 0) })
-        root.addView(TextView(this).apply { style(when (doc?.id) { null -> w("Put the line where the water touches the ruler", "लाइन को वहाँ रखिए, जहाँ पानी रूलर को छूता है"); "photo" -> w("Show your face", "अपना चेहरा दिखाइए"); "tphoto" -> w("Show the farmer and the pipe", "किसान और पाइप दिखाइए"); "idc", "p.id_photo", "p.resp_id_photo" -> w("Put the card inside the frame", "कार्ड को चौखट के अंदर रखिए"); else -> w("Show the whole paper", "पूरा काग़ज़ दिखाइए") }, 18f, true); background = shape(Color.WHITE, 14); setPadding(dp(14), dp(9), dp(14), dp(9)) }, FrameLayout.LayoutParams(WRAP, WRAP).apply { setMargins(dp(12), dp(76), dp(12), 0) })
+        root.addView(TextView(this).apply { style(when (doc?.id) { null -> w("Put the line where the water touches the ruler", "लाइन को वहाँ रखिए, जहाँ पानी रूलर को छूता है"); "photo" -> w("Show your face", "अपना चेहरा दिखाइए"); "tphoto" -> w("Show the farmer and the pipe", "किसान और पाइप दिखाइए"); "idc", "p.id_photo", "p.resp_id_photo" -> w("Put the card inside the frame", "कार्ड को चौखट के अंदर रखिए"); "p.r_photo" -> w("Show the scale and the water", "स्केल और पानी दिखाइए"); "p.r_around" -> w("Show the field around the pipe", "पाइप के आसपास का खेत दिखाइए"); else -> w("Show the whole paper", "पूरा काग़ज़ दिखाइए") }, 18f, true); background = shape(Color.WHITE, 14); setPadding(dp(14), dp(9), dp(14), dp(9)) }, FrameLayout.LayoutParams(WRAP, WRAP).apply { setMargins(dp(12), dp(76), dp(12), 0) })
         val press = !TEAM && doc != null; val shutter = (if (press) cameraButton() else if (TEAM) View(this) else ico("cam", 38).apply { scaleType = ImageView.ScaleType.CENTER }).apply { contentDescription = w("Take photo", "फ़ोटो लीजिए"); isEnabled = false; alpha = .5f; if (!press) background = shape(Color.WHITE, 40, ink, 6) }
         root.addView(shutter, if (press) FrameLayout.LayoutParams(FULL, WRAP, Gravity.BOTTOM).apply { setMargins(dp(14), 0, dp(14), dp(22)) } else FrameLayout.LayoutParams(dp(80), dp(80), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(26) })
         if (!TEAM && doc != null) root.addView(FrameView(this, if (doc?.id == "idc" || doc?.id?.endsWith("id_photo") == true) .63f else 1.1f), 1, FrameLayout.LayoutParams(FULL, FULL))

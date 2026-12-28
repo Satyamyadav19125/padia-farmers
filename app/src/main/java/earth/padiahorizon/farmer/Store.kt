@@ -55,6 +55,17 @@ class Store(c: Context) {
     fun json() = JSONObject(a as Map<*, *>).toString()
     fun put(k: String, v: String?) { if (v.isNullOrBlank()) a.remove(k) else a[k] = v; p.edit().putString(key + "a", json()).apply() }
     fun putAll(m: Map<String, String>) { a.putAll(m); p.edit().putString(key + "a", json()).commit() }
+    /* Demo forms: up to 10, each with its own answers under "demo1" to "demo10". The farmer of the app stays under "". */
+    val demo: Int get() = if (key.startsWith("demo")) key.drop(4).toIntOrNull() ?: 0 else 0
+    fun demos() = (1..10).filter { p.contains("demo${it}a") }
+    /** The answers of a demo form that is not open. */
+    fun peek(n: Int) = map(p.getString("demo${n}a", "{}")!!)
+    fun openDemo(n: Int) { use("demo$n"); if ("p.demo" !in a) putAll(mapOf("p.demo" to "1", "p.farm_id" to "DEMO_FARM_%02d".format(java.util.Locale.ENGLISH, n))) }
+    fun closeDemo() { if (demo != 0) use("") }
+    /** Removes a demo form and gives its answers back, so that its photos can be deleted. */
+    fun dropDemo(n: Int): Map<String, String> { val had = peek(n); if (demo == n) closeDemo(); val e = p.edit(); p.all.keys.filter { Regex("demo$n\\D.*").matches(it) }.forEach { e.remove(it) }; e.commit(); return had }
+    /** Forgets the farmer of the demo app, but not the demo forms and not the farmers of version 0.14 (under their mobile number). Gives back what stays, so that its photos stay too. */
+    fun forget(): String { val stay = p.all.filterKeys { Regex("(demo\\d+|\\d{10})\\D.*|now|hi|lang").matches(it) }; val e = p.edit(); p.all.keys.filter { it !in stay }.forEach { e.remove(it) }; e.commit(); use(""); return stay.values.joinToString(" ") }
     fun startAgain() { val h = hi; p.edit().clear().commit(); hi = h; use("") }
     fun add(r: Reading): Boolean { readings.add(0, r); return save() }
     private fun save() = p.edit().putString(key + "readings", JSONArray(readings.map { r -> JSONObject().put("ruler", r.ruler).put("at", r.at).put("photo", r.photo).putOpt("lat", r.lat).putOpt("lon", r.lon).putOpt("acc", r.accuracy?.toDouble()).putOpt("app", r.app) }).toString()).commit()

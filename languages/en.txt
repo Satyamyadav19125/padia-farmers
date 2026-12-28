@@ -27,7 +27,7 @@ Yes
 No, go back
 The training needs internet. Please switch it on and try again.
 Try again
-There are 7 steps. Do them one after the other, from top to bottom. The step with the green light is next. A green tick means it is complete.
+There are 8 steps. Do them one after the other, from top to bottom. The step with the green light is next. A green tick means it is complete.
 Your next step is: {0}.
 The baseline survey has three parts. Do them one after the other.
 Here you see your answers. You can change them.
@@ -385,3 +385,83 @@ This phone has no voice for this language. It can be added in the phone’s sett
 Add a voice
 Back
 Your photo
+The KYC has two parts. Do them one after the other.
+Adviser
+Ask anything about paddy and AWD
+Measurement
+How to fix the AWD pipe
+Take a reading
+First fix the pipe
+Readings: {0}
+First fix the AWD pipe in the field. Then you can take readings.
+The AWD pipe
+The AWD pipe is 30 cm long. The lower half has holes, the upper half has no holes.
+Put the half with the holes into the soil: 15 cm below the ground.
+The other half stays above the ground: 15 cm.
+Take the mud out of the pipe, down to the bottom. Then the pipe shows the water in the soil.
+Choose a place that is easy to reach, about 1 metre away from the bund.
+Tick each step that you have done
+My pipe is 30 cm long and has holes in the lower half
+15 cm of the pipe are in the soil
+15 cm of the pipe are above the ground
+I have taken the mud out of the pipe
+Do all the steps first. Then tick them.
+Where is your pipe?
+Stand next to the pipe and press the button, or tap its place on the map.
+The pipe is here, where I stand
+The pipe lies outside your field on the map.
+The place of the pipe is marked.
+Your field
+Your pipe
+Your place
+Go to your pipe
+You are {0} m away from the pipe.
+Did you take the mud out of the pipe?
+Do this before every reading.
+First take the mud out of the pipe.
+How many cm of the pipe are above the ground?
+Measure outside, from the ground to the top of the pipe, for example 14, 15 or 18 cm.
+The pipe is only 30 cm long.
+Usually 15 cm of the pipe are above the ground.
+How many cm of water are in the pipe?
+Put the scale into the pipe, down to the bottom. Read the number where the water ends. Write 0 if there is no water.
+Photo of the scale inside the pipe
+Photo of the field around the pipe
+You can leave this empty.
+Do you want to add something?
+Save the place of this reading
+Stay next to the pipe and press the button.
+The water is {0} cm above the ground.
+The water is {0} cm below the ground.
+The water is level with the ground.
+There is no water in the pipe.
+It is time to give water.
+You do not need to give water yet. When the paddy flowers, keep water in the field.
+Your readings
+Your reading is saved.
+Outside: {0} cm. Water inside: {1} cm.
+Your field is not marked on the map yet.
+Demo
+Demo forms
+You can add up to 10 demo forms and fill them in yourself. They stay on this phone until you remove them.
+Add a demo form
+Demo {0}
+Remove this demo form?
+All its answers and photos will be deleted.
+Close the demo
+There are already 10 demo forms. Remove one first.
+Ask me about paddy and AWD, in your own language.
+Write your question
+Speak
+Listening. Please speak now.
+Ask
+Questions that farmers ask
+I did not understand the question. Ask it in other words, or choose one below.
+The microphone is not allowed. Allow it in the settings.
+Listening does not work here. Write your question, or use the microphone of your keyboard.
+I did not hear anything. Please try again.
+Your question goes over the internet to an AI. Do not write your name, phone number, Aadhaar number or bank account.
+This answer comes from an AI. It can make mistakes.
+Show the scale and the water
+Show the field around the pipe
+Write or speak your question. The Adviser explains paddy and AWD.

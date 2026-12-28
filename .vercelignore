@@ -1,0 +1,5 @@
+# Only the website is built on Vercel. These parts belong to the Android app only.
+advisor/
+gradle/
+app/src/test/
+app/src/main/java/

@@ -26,10 +26,11 @@ internal fun MainActivity.share() { val a = store.a
 
 /* ---------- the six steps ---------- */
 private class Part(val id: String, val pic: Int, val secs: List<Sec>, val name: String, val after: Int)
-private fun parts() = listOf(Part("reg", R.drawable.a_field, listOf(REGISTRATION), REGISTRATION.text, 0), Part("project", R.drawable.a_flag, listOf(PROJECT), PROJECT.text, 1), Part("farm", R.drawable.a_t_profile, listOf(FARM), FARM.text, 2),
-    Part("five", R.drawable.a_farm, BASELINE, w("Baseline survey", "बेसलाइन सर्वे"), 3), Part("awd", R.drawable.a_t_awd, emptyList(), w("AWD training", "AWD ट्रेनिंग"), 2), Part("end", R.drawable.a_hand, listOf(END), END.text, 4))
-private fun MainActivity.done(x: Part, a: A) = if (x.id == "awd") a("awd_seen") != "" || "awdok" in store.a else x.secs.all { full(it, a) }
-private fun MainActivity.nextPart(): Part? { val a = get(); return parts().firstOrNull { isOpen(it.id, a) && !done(it, a) } }
+private fun parts() = listOf(Part("reg", R.drawable.a_field, listOf(REGISTRATION), REGISTRATION.text, 0), Part("kyc", R.drawable.a_flag, GROUPS.getValue("kyc"), "KYC", 1),
+    Part("five", R.drawable.a_farm, BASELINE, w("Baseline survey", "बेसलाइन सर्वे"), 2), Part("awd", R.drawable.a_t_awd, emptyList(), w("AWD training", "AWD ट्रेनिंग"), 2), Part("end", R.drawable.a_hand, listOf(END), END.text, 3), Part("measure", R.drawable.a_t_measure, GROUPS.getValue("measure"), w("Measurement", "नाप"), 2))
+private fun MainActivity.done(x: Part, a: A) = if (x.id == "awd") a("awd_seen") != "" || "awdok" in store.a else if (x.id == "measure") full(PIPE, a) else x.secs.all { full(it, a) }
+/** The pipe is fixed before the harvest, so it comes before the survey at the end of the season. */
+private fun MainActivity.nextPart(): Part? { val a = get(); return parts().sortedBy { it.id == "end" }.firstOrNull { isOpen(it.id, a) && !done(it, a) } }
 internal fun MainActivity.nextStep() = nextPart()?.name
 /** Demo only: the project enrollment was opened without the pre-enrollment. */
 private fun early(a: A) = BuildConfig.DEMO && !full(PRE, a) && a("open_reg") != ""
@@ -44,11 +45,11 @@ internal fun MainActivity.stepsPart(p: LinearLayout) { val a = get(); val all = 
     else if (out) p.box(Color.parseColor("#ffe9a8")) { head(w("Your field cannot join now", "आपका खेत अभी शामिल नहीं हो सकता")); ruledOut(a).forEach { words(it, 17f) }; words(w("If an answer is wrong, open the pre-enrollment and change it. The advisor stays open for you.", "कोई जवाब गलत हो, तो प्री-एनरोलमेंट खोलकर बदलिए। सलाहकार आपके लिए खुला रहेगा।"), 17f); line(this, w("Pre-enrollment", "प्री-एनरोलमेंट"), "pen") { openForm() } }
     if (id.isNotEmpty()) p.addView(TextView(this).apply { style(w("Farm ID", "खेत आईडी") + ": " + id, 15f, true); background = shape(pale, 10); setPadding(dp(12), dp(5), dp(12), dp(5)) }, wide(6)); p.space(6)
     all.forEachIndexed { i, x -> val open = isOpen(x.id, a); val ok = open && done(x, a); val passed = x.secs.any { a("skip_${it.id}") != "" }
-        val says = if (ok && passed) w("Skipped (demo)", "छोड़ा गया (डेमो)") else if (ok) w("Complete", "पूरा हुआ") else if (out && !open) w("Closed", "बंद") else if (open) w(if (x.id == next) "Start here" else "Open", if (x.id == next) "यहाँ से शुरू कीजिए" else "खुला है") else if (x.after == 0) w("Opens after the pre-enrollment", "प्री-एनरोलमेंट के बाद खुलेगा") else say("Opens after step {0}", "चरण {0} के बाद खुलेगा", x.after)
-        val enter = { if (x.id == "awd") go(Screen.WEB) else if (x.secs.size > 1) go(Screen.PROJ) else openSection(x.secs[0]) }
+        val says = if (ok && passed) w("Skipped (demo)", "छोड़ा गया (डेमो)") else if (ok && x.id == "measure") say("Readings: {0}", "नाप: {0}", readings(a("readings")).size) else if (ok) w("Complete", "पूरा हुआ") else if (out && !open) w("Closed", "बंद") else if (open) w(if (x.id == next) "Start here" else "Open", if (x.id == next) "यहाँ से शुरू कीजिए" else "खुला है") else if (x.after == 0) w("Opens after the pre-enrollment", "प्री-एनरोलमेंट के बाद खुलेगा") else say("Opens after step {0}", "चरण {0} के बाद खुलेगा", x.after)
+        val enter = { if (x.id == "awd") go(Screen.WEB) else if (x.secs.size > 1) openGroup(x.id) else openSection(x.secs[0]) }
         tile(p, x.pic, "${i + 1}. ${x.name}", says, ok, !open, x.id == next) { if (open) enter() else { val why = if (out) w("Your field cannot join the project now.", "आपका खेत अभी प्रोजेक्ट में शामिल नहीं हो सकता।") else if (x.after == 0) w("First fill in the pre-enrollment.", "पहले प्री-एनरोलमेंट भरिए।") else say("Please complete step {0} first.", "पहले चरण {0} पूरा कीजिए।", x.after)
-            if (!BuildConfig.DEMO) talk(why, "lock") else sheet { b -> b.space(6); b.head(why); glow(b, w("OK", "ठीक है"), "tick") { closeHelp() }; line(b, w("Open it anyway (demo)", "फिर भी खोलिए (डेमो)"), "next") { closeHelp(); store.put("p.open_${x.id}", "1"); enter() } } } } }
-    if (isOpen("awd", a) && !done(all[4], a)) p.postDelayed({ if (p.isAttachedToWindow && at == Screen.JOIN && !isDestroyed) training() }, 1200) }
+            if (!BuildConfig.DEMO) talk(why, "lock") else sheet { b -> b.space(6); b.head(why); glow(b, w("OK", "ठीक है"), "tick") { closeHelp() }; line(b, w("Open it anyway (demo)", "फिर भी खोलिए (डेमो)"), "next") { closeHelp(); store.put("p.open_${x.id}", "1"); x.secs.firstOrNull()?.let { s -> store.put("p.open_${s.id}", "1") }; enter() } } } } }
+    if (isOpen("awd", a) && !done(all.first { it.id == "awd" }, a)) p.postDelayed({ if (p.isAttachedToWindow && at == Screen.JOIN && !isDestroyed) training() }, 1200) }
 
 /* ---------- Home and Help, at the top of every page of the steps ---------- */
 private fun MainActivity.pill(pic: View, w1: Int, h1: Int, t: String, f: () -> Unit) = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; background = shape(Color.WHITE, 21, ink, 1); setPadding(dp(10), dp(3), dp(14), dp(3)); minimumHeight = dp(42); contentDescription = t; press(f); addView(pic, LinearLayout.LayoutParams(dp(w1), dp(h1)).apply { marginEnd = dp(6) }); addView(TextView(context).apply { style(t, 15f, true); tag = "quiet" }) }

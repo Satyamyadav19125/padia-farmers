@@ -28,6 +28,7 @@ private fun MainActivity.show(changed: Boolean) { if (changed && sheet == null &
 
 /* ---------- Padia Farmers ---------- */
 internal fun MainActivity.syncFarmer() { if (talking) return; talking = true; val s = store; val key = s.device; val a = s.a.toMap()
+    if (s.demo > 0) { talking = false; return }   // a demo form is never sent
     if (!s.posted) { val o = a["org"]?.split(" "); val points = a["map"]?.let { shape(it) }; if (o == null || points == null) { talking = false; return }
         val b = JSONObject().put("code", a["code"]).put("phone", a["phone"]).put("lat", o[0].toDouble()).put("lon", o[1].toDouble()).put("drawn", "drawn" in a).put("answers", open(a)).put("points", JSONArray(points.map { JSONArray(listOf(it.first.toDouble(), it.second.toDouble())) }))
         return web({ ask("POST", "mine", key, b) }) { r -> talking = false; online = r.code != 0

@@ -1,8 +1,8 @@
 # Padia Farmers
 
-The Android app for rice farmers. Version 0.15 = version 0.14 (Satyam) merged into the app with the Advisor.
+The Android app for rice farmers. Version 0.16 = version 0.15 (with the Advisor) and the changes of Satyam: one KYC section, the measurement, demo forms, no screenshots, and a website for Vercel (`web/`). The Android version of Satyam before this merge, with all 13 languages, is kept in the branch `satyam-0.15`.
 
-Languages in the app: English and Hindi. The 11 other languages of 0.14 are kept in `languages/`, outside the app for now.
+Languages in the app: English and Hindi. The 11 other languages are kept in `languages/`, outside the app for now. The website has all 13.
 
 ## What opens
 1. **Registration**: mobile number and name.
@@ -13,18 +13,31 @@ Languages in the app: English and Hindi. The 11 other languages of 0.14 are kept
 
 The six steps of the project enrollment:
 1. **Your place**: state, district, block, village, location.
-2. **Project KYC**: who answers, ID card, project information, acres, consent, agreement and signature.
-3. **Farmer and Farm KYC**: bank account, land, the field on the map, land owner and land record.
-4. **Baseline survey**: last 5 years, last year, coming year.
-5. **AWD training**: opens https://awd-training-tool.vercel.app/
-6. **End of season survey**: variety, dates, fertiliser and yield.
+2. **KYC**, with two parts inside.
+   - **Project KYC**: who answers, ID card, project information, acres, consent, agreement and signature.
+   - **Farmer and Farm KYC**: bank account, land, the field on the map, land owner and land record.
+3. **Baseline survey**: last 5 years, last year, coming year.
+4. **AWD training** (after both parts of the KYC): opens https://awd-training-tool.vercel.app/
+5. **End of season survey**: variety, dates, fertiliser and yield.
+6. **Measurement** (after both parts of the KYC), with two parts inside.
+   - **How to fix the AWD pipe**: 30 cm long, the half with holes 15 cm in the soil, the other half 15 cm above it, the mud taken out. Then the farmer marks the place of the pipe on the map.
+   - **Take a reading** (only after the pipe is fixed, as often as needed): farm ID, map with field, pipe and farmer, mud taken out, cm of the pipe above the ground, cm of water inside, photo of the scale, photo of the field and a note (both can be left out), location. The app shows how far the water is below or above the ground and whether it is time to give water.
 
-Nothing is asked twice: name, phone, pre-enrollment answers, age and gender are carried over. The field drawn in step 3 is also the field of the Advisor. Back always goes one page back and never closes the app.
+## Demo forms
+The Demo button at the top of the home page opens up to 10 demo forms. They are filled in by hand, everything in them is open (only the pipe comes before the readings), and each one can be removed. They are never sent to a server, and they stay when the demo mode starts the app again.
+
+## Screenshots
+The Android app blocks screenshots and screen recordings (`FLAG_SECURE`), and the list of open apps shows an empty page. A website cannot block them fully.
+
+## Website
+`web/` is the same app as a website, with its own Adviser. Vercel builds it by itself from `vercel.json`: connect the repository and keep all settings as they are. See `web/README.md`.
+
+Nothing is asked twice: name, phone, pre-enrollment answers, age and gender are carried over. The field drawn in step 2 is also the field of the Advisor. Back always goes one page back and never closes the app.
 
 ## Changed from 0.14
 - The home page has three parts instead of seven; the seven parts became registration, pre-enrollment and the six steps.
 - "Another farmer" on one phone is left out: the server knows a phone by one key, a second farmer would overwrite the first.
-- **Demo mode is on** (`DEMO` in `app/build.gradle.kts`): the app always starts at registration, with a random number and the name Demo Farmer, and remembers nothing. "Skip (demo)" buttons open the closed parts. Set it to false for real farmers.
+- **Demo mode is on** (`DEMO` in `app/build.gradle.kts`): the app always starts at registration, with a random number and the name Demo Farmer, and remembers nothing except the demo forms and the farmers saved by version 0.14. "Skip (demo)" buttons open the closed parts. Set it to false for real farmers.
 - New module `advisor/`.
 
 ## When a field is not eligible
@@ -36,7 +49,7 @@ Each crop shows only the fertilisers that are commonly given to it, after the Pa
 ## Voice
 The app uses the voice of the phone. If the voice of a language is missing, the Hindi voice reads the text (not for English and Urdu). On the virtual phone the free program eSpeak NG is installed for this. Help speaks on every tap: it reads the questions of the opened page and the answers that can be chosen. If no voice is chosen in the settings of the phone, the app takes any voice that is installed. Help turns the media sound up to 80 percent if it is lower (not with earphones).
 
-The training site is loaded in the background while the home page is open, so that step 6 opens at once.
+The training site is loaded in the background while the home page is open, so that step 4 opens at once.
 
 ## Build
 **First: Git LFS.** The voice files (`*.onnx`) are too large for normal Git. Run `git lfs install` once, then `git clone` or `git pull` brings them. If a voice file is only about 1 KB, run `git lfs pull`. The download as ZIP may not contain them.
@@ -54,10 +67,11 @@ The APK is then in `app/build/outputs/apk/release/`.
 - `Project.kt`: all questions, their checks and texts, the order of the parts, the eligibility rules and the farm ID
 - `ProjectPages.kt`: the pages of the questions, the answers, the map, photos and signatures
 - `Farmers.kt`: language, home page, training and the helper
+- `Field.kt`: the measurement and the demo forms
 - `MapView.kt`: the satellite map
 - `Names.kt`: the name of the farmer in the letters of the chosen language
 - `Places.kt` and `app/src/main/assets/villages/`: all villages of India with their position (Local Government Directory, the same lists as in Padia Field)
-- `Lang.kt`: the languages. English and Hindi stand in the code, the others in `languages/`: line 12 of `pa.txt` is line 12 of `en.txt` in Punjabi. A test checks that no text is missing.
+- `Lang.kt`: the languages. English and Hindi stand in the code. `languages/` has the texts of all languages, also for the website: line 12 of `pa.txt` is line 12 of `en.txt` in Punjabi. A test checks that no text is missing.
 - `Store.kt`: what is kept on the phone
 - `MainActivity.kt`: moving between pages, camera, GPS, voice
 - `Questions.kt`, `Net.kt`: Padia Horizon (the pre-enrollment takes its answer lists from `Questions.kt`)

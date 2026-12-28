@@ -1,0 +1,12 @@
+{
+  "name": "padia-farmers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node web/serve.mjs open",
+    "test": "node --test web/test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

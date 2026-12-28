@@ -17,8 +17,8 @@ class ProjectTest {
 
     /** Answers a section page by page, as a farmer does, and submits it. */
     private fun fill(s: Sec, vararg own: Pair<String, String>) { val o = mapOf(*own); m.putAll(o.filter { (k, _) -> "_a_" in k || k.endsWith("_type") }); var i = 0
-        while (i < pages(s, a).size) { asked(pages(s, a)[i], a).filter { !told(it) }.forEach { q -> if (a(q.id).isEmpty()) m[q.id] = o[q.id] ?: when (q.kind) { K.PHONE -> "9876543210"; K.YES -> if (q.id == "did_awd") "no" else "yes"; K.PICK, K.LIST -> q.opts.firstOrNull()?.id ?: "x"; K.MANY -> if (q.id == "agree_steps") q.opts.joinToString(",") { it.id } else q.opts.first().id
-                K.COUNT, K.NUM -> if (q.id == "age") "45" else "5"; K.AMOUNT -> "24"; K.FOOD -> { m[q.id + "_n_urea"] = "2"; m[q.id + "_kg_urea"] = "45"; "urea" }; K.MAP -> field; K.PLACE -> "30.900000 75.850000"; K.PHOTO -> "1.jpg"; K.SIGN -> "s.png"
+        while (i < pages(s, a).size) { asked(pages(s, a)[i], a).filter { !told(it) }.forEach { q -> if (a(q.id).isEmpty()) m[q.id] = o[q.id] ?: when (q.kind) { K.PHONE -> "9876543210"; K.YES -> if (q.id == "did_awd") "no" else "yes"; K.PICK, K.LIST -> q.opts.firstOrNull()?.id ?: "x"; K.PIN, K.WHERE -> "30.900700 75.850700"; K.MANY -> if (q.id == "agree_steps" || q.id == "pipe_steps") q.opts.joinToString(",") { it.id } else q.opts.first().id
+                K.COUNT, K.NUM -> if (q.id == "age") "45" else if (q.id == "r_out") "15" else "5"; K.AMOUNT -> "24"; K.FOOD -> { m[q.id + "_n_urea"] = "2"; m[q.id + "_kg_urea"] = "45"; "urea" }; K.MAP -> field; K.PLACE -> "30.900000 75.850000"; K.PHOTO -> "1.jpg"; K.SIGN -> "s.png"
                 K.CROPS -> { m[q.id + "_a_" + q.opts.first().id] = "5"; q.opts.first().id }
                 K.DATE -> q.on!!.opens(q.id.endsWith("_cut"), q.id.endsWith("_flower")).let { (y, mo, d) -> "%04d-%02d-%02d".format(y, if (q.id.endsWith("_planted") && q.on.s != 'r') mo + 1 else mo, if (q.id.endsWith("_planted")) minOf(28, d + 5) else d) }
                 else -> when { q.id.endsWith("last4") -> "1234"; q.id == "bank_account" -> "12345678901"; q.id == "bank_ifsc" -> "SBIN0001234"; else -> "Gurdeep Singh" } }
@@ -26,8 +26,16 @@ class ProjectTest {
         assertEquals(s.id, 0, missing(s, a)); assertFalse(full(s, a)); m["done_${s.id}"] = "$y-01-01"; assertTrue(full(s, a)) }
 
     /** The whole way of one farmer, in the order of the home page. The survey years are moved back so that no date is in the future. */
-    @Test fun allSevenPartsInOrder() { m["fixed"] = "1"; m["name"] = "Demo Farmer"; m["base_year"] = "${y - 2}"; val order = listOf("pre", "reg", "project", "farm", "five", "last", "coming", "end")
-        all.forEachIndexed { i, s -> order.forEachIndexed { k, id -> if (id != "pre") assertEquals("before ${s.id}: $id", k <= i, isOpen(id, a)) }; assertEquals("awd", i >= 3, isOpen("awd", a)); fill(s) } }
+    @Test fun allPartsInOrder() { m["fixed"] = "1"; m["name"] = "Demo Farmer"; m["base_year"] = "${y - 2}"; val order = listOf("pre", "reg", "project", "farm", "five", "last", "coming", "end")
+        all.forEachIndexed { i, s -> order.forEachIndexed { k, id -> if (id != "pre") assertEquals("before ${s.id}: $id", k <= i, isOpen(id, a)) }; assertEquals("awd", i >= 4, isOpen("awd", a)); assertEquals("kyc", i >= 2, isOpen("kyc", a)); assertEquals("pipe", i >= 4, isOpen("pipe", a)); assertFalse(isOpen("read", a)); fill(s) }
+        fill(PIPE); assertTrue(isOpen("read", a)); fill(READ) }
+    /** First the pipe is fixed, also in a demo form, where everything else is open. */
+    @Test fun theDemoIsOpenButThePipeComesFirst() { val d = of("demo" to "1"); assertTrue(listOf("reg", "pre", "kyc", "farm", "five", "awd", "measure", "pipe", "end").all { isOpen(it, d) }); assertFalse(isOpen("read", d)); val b = of("demo" to "1", "pipe_steps" to "ready,below,above,mud", "pipe" to "30.900700 75.850700", "done_pipe" to "x"); assertTrue(isOpen("read", b)) }
+    @Test fun thePipeAndItsReading() { val far = "30.910000 75.850700"; val here = "30.900700 75.850700"; val b = of("map" to field, "pipe" to here)
+        assertNotNull(wrong(q(PIPE, "pipe_steps"), of("pipe_steps" to "ready,below,above"))); assertNull(q(PIPE, "pipe").odd(b, here)); assertNotNull(q(PIPE, "pipe").odd(b, far)); assertNotNull(wrong(q(READ, "r_mud"), of("r_mud" to "no")))
+        assertNotNull(wrong(q(READ, "r_out"), of("r_out" to "31"))); assertNull(wrong(q(READ, "r_out"), of("r_out" to "18"))); assertNotNull(q(READ, "r_out").odd(b, "25")); assertNull(q(READ, "r_out").odd(b, "14")); assertNull(wrong(q(READ, "r_in"), of("r_in" to "0"))); assertNotNull(q(READ, "r_gps").odd(b, far)); assertNull(q(READ, "r_gps").odd(b, here))
+        assertEquals(0.0, waterLevel(15.0, 15.0), .001); assertEquals(5.0, waterLevel(15.0, 20.0), .001); assertEquals(-14.0, waterLevel(16.0, 0.0), .001); assertEquals(-3.5, waterLevel(14.0, 12.5), .001)
+        assertTrue(levelText(-3.5, 12.5), "3.5 cm below" in levelText(-3.5, 12.5)); assertTrue(dry(-12.0, 0.0)); assertTrue(dry(-14.0, 1.0)); assertFalse(dry(-10.0, 5.0)); assertEquals(1000.0, metres(30.9 to 75.85, 30.908993 to 75.85), 2.0) }
     @Test fun registrationHasTheAgreedQuestions() = assertEquals(listOf("spot", "state", "district", "block", "village"), ids(REGISTRATION, of("fixed" to "1")))
     @Test fun preEnrollmentTookTwoQuestionsOver() { assertTrue(ids(PRE, a).containsAll(listOf("water", "years", "before", "other", "did_awd", "plant"))); assertFalse(ids(PROJECT, a).any { it == "did_awd" || it == "other" }) }
     @Test fun anotherPersonGivesNameAndCard() { assertTrue("id_photo" in ids(PROJECT, of("respondent" to "farmer"))); val l = ids(PROJECT, of("respondent" to "family")); assertTrue(l.containsAll(listOf("resp_name", "resp_phone", "resp_id_photo"))); assertFalse("id_photo" in l)
@@ -78,9 +86,9 @@ class ProjectTest {
     private val dir = File("../languages"); private fun lines(c: String) = File(dir, "$c.txt").readLines().filter { it.isNotBlank() }
     private val texts = Regex("\"([^\"\\n]*+)\",\\s*\"([^\"\\n]*[\\u0900-\\u097F][^\"\\n]*)\"")
     @Test fun everyTextIsInEveryLanguage() { val en = lines("en"); assertEquals(en.size, en.toSet().size)
-        for (f in listOf("Project.kt", "MapView.kt")) texts.findAll(File("src/main/java/earth/padiahorizon/farmer/$f").readText()).map { it.groupValues[1] }.filter { x -> x.none { it in 'ऀ'..'ॿ' } && Regex("[A-Za-z]{2}").containsMatchIn(x) && x != "hi" && x != "Your place" }.forEach { assertTrue("$f: $it", it in en) }
+        for (f in listOf("Project.kt", "MapView.kt", "Field.kt")) texts.findAll(File("src/main/java/earth/padiahorizon/farmer/$f").readText()).map { it.groupValues[1] }.filter { x -> x.none { it in 'ऀ'..'ॿ' } && Regex("[A-Za-z]{2}").containsMatchIn(x) && x != "hi" && x != "Your place" }.forEach { assertTrue("$f: $it", it in en) }
         val hole = Regex("\\{\\d}"); for ((c, _) in LANGS.filter { it.first != "hi" && it.first != "en" }) { val l = lines(c); assertEquals(c, en.size, l.size); en.zip(l).forEach { (e, t) -> assertEquals("$c: $e", hole.findAll(e).map { it.value }.toSet(), hole.findAll(t).map { it.value }.toSet()) } } }
-    @Test fun theChosenLanguageChangesTheQuestions() { val en = all.map { it.text }; for ((c, _) in LANGS.filter { it.first != "en" }) { speakIn(c) { lines(it) }; assertEquals(c, lang); all.forEachIndexed { i, s -> if (s !== REGISTRATION || c == "hi") assertNotEquals("$c ${s.id}", en[i], s.text) }   /* "Your place" is new: only Hindi so far */; assertTrue(c, q(FIVE, "crops_${y - 1}_k").text.contains("${y - 1}")) } }
+    @Test fun theChosenLanguageChangesTheQuestions() { val all = all + PIPE + READ; val en = all.map { it.text }; for ((c, _) in LANGS.filter { it.first != "en" }) { speakIn(c) { lines(it) }; assertEquals(c, lang); all.forEachIndexed { i, s -> if (s !== REGISTRATION || c == "hi") assertNotEquals("$c ${s.id}", en[i], s.text) }   /* "Your place" is new: only Hindi so far */; assertTrue(c, q(FIVE, "crops_${y - 1}_k").text.contains("${y - 1}")) } }
 
     @Test fun skippingInTheDemoHidesNoPage() { val none: A = { "" }; val seen: A = { if (it.startsWith("seen_")) "1" else "" }
         assertEquals(9, pages(PROJECT, seen).size); assertTrue(pages(FARM, seen).size > pages(FARM, none).size)

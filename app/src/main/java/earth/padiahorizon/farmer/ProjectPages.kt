@@ -16,13 +16,13 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 /* The pages of the questions (Project.kt): one page after the other, the answers, the map and the photos. */
-private var section: Sec = REGISTRATION; private var pageNo = 0
+internal var section: Sec = REGISTRATION; private var pageNo = 0
 private var marks = mapOf<String, String>()          // the answers that have to be corrected
 private val before = mutableListOf<() -> Unit>()     // what has to be saved when Next is pressed: a signature
-private val GOLD = Color.parseColor("#ffe9a8")
+internal val GOLD = Color.parseColor("#ffe9a8")
 
 internal fun MainActivity.get(): A = { id -> store.a["p.$id"].orEmpty() }
-private fun MainActivity.put(id: String, v: String?) { store.put("p.$id", v) }
+internal fun MainActivity.put(id: String, v: String?) { store.put("p.$id", v) }
 private fun page(a: A) = pages(section, a).let { it[pageNo.coerceIn(0, it.lastIndex)] }
 private fun row(c: Context, f: LinearLayout.() -> Unit) = LinearLayout(c).apply { gravity = Gravity.CENTER_VERTICAL; f() }
 private fun iso() = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH).format(Date())
@@ -38,26 +38,28 @@ internal fun MainActivity.tile(p: LinearLayout, pic: Int, name: String, state: S
     addView(ico(if (stop) "cross" else if (off) "lock" else if (ok) "tick" else "next", 24, if (stop) bad else if (ok) good else ink, if (ok) 3.4f else 2.4f), LinearLayout.LayoutParams(dp(24), dp(24)).apply { marginStart = dp(8) })
 }, LinearLayout.LayoutParams(FULL, WRAP).apply { setMargins(-dp(6), 0, -dp(6), 0) })
 
-/* ---------- the baseline survey: its three parts ---------- */
-internal fun MainActivity.baselinePage(p: LinearLayout) { val a = get(); p.bar(w("Baseline survey", "बेसलाइन सर्वे")); p.addView(row(this) { addView(TextView(context).apply { style(a("farm_id"), 11.5f, true) }, LinearLayout.LayoutParams(0, WRAP, 1f)); pills(this) }, wide(4)); p.space(6); val next = BASELINE.firstOrNull { isOpen(it.id, a) && !full(it, a) }
-    BASELINE.forEachIndexed { i, s -> val open = isOpen(s.id, a); val ok = open && full(s, a); val n = if (open) missing(s, a) else 0
-        tile(p, listOf(R.drawable.a_farm, R.drawable.a_t_form, R.drawable.a_hand)[i], s.text, if (ok) w("Complete", "पूरा हुआ") else if (!open) w("Opens after the part above", "ऊपर वाला भाग पूरा होने पर खुलेगा") else if (s === FIVE) say("{0} of {1} complete", "{1} में से {0} पूरे", (1..5).count { yearDone(year(a) - it, a) }, 5) else if (s === COMING) w("You can leave answers empty", "जवाब खाली छोड़ सकते हैं") else if (n == 0) w("Open", "खुला है") else say("{0} questions left", "{0} सवाल बाकी", n), ok, !open, s === next) { if (open) openSection(s) else talk(w("Please complete the part above first.", "पहले ऊपर वाला भाग पूरा कीजिए।"), "lock") } } }
+/* ---------- the mother sections: KYC, baseline survey, measurement (Field.kt) ---------- */
+internal val GROUPS = mapOf("kyc" to listOf(PROJECT, FARM), "five" to BASELINE, "measure" to listOf(PIPE, READ)); internal var group = "five"
+internal fun MainActivity.openGroup(id: String) { group = id; go(Screen.PROJ) }
+internal fun MainActivity.groupPage(p: LinearLayout) { if (group == "measure") return measurePage(p); val a = get(); val all = GROUPS.getValue(group); p.bar(if (group == "kyc") "KYC" else w("Baseline survey", "बेसलाइन सर्वे")); p.addView(row(this) { addView(TextView(context).apply { style(a("farm_id"), 11.5f, true) }, LinearLayout.LayoutParams(0, WRAP, 1f)); pills(this) }, wide(4)); p.space(6); val next = all.firstOrNull { isOpen(it.id, a) && !full(it, a) }
+    all.forEachIndexed { i, s -> val open = isOpen(s.id, a); val ok = open && full(s, a); val n = if (open) missing(s, a) else 0
+        tile(p, (if (group == "kyc") listOf(R.drawable.a_flag, R.drawable.a_field) else listOf(R.drawable.a_farm, R.drawable.a_t_form, R.drawable.a_hand))[i], s.text, if (s === PROJECT && ok && a("consent") == "no") w("You did not agree", "आप सहमत नहीं हुए") else if (ok) w("Complete", "पूरा हुआ") else if (!open) w("Opens after the part above", "ऊपर वाला भाग पूरा होने पर खुलेगा") else if (s === FIVE) say("{0} of {1} complete", "{1} में से {0} पूरे", (1..5).count { yearDone(year(a) - it, a) }, 5) else if (s === COMING) w("You can leave answers empty", "जवाब खाली छोड़ सकते हैं") else if (n == 0) w("Open", "खुला है") else say("{0} questions left", "{0} सवाल बाकी", n), ok, !open, s === next) { if (open) openSection(s) else talk(w("Please complete the part above first.", "पहले ऊपर वाला भाग पूरा कीजिए।"), "lock") } } }
 
 /* ---------- opening a section, and its answers ---------- */
-internal fun MainActivity.openSection(s: Sec) { section = s; marks = emptyMap(); val a = get(); if (s === FIVE) return go(Screen.YEARS); if (full(s, a)) return go(Screen.PDONE)
+internal fun MainActivity.openSection(s: Sec) { section = s; marks = emptyMap(); if (s === READ) startReading(); val a = get(); if (s === FIVE) return go(Screen.YEARS); if (full(s, a)) return go(Screen.PDONE)
     var fresh = false
     if (s === END) { val y = "${year(a)}_k"; if (a("end_$y").isEmpty()) { fresh = true; val plan = grown(a, "crops_$y"); put("end_$y", plan.joinToString(",")); put("end_${y}_other", a("crops_${y}_other")); plan.forEach { c -> put("end_${y}_a_$c", a("crops_${y}_a_$c")); put("end_${y}_v_$c", a("crops_${y}_v_$c")) } } }   // the plan is filled in and can be changed
     if (s === LAST) lastYear(a).forEach { x -> val from = "crops_${x.id}"; val to = "last_${x.id}"; if (a(to).isEmpty() && a(from).isNotEmpty()) { fresh = true; put(to, a(from)); put("${to}_other", a("${from}_other")); grown(a, from).forEach { c -> put("${to}_a_$c", a("${from}_a_$c")); put("${to}_v_$c", a("${from}_v_$c")) } } }   // told a moment ago, in the five years
     pageNo = if (fresh) 0 else firstOpen(s, get()); go(Screen.PQ) }
-/** Back to where the section was opened. When all three parts of the baseline survey are complete, that is the home page. */
-private fun MainActivity.up() = go(if (section in BASELINE && !BASELINE.all { full(it, get()) }) Screen.PROJ else Screen.JOIN)
+/** Back to where the section was opened. When all parts of a mother section are complete, that is the page with the six steps. */
+private fun MainActivity.up() { val g = GROUPS.entries.firstOrNull { section in it.value }; if (g != null && !g.value.all { full(it, get()) }) openGroup(g.key) else go(Screen.JOIN) }
 
 /* ---------- the crops of five years: first the year, then its season, then the crops ---------- */
 private var openYear = 0
 private fun seasonDone(s: When, a: A) = a("crops_${s.id}") != "" && wrong(seasonOf(s, a), a) == null
 private fun yearDone(y: Int, a: A) = fiveYears(a).filter { it.y == y }.all { seasonDone(it, a) }
 private fun seasonOf(s: When, a: A) = pages(FIVE, a).first { it.qs[0].id == "crops_${s.id}" }.qs[0]
-private fun MainActivity.farmBar(p: LinearLayout, t: String) { p.bar(t); p.addView(row(this) { addView(TextView(context).apply { style(get()("farm_id"), 11.5f, true) }, LinearLayout.LayoutParams(0, WRAP, 1f)); pills(this) }, wide(2)) }
+internal fun MainActivity.farmBar(p: LinearLayout, t: String) { p.bar(t); p.addView(row(this) { addView(TextView(context).apply { style(get()("farm_id"), 11.5f, true) }, LinearLayout.LayoutParams(0, WRAP, 1f)); pills(this) }, wide(2)) }
 internal fun MainActivity.yearsPage(p: LinearLayout) { val a = get(); farmBar(p, FIVE.text); p.words(w("Choose a year.", "साल चुनिए।"), 20f, true); p.space(4); val years = (1..5).map { year(a) - it }; val next = years.firstOrNull { !yearDone(it, a) }
     years.forEach { y -> val n = fiveYears(a).count { it.y == y && a("crops_${it.id}") != "" }; tile(p, R.drawable.a_farm, "$y", if (yearDone(y, a)) w("Complete", "पूरा हुआ") else say("{0} of {1} complete", "{1} में से {0} पूरे", n, 3), yearDone(y, a), false, y == next) { openYear = y; go(Screen.SEASONS) } }; p.space(6); skipPage(p) }
 internal fun MainActivity.seasonsPage(p: LinearLayout) { val a = get(); farmBar(p, "$openYear"); p.words(w("Choose a season.", "सीज़न चुनिए।"), 20f, true); p.space(4); val l = fiveYears(a).filter { it.y == openYear }; val next = l.firstOrNull { a("crops_${it.id}") == "" }
@@ -65,7 +67,7 @@ internal fun MainActivity.seasonsPage(p: LinearLayout) { val a = get(); farmBar(
     p.space(6); if (next == null) glow(p, w("Go on", "आगे बढ़िए"), "next") { go(Screen.YEARS) } }
 private fun MainActivity.openSeason(s: When) { marks = emptyMap(); pageNo = pages(FIVE, get()).indexOfFirst { it.qs[0].id == "crops_${s.id}" }; go(Screen.PQ) }
 
-internal fun MainActivity.sectionBack() { marks = emptyMap(); if (at() == Screen.YEARS) go(Screen.PROJ) else if (at() == Screen.SEASONS) go(Screen.YEARS) else if (section === FIVE) go(Screen.SEASONS) else if (at() == Screen.PQ && pageNo > 0) { pageNo--; go(Screen.PQ) } else if (at() == Screen.PQ && full(section, get())) go(Screen.PDONE) else up() }
+internal fun MainActivity.sectionBack() { marks = emptyMap(); if (at() == Screen.YEARS) openGroup("five") else if (at() == Screen.SEASONS) go(Screen.YEARS) else if (section === FIVE) go(Screen.SEASONS) else if (at() == Screen.PQ && pageNo > 0) { pageNo--; go(Screen.PQ) } else if (at() == Screen.PQ && full(section, get())) go(Screen.PDONE) else up() }
 /** A name in the letters of the chosen language. The farmer can correct how the own name is written. */
 internal fun shownName(v: String, a: A, id: String = "name") = (if (id == "name" && !written(v, lang)) a("name_$lang") else "").ifEmpty { nameIn(v, lang) }
 private fun kindName(crop: String, v: String) = varieties(crop).firstOrNull { it.id == v }?.text ?: v
@@ -73,7 +75,7 @@ private fun kindName(crop: String, v: String) = varieties(crop).firstOrNull { it
 private fun MainActivity.told(q: P, a: A): String { val v = a(q.id); fun name(id: String) = if (id == "other" && a(q.id + "_other") != "") a(q.id + "_other") else (choices(q, a)?.firstOrNull { it.first == id }?.second ?: q.opts.firstOrNull { it.id == id }?.text ?: id)
     return if (v.isEmpty()) w("Not answered", "जवाब नहीं दिया") else when (q.kind) { K.YES -> if (v == "yes") w("Yes", "हाँ") else w("No", "नहीं"); K.PICK, K.LIST, K.MANY -> v.split(",").joinToString(", ") { name(it) }; K.COUNT -> say("{0} acres", "{0} एकड़", v); K.DATE -> shown(v); K.AMOUNT -> v + " " + (q.units.firstOrNull { it.id == a(q.id + "_unit") } ?: q.units.first()).text
         K.CROPS -> v.split(",").joinToString(", ") { c -> name(c) + a("${q.id}_v_$c").let { if (it.isEmpty() || it == "dk") "" else " (" + kindName(c, it) + ")" } + a("${q.id}_a_$c").let { if (it.isEmpty()) "" else " " + say("{0} acres", "{0} एकड़", it) } }
-        K.FOOD -> if (v == "none") name(v) else v.split(",").joinToString(", ") { f -> name(f) + (foodKg(q.id, f, a)?.let { " " + say("{0} kg per acre", "{0} किलो प्रति एकड़", short(it)) } ?: "") }; K.PHOTO, K.PLACE -> w("Saved", "जमा है"); K.SIGN -> w("Signed", "साइन हो गया"); K.MAP -> say("{0} acres", "{0} एकड़", short(acres(flat(spots(v))))); else -> if (q.id in setOf("name", "resp_name", "landowner_name")) shownName(v, a, q.id) else if (q.id == "bank_account") "✕✕✕✕ " + v.takeLast(4) else v } }
+        K.FOOD -> if (v == "none") name(v) else v.split(",").joinToString(", ") { f -> name(f) + (foodKg(q.id, f, a)?.let { " " + say("{0} kg per acre", "{0} किलो प्रति एकड़", short(it)) } ?: "") }; K.PHOTO, K.PLACE, K.PIN, K.WHERE -> w("Saved", "जमा है"); K.SIGN -> w("Signed", "साइन हो गया"); K.MAP -> say("{0} acres", "{0} एकड़", short(acres(flat(spots(v))))); else -> if (q.id in setOf("name", "resp_name", "landowner_name")) shownName(v, a, q.id) else if (q.id == "bank_account") "✕✕✕✕ " + v.takeLast(4) else v } }
 internal fun MainActivity.answersPage(p: LinearLayout) { val a = get(); p.bar(section.text); p.addView(row(this) { addView(View(context), LinearLayout.LayoutParams(0, 1, 1f)); pills(this) }, wide(4)); p.box(mint) { head(w("Complete", "पूरा हुआ")); if (a("farm_id") != "" && section !== REGISTRATION && section !== PRE) words(say("Farm ID: {0}", "खेत आईडी: {0}", a("farm_id")), bold = true); words(w("Your answers are saved on this phone.", "आपके जवाब इस फ़ोन में जमा हैं।")) }
     glow(p, w("Go on", "आगे बढ़िए"), "next") { up() }; line(p, w("Change the answers", "जवाब बदलिए"), "pen") { pageNo = 0; go(Screen.PQ) }; p.space(8); var last = ""
     if (section === REGISTRATION) p.row(w("Mobile number", "मोबाइल नंबर"), a("phone"), "", true, null)
@@ -87,7 +89,7 @@ internal fun MainActivity.questionsPage(p: LinearLayout) { val a = get(); val al
         pills(this) }, wide(8))
     val choice = qs.filter { !told(it) }; val quick = choice.size == 1 && choice[0].kind in setOf(K.PICK, K.YES)   // one tap answers the page
     qs.forEach { q -> question(p, q, a, quick) }
-    val shot = choice.singleOrNull()?.takeIf { it.kind == K.PHOTO }   // a photo: first the camera, then Next
+    val shot = choice.singleOrNull()?.takeIf { it.kind == K.PHOTO && it.must }   // a photo: first the camera, then Next
     if (shot != null && (a(shot.id).isEmpty() || !covered(shot, a))) Unit
     else if (!quick || a(choice[0].id).isNotEmpty()) (section === FIVE || pageNo == all.lastIndex).let { last -> glow(p, if (last) w("Submit", "जमा कीजिए") else w("Next", "आगे बढ़िए"), if (last) "send" else "next") { forward() } }
     if (section === COMING && pageNo == 0 && comingYear(a).all { a("crops_${it.id}") == "" }) line(p, w("I do not know yet", "अभी पता नहीं"), "next") { submit() }
@@ -97,8 +99,10 @@ private fun MainActivity.question(p: LinearLayout, q: P, a: A, quick: Boolean) {
     if (!typed) { p.space(10); p.words(q.text, if (q.kind in setOf(K.LIST, K.AMOUNT, K.DATE, K.FOOD)) 17f else 20f, true) }
     if (q.kind == K.CROPS) q.on?.let { p.words(it.months, 15f, true, good) }
     if (!typed && hinted(q) != "") p.words(q.hint, 15f)
+    if (q.id == "r_out" || q.id == "r_in") p.pipeFigure(q.id)
     when (q.kind) {
         K.HEAD -> {}
+        K.PIN, K.FIND, K.WHERE -> pipeMap(p, q, v)
         K.KNOWN -> p.box(pale) { listOf(w("Name", "नाम") to shownName(a("name"), a), w("Mobile number", "मोबाइल नंबर") to a("phone"), w("Village", "गाँव") to listOf(a("village"), a("block"), a("district")).filter { it.isNotEmpty() }.distinct().joinToString(", "), w("Farm ID", "खेत आईडी") to a("farm_id")).forEach { (k, x) -> if (x.isNotEmpty()) words("$k: $x", 16f, true) } }
         K.TEXT -> p.field(q.text, if (q.digits) InputType.TYPE_CLASS_NUMBER else InputType.TYPE_CLASS_TEXT or if (q.id == "bank_ifsc" || q.id.endsWith("last4")) InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS else InputType.TYPE_TEXT_FLAG_CAP_WORDS, q.max, v) { put(q.id, it) }
         K.PHONE -> p.field(q.text, InputType.TYPE_CLASS_PHONE, 10, v) { put(q.id, it) }
@@ -120,7 +124,7 @@ private fun MainActivity.question(p: LinearLayout, q: P, a: A, quick: Boolean) {
             addView(e, LinearLayout.LayoutParams(0, WRAP, .8f)); addView(button(unit.text + if (q.units.size > 1) "  ▾" else "", false).apply { textSize = 15f; background = shape(Color.WHITE, 12, if (q.units.size > 1) ink else Color.WHITE); if (q.units.size > 1) setOnClickListener { sheet { b -> b.head(w("Choose", "चुनिए")); q.units.forEach { u -> b.second(u.text, u === unit) { closeHelp(); put(q.id + "_unit", u.id); redraw() } } } } }, LinearLayout.LayoutParams(0, WRAP, 1f).apply { marginStart = dp(10); topMargin = dp(6) }) }, wide(0)); p.addView(total, wide(4)); count() }
         K.DATE -> p.addView(button((if (v.isEmpty()) w("Choose the date", "तारीख चुनिए") else shown(v)) + "  ▾", false, v.isNotEmpty()).apply { setOnClickListener { val (y, m, d) = v.split("-").mapNotNull { it.toIntOrNull() }.takeIf { it.size == 3 }?.let { Triple(it[0], it[1], it[2]) } ?: if (q.id.endsWith("_sown") && q.on!!.s == 'k') Triple(q.on.y, 5, 20) else q.on!!.opens(q.id.endsWith("_cut"), q.id.endsWith("_flower"))
             DatePickerDialog(this@question, { _, y1, m1, d1 -> put(q.id, String.format(Locale.ENGLISH, "%04d-%02d-%02d", y1, m1 + 1, d1)); redraw() }, y, m - 1, d).show() } }, wide(8))
-        K.NOTE -> { lateinit var text: LinearLayout; line(p, w("Listen", "सुनिए"), "speak") { read(text) }; p.box(pale) { text = this; note(q.id).forEach { words(it); space(4) } } }
+        K.NOTE -> { lateinit var text: LinearLayout; if (q.id == "pipe_note") p.pipeFigure(""); line(p, w("Listen", "सुनिए"), "speak") { read(text) }; p.box(pale) { text = this; note(q.id).forEach { words(it); space(4) } } }
         K.PHOTO -> photo(p, q, a)
         K.SIGN -> sign(p, q, v) }
     if (typed && q.hint.isNotEmpty()) p.words(q.hint, 14f)
@@ -177,7 +181,7 @@ private fun MainActivity.list(p: LinearLayout, q: P, a: A) { val v = a(q.id); va
         else chooser(q.text, l, v, own) { id -> if (id != v) { put(q.id, id); below.forEach { put(it, null) }; if (q.id == "village" && a("block") == "") blocks(a("state"), a("district")).firstOrNull { id in it.villages }?.let { put("block", it.name) } }; redraw() } } }
 
 /* ---------- where the farmer is ---------- */
-private var looking = false; private var notFound = false; private var tried = false
+private var looking = false; private var notFound = false; internal var tried = false
 private fun MainActivity.place(p: LinearLayout, v: String) { val a = get(); if (v.isEmpty() && !tried && a("state") == "") { tried = true; root.post { if (at() == Screen.PQ) find() } }   // the first time the page opens, the phone asks at once
     if (v.isNotEmpty()) p.box(mint) { words(w("Your place is saved.", "आपकी जगह जमा हो गई।"), 16f, true); words(w("Please check the answers below. You can change them.", "नीचे के जवाब देखिए। आप इन्हें बदल सकते हैं।"), 15f) } else if (looking) p.box(GOLD) { words(w("Finding your place…", "आपकी जगह ढूँढ रहे हैं…"), 19f, true); words(w("Stand under the open sky.", "खुले आसमान के नीचे खड़े रहिए।")) } else if (notFound) p.box(GOLD) { words(w("Your place was not found. Fill in the answers below.", "आपकी जगह नहीं मिली। नीचे के जवाब खुद भरिए।"), 18f, true) }
     if (!looking) line(p, if (v.isEmpty()) w("Use my location", "मेरी जगह भरिए") else w("Find my place again", "मेरी जगह फिर से ढूँढिए"), "loop") { find() }
@@ -187,12 +191,12 @@ private var villages = emptyList<Pair<Spot, Double>>(); private var nearOf = ""
 /** The nearest villages, from the lists in the app. */
 private fun MainActivity.lookAround(spot: String) { val (lat, lon) = spot.split(" ").mapNotNull { it.toDoubleOrNull() }.takeIf { it.size == 2 } ?: return; nearOf = spot; villages = emptyList(); if (net.isShutdown) return
     net.execute { val l = around(lat, lon) { villageFile(it) }; runOnUiThread { if (!isDestroyed && nearOf == spot) { villages = l; if (at() == Screen.PQ && section === REGISTRATION && sheet == null && l.isNotEmpty()) redraw() } } } }
-private fun MainActivity.near(most: Float) = place?.takeIf { it.accuracy <= most && age(it) < 600_000 }
+internal fun MainActivity.near(most: Float) = place?.takeIf { it.accuracy <= most && age(it) < 600_000 }
 /** How long ago, in milliseconds. It does not depend on the clock of the phone. */
 private fun age(l: Location) = (android.os.SystemClock.elapsedRealtimeNanos() - l.elapsedRealtimeNanos) / 1_000_000
 private var denied = false   // the phone has asked once already
 /** Asks for the permission and for the location to be switched on. Then f. */
-private fun MainActivity.located(f: () -> Unit) { val ok = has(android.Manifest.permission.ACCESS_FINE_LOCATION); if (!ok) { wantWalk = true; walkNow = { located(f) } }; if (!ok && !denied) { denied = true; return permit.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)) }; if (!ok || !LocationManagerCompat.isLocationEnabled(getSystemService(LocationManager::class.java))) return sheet { b -> b.space(6); b.gpsProblem(ok) }; startGps(); f() }
+internal fun MainActivity.located(f: () -> Unit) { val ok = has(android.Manifest.permission.ACCESS_FINE_LOCATION); if (!ok) { wantWalk = true; walkNow = { located(f) } }; if (!ok && !denied) { denied = true; return permit.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)) }; if (!ok || !LocationManagerCompat.isLocationEnabled(getSystemService(LocationManager::class.java))) return sheet { b -> b.space(6); b.gpsProblem(ok) }; startGps(); f() }
 private fun MainActivity.find() = located { looking = true; notFound = false; val here = pageNo; place = null; run { redraw(); startGps(); root.postDelayed({ if (looking) near(150f)?.let { found(it) } }, 5_000); root.postDelayed({ if (looking) near(3000f)?.let { found(it) } }, 12_000); root.postDelayed({ if (looking) { looking = false; notFound = true; if (at() == Screen.PQ && pageNo == here) { stopGps(); redraw() } } }, 45_000) } }
 private fun MainActivity.found(l: Location) { looking = false; placeChanged = null; stopGps(); put("spot", String.format(Locale.ENGLISH, "%.6f %.6f", l.latitude, l.longitude)); redraw(); address(l.latitude, l.longitude) }
 /** State, district, block and village, from the lists in the app. No internet is needed. In a big city the phone's own address service helps, if there is one. */
@@ -223,7 +227,7 @@ private fun <T> MutableList<T>.removeLastOrNull2() { if (isNotEmpty()) removeAt(
 
 /* ---------- photographs and signatures: they stay on this phone ---------- */
 private fun MainActivity.photo(p: LinearLayout, q: P, a: A) { val b = photo(a(q.id)); fun shoot() { doc = Q("p." + q.id, Kind.PHOTO, "", ""); from = at; go(Screen.CAMERA) }
-    if (b == null) { p.addView(ImageView(this).apply { setImageResource(if (q.id.endsWith("id_photo")) R.drawable.a_idcard else R.drawable.a_t_form); scaleType = ImageView.ScaleType.FIT_CENTER }, LinearLayout.LayoutParams(FULL, dp(140)).apply { topMargin = dp(12) }); glow(p, w("Take photo", "फ़ोटो लीजिए"), "cam") { shoot() }; return }
+    if (b == null) { if (q.id == "r_photo") p.pipeFigure("r_in") else p.addView(ImageView(this).apply { setImageResource(if (q.id.endsWith("id_photo")) R.drawable.a_idcard else if (q.id == "r_around") R.drawable.a_field else R.drawable.a_t_form); scaleType = ImageView.ScaleType.FIT_CENTER }, LinearLayout.LayoutParams(FULL, dp(140)).apply { topMargin = dp(12) }); if (q.must) glow(p, w("Take photo", "फ़ोटो लीजिए"), "cam") { shoot() } else line(p, w("Take photo", "फ़ोटो लीजिए"), "cam") { shoot() }; return }
     if (covered(q, a)) { p.picture(b); line(p, w("Take it again", "फिर से लीजिए"), "undo") { shoot() }; if (!q.must) line(p, w("Remove", "हटाइए"), "cross") { put(q.id, null); redraw() }; return }
     p.box(GOLD) { words(w("Hide the first 8 numbers of the Aadhaar card. Move your finger over them. Only the last 4 numbers may be seen.", "आधार कार्ड के पहले 8 अंक छिपाइए। उन पर उँगली फेरिए। केवल आखिरी 4 अंक दिखने चाहिए।"), bold = true) }
     val v = CoverView(this, b); p.addView(v, wide(12)); glow(p, w("Save photo", "फ़ोटो सहेजिए"), "tick") { val f = File(File(filesDir, "photos"), a(q.id)); if (v.empty) talk(w("First move your finger over the first 8 numbers.", "पहले शुरू के 8 अंकों पर उँगली फेरिए।"), "hand") else if (v.save(f)) { put("${q.id}_cover", "1"); marks = emptyMap(); redraw() } else talk(w("The photo was not saved. Try again.", "फ़ोटो जमा नहीं हुई। फिर से लीजिए।")) }
@@ -247,6 +251,7 @@ private fun MainActivity.forward() { closeHelp(); if (walking) return talk(w("Fi
     if (now.qs.any { it.id == "map" }) share()   // the advisor knows the field at once
     if (i < all.lastIndex) { pageNo = i + 1; go(Screen.PQ) } else submit() }
 private fun MainActivity.submit() { val a = get(); if (missing(section, a) == 0) put("skip_${section.id}", null) else if (a("skip_${section.id}") == "") { pageNo = firstOpen(section, a); go(Screen.PQ); return talk(w("Some answers are missing. Please fill them in.", "कुछ जवाब बाकी हैं। कृपया उन्हें भरिए।"), "pen") }
+    if (section === READ) return keepReading()
     put("done_${section.id}", iso()); if (section === REGISTRATION) tried = false; if (section === REGISTRATION && a("fixed") == "") { put("fixed", "1"); put("base_year", "${baseYear()}") }
     share(); val new = section === PROJECT && (a("consent") == "yes" || a("skip_project") != "") && a("farm_id") == ""; if (new) put("farm_id", farmId(a, ::latin)); up(); val b = get()
     if (new) sheet { s -> s.space(6); s.head(w("This is your farm ID", "यह आपकी खेत आईडी है")); s.box(mint) { words(b("farm_id"), 21f, true) }; s.words(w("All your answers belong to this farm ID.", "आपके सारे जवाब इसी खेत आईडी से जुड़े हैं।")); glow(s, w("OK", "ठीक है"), "tick") { closeHelp() } }
@@ -254,9 +259,9 @@ private fun MainActivity.submit() { val a = get(); if (missing(section, a) == 0)
     else if (section === PRE && ruledOut(b).isNotEmpty()) talk(w("Your field cannot join the project now.", "आपका खेत अभी प्रोजेक्ट में शामिल नहीं हो सकता।") + " " + ruledOut(b).joinToString(" "), "lock")
     else brief(say("{0}: complete. Your answers are saved on this phone.", "{0}: पूरा हुआ। आपके जवाब इस फ़ोन में जमा हैं।", section.text)) }
 /** Only in the demo: goes on without an answer. After the last page the step counts as skipped. */
-private fun MainActivity.skipPage(p: LinearLayout) { if (BuildConfig.DEMO) line(p, w("Skip (demo)", "छोड़िए (डेमो)"), "next") { closeHelp(); if (walking) { walking = false; stopGps() }; marks = emptyMap(); val a = get(); if (at() == Screen.PQ) page(a).qs.forEach { if (it.id in SEEN && a(it.id) == "") put("seen_${it.id}", "1") }; if (at() == Screen.PQ && section === FIVE) go(Screen.YEARS) else if (at() == Screen.PQ && pageNo < pages(section, a).lastIndex) { pageNo++; go(Screen.PQ) } else { put("skip_${section.id}", "1"); submit() } } }
+private fun MainActivity.skipPage(p: LinearLayout) { if (BuildConfig.DEMO && section !== READ) line(p, w("Skip (demo)", "छोड़िए (डेमो)"), "next") { closeHelp(); if (walking) { walking = false; stopGps() }; marks = emptyMap(); val a = get(); if (at() == Screen.PQ) page(a).qs.forEach { if (it.id in SEEN && a(it.id) == "") put("seen_${it.id}", "1") }; if (at() == Screen.PQ && section === FIVE) go(Screen.YEARS) else if (at() == Screen.PQ && pageNo < pages(section, a).lastIndex) { pageNo++; go(Screen.PQ) } else { put("skip_${section.id}", "1"); submit() } } }
 /** A short line at the bottom that goes away by itself. It asks for nothing and does not speak. */
-private fun MainActivity.brief(t: String) = Toast.makeText(this, t, Toast.LENGTH_SHORT).show()
+internal fun MainActivity.brief(t: String) = Toast.makeText(this, t, Toast.LENGTH_SHORT).show()
 /** For the farm ID a name is written with A to Z. */
 private fun latin(s: String) = if (s.any { it.code > 591 }) nameIn(s, "en") else s
 /** What the helper says on a page of questions: the questions themselves, and what to press. */

@@ -5,8 +5,8 @@ import java.util.TimeZone
 
 /* All questions of Padia Farmers, in order, as data. The farmer answers them alone, so the words are short and simple.
    The pages are in ProjectPages.kt. In the store every answer has "p." in front of its name. */
-/** HEAD: a heading. KNOWN: what is already known about the farmer. COUNT: a number with plus and minus. CROPS: the crops of one season, each with its acres and its variety. FOOD: the fertilisers of a crop, each with the bags and the weight of a bag. */
-enum class K { HEAD, KNOWN, NOTE, PICK, MANY, YES, TEXT, PHONE, NUM, COUNT, AMOUNT, FOOD, DATE, LIST, CROPS, PLACE, MAP, PHOTO, SIGN }
+/** HEAD: a heading. KNOWN: what is already known about the farmer. COUNT: a number with plus and minus. CROPS: the crops of one season, each with its acres and its variety. FOOD: the fertilisers of a crop, each with the bags and the weight of a bag. PIN: the place of the pipe on the map. FIND: the way to the pipe. WHERE: the place of a reading. */
+enum class K { HEAD, KNOWN, NOTE, PICK, MANY, YES, TEXT, PHONE, NUM, COUNT, AMOUNT, FOOD, DATE, LIST, CROPS, PLACE, MAP, PHOTO, SIGN, PIN, FIND, WHERE }
 
 /** The answers. An answer that is not given is "". */
 typealias A = (String) -> String
@@ -217,8 +217,32 @@ val COMING = Sec("coming", "Coming year", "आने वाला साल", "w
 val END = Sec("end", "End of season survey", "सीज़न के अंत का सर्वे", "tick", ::endOfSeason)
 val BASELINE = listOf(FIVE, LAST, COMING)
 
+/* ---------- 6: the AWD pipe and its readings ---------- */
+/** The pipe is 30 cm long: 15 cm with holes in the soil, 15 cm above it. */
+const val PIPE_CM = 30.0
+private fun tooLong(v: String) = if ((num(v) ?: 0.0) > PIPE_CM) w("The pipe is only 30 cm long.", "पाइप केवल 30 सेमी लंबा है।") else null
+val PIPE = Sec("pipe", "How to fix the AWD pipe", "AWD पाइप कैसे लगाएँ", "pin") { listOf(
+    Page(P("pipe_note", K.NOTE, "The AWD pipe", "AWD पाइप")),
+    Page(P("pipe_steps", K.MANY, "Tick each step that you have done", "जो काम कर लिया है, उस पर टिक कीजिए", opts = listOf(O("ready", "My pipe is 30 cm long and has holes in the lower half", "मेरा पाइप 30 सेमी लंबा है और नीचे के आधे हिस्से में छेद हैं"), O("below", "15 cm of the pipe are in the soil", "पाइप का 15 सेमी हिस्सा मिट्टी में है"), O("above", "15 cm of the pipe are above the ground", "पाइप का 15 सेमी हिस्सा ज़मीन के ऊपर है"), O("mud", "I have taken the mud out of the pipe", "मैंने पाइप के अंदर की मिट्टी निकाल दी है")),
+        wrong = { _, v -> if (v.split(",").size < 4) w("Do all the steps first. Then tick them.", "पहले सारे काम कीजिए। फिर उन पर टिक कीजिए।") else null })),
+    Page(P("pipe", K.PIN, "Where is your pipe?", "आपका पाइप कहाँ है?", "Stand next to the pipe and press the button, or tap its place on the map.", "पाइप के पास खड़े होकर बटन दबाइए, या नक्शे पर उसकी जगह छुइए।", odd = { a, v -> val f = spots(a("map")); val p = spots(v).firstOrNull(); if (p != null && f.size > 2 && !inside(p, f)) w("The pipe lies outside your field on the map.", "नक्शे पर पाइप आपके खेत के बाहर है।") + " " + w("Is this right?", "क्या यह सही है?") else null }))) }
+/** One reading. The answers r_... are a draft: after Submit they are kept in the list of readings. */
+val READ = Sec("read", "Take a reading", "नाप लीजिए", "pen") { listOf(
+    Page(P("", K.FIND, "Go to your pipe", "अपने पाइप के पास जाइए"), P("r_mud", K.YES, "Did you take the mud out of the pipe?", "क्या आपने पाइप के अंदर की मिट्टी निकाल दी?", "Do this before every reading.", "हर नाप से पहले यह कीजिए।", wrong = { _, v -> if (v != "yes") w("First take the mud out of the pipe.", "पहले पाइप के अंदर की मिट्टी निकालिए।") else null })),
+    Page(P("r_out", K.NUM, "How many cm of the pipe are above the ground?", "पाइप ज़मीन के ऊपर कितने सेमी है?", "Measure outside, from the ground to the top of the pipe, for example 14, 15 or 18 cm.", "बाहर से नापिए, ज़मीन से पाइप के ऊपरी सिरे तक, जैसे 14, 15 या 18 सेमी।", max = 4, wrong = { _, v -> tooLong(v) }, odd = { _, v -> if ((num(v) ?: 15.0) !in 10.0..20.0) w("Usually 15 cm of the pipe are above the ground.", "आम तौर पर पाइप का 15 सेमी हिस्सा ज़मीन के ऊपर होता है।") + " " + w("Is this right?", "क्या यह सही है?") else null })),
+    Page(P("r_in", K.NUM, "How many cm of water are in the pipe?", "पाइप के अंदर कितने सेमी पानी है?", "Put the scale into the pipe, down to the bottom. Read the number where the water ends. Write 0 if there is no water.", "स्केल को पाइप में नीचे तक डालिए। जहाँ तक पानी है, वह नंबर पढ़िए। पानी न हो, तो 0 लिखिए।", max = 4, wrong = { _, v -> tooLong(v) })),
+    Page(P("r_photo", K.PHOTO, "Photo of the scale inside the pipe", "पाइप के अंदर स्केल की फ़ोटो")),
+    Page(P("r_around", K.PHOTO, "Photo of the field around the pipe", "पाइप के आसपास के खेत की फ़ोटो", "You can leave this empty.", "आप इसे खाली छोड़ सकते हैं।", must = false), P("r_note", K.TEXT, "Do you want to add something?", "क्या आप कुछ और बताना चाहते हैं?", "You can leave this empty.", "आप इसे खाली छोड़ सकते हैं।", must = false, max = 200)),
+    Page(P("r_gps", K.WHERE, "Save the place of this reading", "इस नाप की जगह जमा कीजिए", "Stay next to the pipe and press the button.", "पाइप के पास रहिए और बटन दबाइए।", odd = { a, v -> val p = spots(a("pipe")).firstOrNull(); val here = spots(v).firstOrNull(); val m = if (p == null || here == null) 0.0 else metres(p, here); if (m > 50) say("You are {0} m away from the pipe.", "आप पाइप से {0} मीटर दूर हैं।", Math.round(m)) + " " + w("Is this right?", "क्या यह सही है?") else null }))) }
+/** How many cm the water stands above the ground. Below the ground it is less than 0. */
+fun waterLevel(out: Double, inner: Double) = Math.round((inner - (PIPE_CM - out)) * 10) / 10.0
+fun levelText(level: Double, inner: Double) = if (inner == 0.0) w("There is no water in the pipe.", "पाइप में पानी नहीं है।") else if (Math.abs(level) < .5) w("The water is level with the ground.", "पानी ज़मीन के बराबर है।") else if (level > 0) say("The water is {0} cm above the ground.", "पानी ज़मीन से {0} सेमी ऊपर है।", short(level)) else say("The water is {0} cm below the ground.", "पानी ज़मीन से {0} सेमी नीचे है।", short(-level))
+/** Safe AWD (International Rice Research Institute): water is given when it stands about 15 cm below the ground. */
+fun dry(level: Double, inner: Double) = inner == 0.0 || level <= -14
+fun advice(level: Double, inner: Double) = if (dry(level, inner)) w("It is time to give water.", "अब पानी देने का समय है।") else w("You do not need to give water yet. When the paddy flowers, keep water in the field.", "अभी पानी देने की ज़रूरत नहीं है। जब धान में फूल आएँ, तब खेत में पानी रखिए।")
+
 /* ---------- what is asked, what is missing, what is open ---------- */
-private val TOLD = setOf(K.HEAD, K.KNOWN, K.NOTE)
+private val TOLD = setOf(K.HEAD, K.KNOWN, K.NOTE, K.FIND)
 /** Something that is only shown, not asked. */
 fun told(q: P) = q.kind in TOLD
 /** Only in the demo: a question that was skipped still opens the pages behind it, as if it had this answer. No answer is written down. */
@@ -249,8 +273,8 @@ fun toggle(q: P, now: String, id: String): String { val had = now.split(",").fil
 /** Submitted, and still complete. skip_ and open_ exist only in the demo: they let a page be shown without filling in everything before it. */
 fun full(s: Sec, a: A) = a("done_${s.id}") != "" && (missing(s, a) == 0 || a("skip_${s.id}") != "")
 /** The sections open one after the other. The farm ID comes with the project KYC, and the training opens with it. */
-fun isOpen(id: String, a: A): Boolean = a("open_$id") != "" || when (id) { "reg" -> full(PRE, a) && ruledOut(a).isEmpty(); "project" -> isOpen("reg", a) && full(REGISTRATION, a); "farm", "awd" -> isOpen("project", a) && full(PROJECT, a) && (a("consent") == "yes" || a("skip_project") != "")
-    "five" -> isOpen("farm", a) && full(FARM, a); "last" -> isOpen("five", a) && full(FIVE, a); "coming" -> isOpen("last", a) && full(LAST, a); "end" -> isOpen("coming", a) && full(COMING, a); else -> false }
+fun isOpen(id: String, a: A): Boolean = if (id == "read") isOpen("pipe", a) && full(PIPE, a) else a("open_$id") != "" || a("demo") != "" || when (id) { "reg" -> full(PRE, a) && ruledOut(a).isEmpty(); "project", "kyc" -> isOpen("reg", a) && full(REGISTRATION, a); "farm" -> isOpen("project", a) && full(PROJECT, a) && (a("consent") == "yes" || a("skip_project") != "")
+    "five", "awd", "pipe", "measure" -> isOpen("farm", a) && full(FARM, a); "last" -> isOpen("five", a) && full(FIVE, a); "coming" -> isOpen("last", a) && full(LAST, a); "end" -> isOpen("coming", a) && full(COMING, a); else -> false }
 
 /** Why a field cannot join. These answers rule it out under the rice protocol of Isometric (irrigated fields only, paddy in the years before,
  *  no forest or wetland cleared in the last 10 years) and Verra VM0051 (AWD must be new). Everything that is only unclear stays open. */
@@ -278,6 +302,10 @@ fun spots(v: String) = v.split(";").mapNotNull { x -> x.split(" ").mapNotNull { 
 fun flat(l: List<Pair<Double, Double>>): List<Pair<Float, Float>> { val z = l.firstOrNull() ?: return emptyList(); val k = 111_320 * Math.cos(Math.toRadians(z.first)); return l.map { ((it.second - z.second) * k).toFloat() to ((z.first - it.first) * 110_540).toFloat() } }
 /** The other way round: the field of the app (metres from its first point) as places on the earth. */
 fun onEarth(org: String, map: String): String { val (lat, lon) = org.split(" ").map { it.toDouble() }; val k = 111_320 * Math.cos(Math.toRadians(lat)); return shape(map).joinToString(";") { (x, y) -> String.format(java.util.Locale.ENGLISH, "%.6f %.6f", lat - y / 110_540, lon + x / k) } }
+/** The way between two places in metres. */
+fun metres(p: Pair<Double, Double>, q: Pair<Double, Double>): Double { val x = Math.toRadians(q.second - p.second) * Math.cos(Math.toRadians((p.first + q.first) / 2)); return Math.hypot(x, Math.toRadians(q.first - p.first)) * 6_371_000 }
+/** Is this place inside the field? */
+fun inside(p: Pair<Double, Double>, l: List<Pair<Double, Double>>): Boolean { var is1 = false; var j = l.lastIndex; for (i in l.indices) { val (a, b) = l[i]; val (c, d) = l[j]; if ((a > p.first) != (c > p.first) && p.second < (d - b) * (p.first - a) / (c - a) + b) is1 = !is1; j = i }; return is1 }
 /** Do two sides of the shape cross each other? */
 fun crosses(p: List<Pair<Float, Float>>): Boolean { val n = p.size; fun side(a: Pair<Float, Float>, b: Pair<Float, Float>, c: Pair<Float, Float>) = (b.first - a.first).toDouble() * (c.second - a.second) - (b.second - a.second).toDouble() * (c.first - a.first)
     for (i in 0 until n) for (j in i + 2 until n) { if (i == 0 && j == n - 1) continue; val a = p[i]; val b = p[i + 1]; val c = p[j]; val d = p[(j + 1) % n]; if (side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0) return true }
@@ -285,6 +313,8 @@ fun crosses(p: List<Pair<Float, Float>>): Boolean { val n = p.size; fun side(a: 
 
 /* ---------- the texts to read. A lawyer must check them; the name of the project developer is still an empty line. ---------- */
 fun note(id: String): List<String> = when (id) {
+    "pipe_note" -> listOf(w("The AWD pipe is 30 cm long. The lower half has holes, the upper half has no holes.", "AWD पाइप 30 सेमी लंबा है। नीचे के आधे हिस्से में छेद हैं, ऊपर के आधे हिस्से में छेद नहीं हैं।"), w("Put the half with the holes into the soil: 15 cm below the ground.", "छेद वाला आधा हिस्सा मिट्टी में डालिए: ज़मीन के 15 सेमी नीचे।"), w("The other half stays above the ground: 15 cm.", "दूसरा आधा हिस्सा ज़मीन के ऊपर रहता है: 15 सेमी।"),
+        w("Take the mud out of the pipe, down to the bottom. Then the pipe shows the water in the soil.", "पाइप के अंदर की मिट्टी नीचे तक निकाल दीजिए। तब पाइप मिट्टी का पानी दिखाता है।"), w("Choose a place that is easy to reach, about 1 metre away from the bund.", "ऐसी जगह चुनिए जहाँ पहुँचना आसान हो, मेड़ से लगभग 1 मीटर दूर।"))
     "carbon_note" -> listOf(w("You are joining an AWD project. AWD means: the paddy field dries a little before you give water again.", "आप एक AWD प्रोजेक्ट में जुड़ रहे हैं। AWD यानी दोबारा पानी देने से पहले धान के खेत को थोड़ा सूखने देना।"),
         w("This saves water. It also reduces methane, a gas that warms the earth.", "इससे पानी बचता है। मीथेन गैस भी कम निकलती है, जो धरती को गरम करती है।"),
         w("The saved gas is measured and checked. It can then be sold as carbon credits, and you get a part of the money.", "बची हुई गैस नापी और जाँची जाती है। फिर वह कार्बन क्रेडिट के रूप में बिक सकती है, और पैसे का एक हिस्सा आपको मिलता है।"),
