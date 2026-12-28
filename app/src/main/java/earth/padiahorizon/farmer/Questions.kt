@@ -3,21 +3,23 @@ package earth.padiahorizon.farmer
 import kotlin.math.abs
 
 /** The questions, the same as in Padia Carbon Forms. */
-enum class Kind { PICK, MULTI, YESNO, NUM, FIELDS, PHONE, MAP, PHOTO, NOTE, CHECK, TEACH, PAPER, SHARE, MONTHS }
+enum class Kind { ID, PICK, MULTI, YESNO, NUM, FIELDS, PHONE, MAP, PHOTO, NOTE, CHECK, TEACH, PAPER, SHARE, MONTHS }
 class O(val id: String, private val en: String, private val hi: String = en) { val text get() = w(en, hi); fun named(n: String) = O(n, en, hi) }
 /** One thing to type or count. first = where the counting starts. */
 class F(val id: String, private val en: String, private val hi: String, val first: String = "", val step: Double = 1.0, val digits: Boolean = false, val max: Int = 40) { val text get() = w(en, hi); fun of(y: Int) = F("$id@$y", en, hi, first, step, digits, max) }
 class Q(val id: String, val kind: Kind, private val en: String, private val hi: String, val opts: List<O> = emptyList(), val fields: List<F> = emptyList(), private val subEn: String = "", private val subHi: String = "",
         val short: O = O(id, en, hi), val stop: String = "", val stopHi: String = "", val none: Boolean = false, val year: Int = 0, val level: Int = 0, val need: String = "") {
     val text get() = (if (year > 0) "$year. " else "") + w(en, hi); val sub get() = w(subEn, subHi)
+    /** The same question, said to the farmer. */
+    fun say(en: String, hi: String, subEn: String = "", subHi: String = "") = Q(id, kind, en, hi, opts, fields, subEn, subHi, short, stop, stopHi, none, year, level, need)
     fun of(y: Int) = Q("$id@$y", kind, en, hi, opts, fields.map { it.of(y) }, subEn, subHi, short, stop, stopHi, none, y, level, need)
 }
 private const val SUBS = "Choose all that are true"; private const val SUBH = "जितने सही हों, सब चुनिए"
 val YEARS = listOf(2025, 2024, 2023)
 
-/** Registration: the phone number and the name on the first page, then the rice field. Nothing else. */
-val REG = listOf(
-    Q("map", Kind.MAP, "Walk around your rice field", "अपने धान के खेत का चक्कर लगाइए", short = O("", "Rice field", "धान का खेत")))
+/** Registration is only the phone number and the name (welcomePage). The card belongs to the project enrollment. The field is measured once: before the advisor opens, or with the pre-enrollment. */
+val CARD = Q("idc", Kind.ID, "Scan any one ID proof", "अपना कोई भी एक ID proof स्कैन कीजिए", short = O("", "ID proof", "ID proof"))
+val LAND = Q("map", Kind.MAP, "Walk around your rice field", "अपने धान के खेत का चक्कर लगाइए", short = O("", "Rice field", "धान का खेत"))
 /** The pre-enrollment form on the home page. */
 val FORM = listOf(
     Q("acres", Kind.NUM, "How many acres of rice do you grow?", "आप कितने एकड़ में धान लगाते हैं?", fields = listOf(F("acres", "acres", "एकड़", "1", .5)), short = O("", "Rice area", "धान की ज़मीन")),
@@ -25,9 +27,17 @@ val FORM = listOf(
     Q("years", Kind.MULTI, "In which years did you grow rice here?", "आपने यहाँ किस-किस साल धान लगाया?", YEARS.map { O("$it", "$it") }, subEn = SUBS, subHi = SUBH, none = true, short = O("", "Years of rice", "धान के साल")),
     Q("before", Kind.PICK, "What was here 10 years ago?", "10 साल पहले यहाँ क्या था?", listOf(O("farm", "Field", "खेत"), O("wild", "Forest", "जंगल"), O("wet", "Wetland", "दलदल")), short = O("", "10 years ago", "10 साल पहले")),
     Q("other", Kind.PICK, "Is this field already in a carbon project?", "क्या यह खेत पहले से किसी कार्बन प्रोजेक्ट में है?", listOf(O("free", "No", "नहीं"), O("flag", "Yes", "हाँ"), O("dunno", "I don’t know", "पता नहीं")), short = O("", "Other carbon project", "दूसरा कार्बन प्रोजेक्ट")),
+    Q("did_awd", Kind.YESNO, "Have you done AWD on this field before?", "क्या आपने इस खेत में पहले AWD किया है?", subEn = "AWD means: the field dries a little before you give water again.", subHi = "AWD यानी दोबारा पानी देने से पहले खेत को थोड़ा सूखने देना।", short = O("", "AWD before", "पहले AWD")),
     Q("plant", Kind.PICK, "How do you plant your rice?", "आप धान कैसे लगाते हैं?", listOf(O("hand", "By hand", "हाथ से"), O("mach", "By machine", "मशीन से"), O("seed", "Direct seeding", "सीधी बिजाई")), short = O("", "Planting", "धान की रोपाई")))
 /** Asked again by the field assistant. */
-val ALARM = FORM.takeLast(5)
+val ALARM = FORM.filter { it.id != "acres" && it.id != "did_awd" }
+val SOCIAL = listOf(
+    Q("photo", Kind.PHOTO, "Your picture", "आपकी फ़ोटो"),
+    Q("age", Kind.NUM, "How old are you?", "आपकी उम्र कितनी है?", fields = listOf(F("age", "years", "साल", "")), short = O("", "Age", "उम्र")),
+    Q("gender", Kind.PICK, "Are you a man or a woman?", "आप पुरुष हैं या महिला?", listOf(O("m", "Man", "पुरुष"), O("f", "Woman", "महिला"), O("o", "Other", "अन्य"))),
+    Q("school", Kind.PICK, "How far did you study?", "आप कहाँ तक पढ़े हैं?", listOf(O("0", "Never went", "नहीं गए"), O("5", "Up to class 5", "5वीं तक"), O("10", "Up to class 10", "10वीं तक"), O("12", "Up to class 12", "12वीं तक"), O("c", "College", "कॉलेज"))),
+    Q("wa", Kind.YESNO, "Do you use WhatsApp?", "क्या आप WhatsApp चलाते हैं?"))
+
 private val PAST = listOf(
     Q("crops", Kind.PICK, "How many rice crops did you grow?", "साल में कितनी बार धान लगाया?", listOf(O("1", "One", "एक बार"), O("2", "Two", "दो बार"), O("3", "Three", "तीन बार")), short = O("", "Rice crops", "धान की फ़सलें")),
     Q("dry", Kind.PICK, "How many times did it go dry?", "खेत कितनी बार सूखा?", listOf(O("0", "Never", "कभी नहीं"), O("1", "One time", "एक बार"), O("2", "Many times", "कई बार")), short = O("", "Drying", "खेत सूखना")),
@@ -49,7 +59,8 @@ fun enrollment(a: Map<String, String>): List<Q> {
     l += Q("join", Kind.YESNO, "Does this farmer want to join?", "क्या किसान जुड़ना चाहते हैं?")
     if (a["join"] == "n") { l += Q("note", Kind.NOTE, "What did the farmer say?", "किसान ने क्या कहा?"); return l }
     l += Q("check", Kind.CHECK, "Ask again, tick each one", "फिर से पूछिए, हर एक पर टिक कीजिए")
-    if (a["idc"] == "photo") l += Q("idn", Kind.FIELDS, "What is on the ID card?", "कार्ड पर क्या लिखा है?", fields = listOf(F("name", "Name", "नाम"), F("four", "Last 4 characters", "आखिरी 4 अंक", max = 4)), subEn = "The farmer’s phone can’t read the card yet. Please type it.", subHi = "किसान का फ़ोन अभी कार्ड नहीं पढ़ सकता। कृपया खुद लिखिए।")
+    l += CARD   // only when the farmer is alone
+    if (a["idc"] != "typed") l += Q("idn", Kind.FIELDS, "What is on the ID card?", "कार्ड पर क्या लिखा है?", fields = listOf(F("name", "Name", "नाम"), F("four", "Last 4 characters", "आखिरी 4 अंक", max = 4)), subEn = "The farmer’s phone can’t read the card yet. Please type it.", subHi = "किसान का फ़ोन अभी कार्ड नहीं पढ़ सकता। कृपया खुद लिखिए।")
     l += Q("idm", Kind.YESNO, "Does the ID card match the farmer?", "क्या यह कार्ड इन्हीं किसान का है?", stop = "The ID card is not this farmer’s.", stopHi = "यह कार्ड इन किसान का नहीं है।")
     l += Q("land", Kind.PHOTO, "Photo of the land ownership record", "ज़मीन के मालिकाना हक़ के काग़ज़ की फ़ोटो")
     l += Q("landf", Kind.FIELDS, "What is on the land record?", "ज़मीन के काग़ज़ पर क्या लिखा है?", fields = listOf(F("landno", "Record number", "खसरा नंबर", ""), F("landname", "Name on it", "किसका नाम है", name)), subEn = EXE, subHi = EXH)
@@ -78,8 +89,18 @@ fun enrollment(a: Map<String, String>): List<Q> {
     l += Q("consent", Kind.PAPER, "Paper 2 of 2: joining the project", "काग़ज़ 2: प्रोजेक्ट में जुड़ना", stop = "The farmer did not sign.", stopHi = "किसान ने साइन नहीं किया।")
     return l
 }
-/** Only the questions that the update brought. */
-fun enrollment(a: Map<String, String>, steps: String): List<Q> { val on = steps.split(",").toSet(); return enrollment(a).filter { it.id.substringBefore("@") in on } }
+/** Only the questions that the update brought. alone = the farmer answers without a field assistant. */
+fun enrollment(a: Map<String, String>, steps: String, alone: Boolean): List<Q> { val on = steps.split(",").toSet(); return enrollment(a).filter { it.id.substringBefore("@") in on }.map { if (alone) mine(it) else it } }
+private fun mine(q: Q): Q = when (q.id) {
+    "join" -> q.say("Do you want to join this project?", "क्या आप इस प्रोजेक्ट में जुड़ना चाहते हैं?")
+    "idn" -> q.say("What is written on your ID card?", "आपके कार्ड पर क्या लिखा है?", "The number stays on your phone.", "नंबर आपके फ़ोन में ही रहेगा।")
+    "land" -> q.say("Take a photo of your land record", "अपनी ज़मीन के काग़ज़ की फ़ोटो लीजिए")
+    "own" -> q.say("Is the land in your name?", "क्या ज़मीन आपके नाम है?")
+    "bank" -> q.say("Take a photo of your passbook", "अपनी पासबुक की फ़ोटो लीजिए")
+    "bankf" -> q.say("What is written on the passbook?", "पासबुक पर क्या लिखा है?", "The money comes here. The number stays on your phone for now.", "पैसा यहीं आएगा। नंबर अभी आपके फ़ोन में ही रहेगा।")
+    "awd" -> q.say("Do you agree to do AWD?", "क्या आप AWD करने के लिए राज़ी हैं?")
+    "consent" -> q.say("Do you agree to join?", "क्या आप जुड़ने के लिए राज़ी हैं?")
+    else -> q }
 val MONTHS = listOf("January" to "जनवरी", "February" to "फ़रवरी", "March" to "मार्च", "April" to "अप्रैल", "May" to "मई", "June" to "जून", "July" to "जुलाई", "August" to "अगस्त", "September" to "सितंबर", "October" to "अक्टूबर", "November" to "नवंबर", "December" to "दिसंबर")
 
 /** The papers. ______ is a blank, filled in when the answer is known. Drafts: a lawyer must check them. */

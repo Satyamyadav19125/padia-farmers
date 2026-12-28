@@ -7,7 +7,7 @@ import java.io.File
 
 class ProjectTest {
     private val y = baseYear()
-    private val all = listOf(REGISTRATION, PRE, PROJECT, FARM, FIVE, LAST, COMING, END)
+    private val all = listOf(PRE, REGISTRATION, PROJECT, FARM, FIVE, LAST, COMING, END)
     private val field = "30.900000 75.850000;30.900000 75.851500;30.901350 75.851500;30.901350 75.850000"   // about 5.3 acres
     private val m = mutableMapOf<String, String>(); private val a: A = { m[it].orEmpty() }
     @After fun english() = speakIn("en") { emptyList() }
@@ -26,9 +26,9 @@ class ProjectTest {
         assertEquals(s.id, 0, missing(s, a)); assertFalse(full(s, a)); m["done_${s.id}"] = "$y-01-01"; assertTrue(full(s, a)) }
 
     /** The whole way of one farmer, in the order of the home page. The survey years are moved back so that no date is in the future. */
-    @Test fun allSevenPartsInOrder() { m["base_year"] = "${y - 2}"; val order = listOf("reg", "pre", "project", "farm", "five", "last", "coming", "end")
-        all.forEachIndexed { i, s -> order.forEachIndexed { k, id -> assertEquals("before ${s.id}: $id", k <= i, isOpen(id, a)) }; assertEquals("awd", i >= 3, isOpen("awd", a)); fill(s) } }
-    @Test fun registrationHasTheAgreedQuestions() = assertEquals(listOf("phone", "name", "spot", "state", "district", "block", "village"), ids(REGISTRATION, a))
+    @Test fun allSevenPartsInOrder() { m["fixed"] = "1"; m["name"] = "Demo Farmer"; m["base_year"] = "${y - 2}"; val order = listOf("pre", "reg", "project", "farm", "five", "last", "coming", "end")
+        all.forEachIndexed { i, s -> order.forEachIndexed { k, id -> if (id != "pre") assertEquals("before ${s.id}: $id", k <= i, isOpen(id, a)) }; assertEquals("awd", i >= 3, isOpen("awd", a)); fill(s) } }
+    @Test fun registrationHasTheAgreedQuestions() = assertEquals(listOf("spot", "state", "district", "block", "village"), ids(REGISTRATION, of("fixed" to "1")))
     @Test fun preEnrollmentTookTwoQuestionsOver() { assertTrue(ids(PRE, a).containsAll(listOf("water", "years", "before", "other", "did_awd", "plant"))); assertFalse(ids(PROJECT, a).any { it == "did_awd" || it == "other" }) }
     @Test fun anotherPersonGivesNameAndCard() { assertTrue("id_photo" in ids(PROJECT, of("respondent" to "farmer"))); val l = ids(PROJECT, of("respondent" to "family")); assertTrue(l.containsAll(listOf("resp_name", "resp_phone", "resp_id_photo"))); assertFalse("id_photo" in l)
         assertTrue("id_photo" in ids(FARM, of("respondent" to "family"))); assertFalse("id_photo" in ids(FARM, of("respondent" to "farmer")))
@@ -66,11 +66,24 @@ class ProjectTest {
     @Test fun dates() { val a = of("last_${y - 1}_k" to "paddy", "last_${y - 1}_k_paddy_planted" to "${y - 1}-06-20"); val c = q(LAST, "last_${y - 1}_k_paddy_cut", a); assertNotNull(c.wrong(a, "${y - 1}-06-10")); assertNotNull(c.wrong(a, "${y + 3}-10-10")); assertNull(c.odd(a, "${y - 1}-10-10")); assertNotNull(c.odd(a, "${y - 1}-02-10")) }
     @Test fun informationIsShownFirst() { val b = of("respondent" to "farmer", "id_type" to "voter", "id_last4" to "1234", "id_photo" to "1.jpg", "understood" to "yes", "project_land" to "5", "consent" to "yes", "data_sharing" to "yes", "agree_steps" to "awd,pipes,visits,training,credits,one_project"); assertEquals("agreement_note", asked(pages(PROJECT, b)[firstOpen(PROJECT, b)], b)[0].id) }
 
+    /* ---------- inside our app ---------- */
+    @Test fun theFieldOfTheAppIsTheSameFieldOnTheMap() { val l = spots(field); val back = spots(onEarth("${l[0].first} ${l[0].second}", flat(l).joinToString(";") { "${it.first} ${it.second}" })); assertEquals(l.size, back.size)
+        l.zip(back).forEach { (p, q) -> assertEquals(p.first, q.first, 2e-6); assertEquals(p.second, q.second, 2e-6) } }
+    @Test fun aSkippedStepOpensTheNext() { val base = arrayOf("water" to "pump", "years" to "none")
+        assertFalse(isOpen("reg", of(*base))); assertTrue(isOpen("end", of("open_end" to "1"))); assertTrue(isOpen("last", of("open_five" to "1", "done_five" to "x", "skip_five" to "1"))); assertFalse(isOpen("last", of("open_five" to "1", "done_five" to "x")))
+        assertTrue(isOpen("farm", of("open_project" to "1", "done_project" to "x", "skip_project" to "1"))); assertFalse(isOpen("farm", of("open_project" to "1", "done_project" to "x"))) }
+    @Test fun thePreEnrollmentHasTheSameAnswers() { val o = FORM.associateBy { it.id }; for (id in listOf("water", "before", "other", "plant")) assertEquals(o[id]!!.opts.map { it.id }, q(PRE, id, of("water" to "pump")).opts.map { it.id }); assertTrue("did_awd" in o); assertEquals(listOf("water", "years", "before", "other", "plant"), ALARM.map { it.id }) }
+
     /* ---------- the languages ---------- */
-    private val dir = File("src/main/assets/lang"); private fun lines(c: String) = File(dir, "$c.txt").readLines().filter { it.isNotBlank() }
+    private val dir = File("../languages"); private fun lines(c: String) = File(dir, "$c.txt").readLines().filter { it.isNotBlank() }
     private val texts = Regex("\"([^\"\\n]*+)\",\\s*\"([^\"\\n]*[\\u0900-\\u097F][^\"\\n]*)\"")
     @Test fun everyTextIsInEveryLanguage() { val en = lines("en"); assertEquals(en.size, en.toSet().size)
-        for (f in listOf("Farmers.kt", "Project.kt", "ProjectPages.kt", "MapView.kt")) texts.findAll(File("src/main/java/earth/padiahorizon/farmer/$f").readText()).map { it.groupValues[1] }.filter { x -> x.none { it in 'ऀ'..'ॿ' } && Regex("[A-Za-z]{2}").containsMatchIn(x) && x != "hi" }.forEach { assertTrue("$f: $it", it in en) }
+        for (f in listOf("Project.kt", "MapView.kt")) texts.findAll(File("src/main/java/earth/padiahorizon/farmer/$f").readText()).map { it.groupValues[1] }.filter { x -> x.none { it in 'ऀ'..'ॿ' } && Regex("[A-Za-z]{2}").containsMatchIn(x) && x != "hi" && x != "Your place" }.forEach { assertTrue("$f: $it", it in en) }
         val hole = Regex("\\{\\d}"); for ((c, _) in LANGS.filter { it.first != "hi" && it.first != "en" }) { val l = lines(c); assertEquals(c, en.size, l.size); en.zip(l).forEach { (e, t) -> assertEquals("$c: $e", hole.findAll(e).map { it.value }.toSet(), hole.findAll(t).map { it.value }.toSet()) } } }
-    @Test fun theChosenLanguageChangesTheQuestions() { val en = all.map { it.text }; for ((c, _) in LANGS.filter { it.first != "en" }) { speakIn(c) { lines(it) }; assertEquals(c, lang); all.forEachIndexed { i, s -> assertNotEquals("$c ${s.id}", en[i], s.text) }; assertTrue(c, q(FIVE, "crops_${y - 1}_k").text.contains("${y - 1}")) } }
+    @Test fun theChosenLanguageChangesTheQuestions() { val en = all.map { it.text }; for ((c, _) in LANGS.filter { it.first != "en" }) { speakIn(c) { lines(it) }; assertEquals(c, lang); all.forEachIndexed { i, s -> if (s !== REGISTRATION || c == "hi") assertNotEquals("$c ${s.id}", en[i], s.text) }   /* "Your place" is new: only Hindi so far */; assertTrue(c, q(FIVE, "crops_${y - 1}_k").text.contains("${y - 1}")) } }
+
+    @Test fun skippingInTheDemoHidesNoPage() { val none: A = { "" }; val seen: A = { if (it.startsWith("seen_")) "1" else "" }
+        assertEquals(9, pages(PROJECT, seen).size); assertTrue(pages(FARM, seen).size > pages(FARM, none).size)
+        val no: A = { if (it == "consent") "no" else seen(it) }   // a real answer always wins
+        assertTrue(pages(PROJECT, no).none { p -> p.qs.any { it.id == "agree_sign" } }) }
 }

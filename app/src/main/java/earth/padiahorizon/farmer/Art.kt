@@ -26,9 +26,9 @@ val ICONS = mapOf(
     "lock" to "M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3", "loop" to "M19 8a8 8 0 1 0 1 5M20 3v5.5h-5.5", "words" to "M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5", "card" to "M2.5 5h19v14h-19zM8 9.2a1.7 1.7 0 1 0 0.01 0M5 16q0 -3 3 -3t3 3M14 10h5M14 14h5",
     "down" to "M12 3.5V15M6.5 10l5.5 5.500 5.500 -5.500M4 20.500h16",
     "speak" to "M3 9V15H7L12 20V4L7 9zM15.5 9Q17.5 12 15.5 15M18 6.5Q22 12 18 17.5")
-class Icon(private val name: String, color: Int, private val size: Int, width: Float = 2.2f) : Drawable() {
+class Icon(name: String, color: Int, private val size: Int, width: Float = 2.2f) : Drawable() {
     private val p = path(ICONS.getValue(name)); private val line = Paint(1).apply { this.color = color; style = Paint.Style.STROKE; strokeWidth = width; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
-    override fun draw(c: Canvas) { c.save(); c.translate(bounds.left.toFloat(), bounds.top.toFloat()); c.scale(bounds.width() / 24f, bounds.height() / 24f); if (name == "next" && layoutDirection == View.LAYOUT_DIRECTION_RTL) c.scale(-1f, 1f, 12f, 12f); c.drawPath(p, line); c.restore() }
+    override fun draw(c: Canvas) { c.save(); c.translate(bounds.left.toFloat(), bounds.top.toFloat()); c.scale(bounds.width() / 24f, bounds.height() / 24f); c.drawPath(p, line); c.restore() }
     override fun getIntrinsicWidth() = size; override fun getIntrinsicHeight() = size
     override fun setAlpha(a: Int) { line.alpha = a }; override fun setColorFilter(f: ColorFilter?) { line.colorFilter = f }
     @Deprecated("Needed by Android") override fun getOpacity() = PixelFormat.TRANSLUCENT
@@ -59,6 +59,46 @@ private fun solid(color: Int) = Paint(1).apply { this.color = color }
 private val TUFT = path("M0 0Q-1 -12 -9 -18M0 0Q0 -14 1 -23M0 0Q2 -12 10 -17"); private val LEAF = stroke(0xff2f8f57.toInt(), 2.6f)
 private fun Canvas.tuft(x: Float, y: Float, k: Float) { save(); translate(x, y); scale(k, k); drawPath(TUFT, LEAF); restore() }
 
+/** A farmer walks once around the rice field, again and again. */
+class WalkView(c: Context) : View(c) {
+    private val loop = path("M58 60L262 40 306 150 210 186 70 170z"); private val length = PathMeasure(loop, true); private val part = Path(); private val spot = FloatArray(2)
+    private val body = path("M-11 -18q0 -22 11 -22t11 22z"); private val cap = path("M-10 -50q1 -11 10 -11t10 11q-10 -4 -20 0z"); private val tick = path("M168 113l10 10 19 -20")
+    private val leg = stroke(INK, 6f); private val edge = stroke(INK, 2f); private val white = stroke(Color.WHITE, 7f); private val green = stroke(0xff1d7a4c.toInt(), 8f); private val shirt = solid(0xffb8321c.toInt()); private val skin = solid(0xff8f5a35.toInt()); private val paper = solid(Color.WHITE); private val dot = solid(0xff1d7a4c.toInt()); private val rice = solid(0xff8fcf96.toInt()); private val land = solid(0xffc4d49a.toInt())
+    override fun onMeasure(w: Int, h: Int) { val x = MeasureSpec.getSize(w); setMeasuredDimension(x, x * 214 / 352) }
+    override fun onDraw(c: Canvas) { val k = width / 352f; c.scale(k, k); c.drawColor(0xffd9c79a.toInt())
+        for (r in arrayOf(floatArrayOf(0f, 0f, 40f, 90f), floatArrayOf(0f, 110f, 44f, 214f), floatArrayOf(318f, 0f, 352f, 70f), floatArrayOf(328f, 96f, 352f, 214f), floatArrayOf(78f, 0f, 270f, 20f), floatArrayOf(90f, 196f, 270f, 214f))) c.drawRect(r[0], r[1], r[2], r[3], land)
+        c.drawPath(loop, rice); c.save(); c.clipPath(loop); var y = 66f; while (y < 176) { var x = 80f + (y.toInt() % 4) * 4; while (x < 292) { c.tuft(x, y, .62f); x += 26 }; y += 22 }; c.restore()
+        white.alpha = 140; c.drawPath(loop, white); white.alpha = 255
+        val now = SystemClock.uptimeMillis(); val t = if (moves()) now % 8000 / 8000f else .6f; val f = ((t - .12f) / .74f).coerceIn(0f, 1f); part.rewind(); length.getSegment(0f, length.length * f, part, true); part.rLineTo(0f, 0f); if (f > 0) c.drawPath(part, green)
+        val beat = (1 - cos(now % 1300 / 1300f * 2 * PI.toFloat())) / 2; c.drawCircle(58f, 60f, 17 + 5 * beat, paper); c.drawCircle(58f, 60f, 13 + 5 * beat, dot)
+        length.getPosTan(length.length * f, spot, null); c.save(); c.translate(spot[0], spot[1] + 4); c.scale(.86f, .86f); val s = if (f > 0 && f < 1) sin(now / 90f) * 4 else 0f
+        c.drawLine(-6f, 0f + s.coerceAtMost(0f), -6f, -19f, leg); c.drawLine(6f, 0f - s.coerceAtLeast(0f), 6f, -19f, leg); c.drawPath(body, shirt); c.drawCircle(0f, -48f, 8.5f, skin); c.drawPath(cap, paper); c.drawPath(cap, edge); c.restore()
+        if (t > .86f) { val a = ((t - .86f) / .04f).coerceIn(0f, 1f); c.save(); c.scale(a, a, 182f, 112f); c.drawCircle(182f, 112f, 33f, paper); c.drawCircle(182f, 112f, 29f, dot); c.drawPath(tick, white); c.restore() }
+        if (moves()) postInvalidateOnAnimation() }
+}
+/** The pipe in the soil. The soil is 0 cm, 8 dots are 1 cm. Marks: name, half, low (10 cm below), high (5 cm above). */
+class AwdView(c: Context, start: Float, private val narrow: Boolean = false, private val name: Boolean = false, private val half: Boolean = false, private val low: Boolean = false, private val high: Boolean = false) : View(c) {
+    var level = start; private set; private var run: ValueAnimator? = null
+    private val w = if (narrow) 150f else 352f; private val cx = if (narrow) 66f else 176f; private val pw = if (narrow) 46f else 64f; private val x = cx - pw / 2
+    private val ink = stroke(INK, 4f); private val white = stroke(Color.WHITE, 3.5f); private val thin = stroke(INK, 3.5f)
+    private val text = Paint(1).apply { typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL); textSize = 18f }
+    override fun onMeasure(a: Int, b: Int) { val v = MeasureSpec.getSize(a); setMeasuredDimension(v, if (narrow) MeasureSpec.getSize(b) else v * 300 / 352) }
+    fun to(cm: Float, ms: Long = 1100, then: (() -> Unit)? = null) { run?.cancel(); run = ValueAnimator.ofFloat(level, cm).apply { duration = ms; interpolator = android.view.animation.AccelerateDecelerateInterpolator(); addUpdateListener { level = it.animatedValue as Float; invalidate(); if (it.animatedFraction >= 1f && isAttachedToWindow) then?.let { f -> postDelayed(f, 900) } }; start() } }
+    override fun onDetachedFromWindow() { super.onDetachedFromWindow(); run?.cancel() }
+    private fun yy(cm: Float) = 150 - cm * 8
+    private fun arrow(c: Canvas, p: Paint, x: Float, a: Float, b: Float) { c.drawLine(x, a, x, b, p); val s = if (b > a) -9 else 9; c.drawLine(x, b, x - 7, b + s, p); c.drawLine(x, b, x + 7, b + s, p) }
+    private fun mark(c: Canvas, cm: Float, t: String, color: Int) { val y = yy(cm); c.drawLine(if (narrow) 0f else 20f, y, w - if (narrow) 0 else 20, y, stroke(color, 4f).apply { pathEffect = DashPathEffect(floatArrayOf(10f, 7f), 0f); strokeCap = Paint.Cap.BUTT }); if (narrow) return
+        arrow(c, thin, w - 62, 150f, y); val l = w - 128; val top = if (cm > 0) y - 34 else yy(cm / 2) - 13; c.drawRoundRect(l, top, l + 60, top + 27, 8f, 8f, solid(color)); text.color = Color.WHITE; text.textSize = 17f; c.drawText(t, l + 30 - text.measureText(t) / 2, top + 20, text); text.textSize = 18f }
+    override fun onDraw(c: Canvas) { val k = if (narrow) max(width / w, height / 300f) else width / w; c.translate((width - w * k) / 2, (height - 300 * k) / 2); c.scale(k, k); val y = yy(level)
+        c.drawRect(-200f, -200f, 600f, 150f, solid(0xffdff0f7.toInt())); c.drawRect(-200f, 150f, 600f, 600f, solid(0xffa9774a.toInt())); c.drawRect(-200f, max(150f, y), 600f, 600f, solid(0xff7a5130.toInt())); if (y < 150) c.drawRect(-200f, y, 600f, 150f, solid(0xff7fc0de.toInt()))
+        for (p in if (narrow) floatArrayOf(16f, 118f) else floatArrayOf(34f, 78f, 276f, 318f)) c.tuft(p, 152f, if (narrow) 1.7f else 2.6f)
+        c.drawRoundRect(x, 30f, x + pw, 270f, 6f, 6f, solid(Color.WHITE)); c.drawRect(x + 2, y, x + pw - 2, 268f, solid(0xff3f93bd.toInt())); c.drawRoundRect(x, 30f, x + pw, 270f, 6f, 6f, ink)
+        for (i in 0..4) for (h in floatArrayOf(.25f, .5f, .75f)) c.drawCircle(x + pw * (h + if (i % 2 == 1) .08f else -.04f), 168f + 22 * i, 3.2f, solid(INK))
+        val ground = stroke(0xff5d3f26.toInt(), 4f); c.drawLine(-200f, 150f, x - 2, 150f, ground); c.drawLine(x + pw + 2, 150f, 600f, 150f, ground)
+        if (low) mark(c, -10f, w("10 cm", "10 सेमी"), 0xffb8321c.toInt()); if (high) mark(c, 5f, w("5 cm", "5 सेमी"), 0xff1f6f96.toInt())
+        if (name) { c.drawLine(x + pw + 6, 60f, x + pw + 46, 60f, thin); text.color = INK; c.drawText(w("Pipe", "पाइप"), x + pw + 52, 66f, text); c.drawLine(x + pw + 6, 234f, x + pw + 38, 234f, white); text.color = Color.WHITE; c.drawText(w("Holes", "छेद"), x + pw + 44, 240f, text) }
+        if (half) { val a = x - 14; arrow(c, thin, a, 90f, 34f); arrow(c, thin, a, 90f, 144f); arrow(c, white, a, 210f, 156f); arrow(c, white, a, 210f, 266f); val o = w("Outside", "बाहर"); val s = w("In the soil", "मिट्टी में"); text.color = INK; c.drawText(o, x - 26 - text.measureText(o), 96f, text); text.color = Color.WHITE; c.drawText(s, x - 26 - text.measureText(s), 218f, text) } }
+}
 /** As many little fields as acres, up to nine. */
 class FieldsView(c: Context) : View(c) { private val b = BitmapFactory.decodeResource(resources, R.drawable.a_farm); var acres = 1f; set(v) { field = v; invalidate() }
     private val p = Paint(3); private val r = RectF()

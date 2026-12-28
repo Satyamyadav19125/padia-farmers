@@ -9,7 +9,7 @@ var lang = "en"; private set
 private var words = mapOf<String, String>()
 var hindi: Boolean get() = lang == "hi"; set(v) { lang = if (v) "hi" else "en"; words = emptyMap() }
 
-/** English and Hindi stand in the code. The other languages come from assets/lang: line 12 of pa.txt is line 12 of en.txt in Punjabi. */
+/** English and Hindi stand in the code. The other languages come from assets/lang (kept in the folder "languages" of the project, not in the app yet): line 12 of pa.txt is line 12 of en.txt in Punjabi. */
 fun speakIn(code: String, read: (String) -> List<String>) { words = if (code == "hi" || code == "en") emptyMap() else read("en").zip(read(code)).toMap(); lang = code }
 fun Context.speakIn(code: String) = speakIn(code) { f -> assets.open("lang/$f.txt").bufferedReader().useLines { l -> l.filter { it.isNotBlank() }.toList() } }
 

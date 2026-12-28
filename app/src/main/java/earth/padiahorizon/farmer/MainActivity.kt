@@ -33,9 +33,10 @@ import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.abs
 
-/** Padia Farmers: WELCOME (language), HOME (the seven parts), PROJ (the parts of the baseline survey), PQ (questions), REVIEW (answers), TRAIN, CAMERA. Padia Horizon: LOGIN, SIGNUP, PASS, ROLE, PROJECT, TEAM, FARMER, ENR, EDIT, SENT, STOPPED.
- *  MEASURE, CHECK and PLACE are the water reading with the ruler. No page leads there at present. */
-enum class Screen { HOME, EDIT, MEASURE, CAMERA, CHECK, PLACE, WELCOME, LOGIN, SIGNUP, PASS, ROLE, PROJECT, REVIEW, TRAIN, TEAM, FARMER, ENR, SENT, STOPPED, PROJ, PQ, YEARS, SEASONS }
+/** Padia Farmers: WELCOME, HOME, then FORM (pre-enrollment), ADVISOR and JOIN (project enrollment). Padia Horizon: LOGIN, SIGNUP, PASS, ROLE, TEAM, FARMER, ENR, SENT, STOPPED. */
+enum class Screen { HOME, ADVISOR, JOIN, PROFILE, EDIT, MEASURE, CAMERA, CHECK, PLACE, WELCOME, LOGIN, SIGNUP, PASS, ROLE, PROJECT, FORM, REVIEW, TRAIN, TEAM, FARMER, ENR, SENT, STOPPED, PROJ, PQ, PDONE, YEARS, SEASONS, WEB }
+/** The pages of the six steps of the project enrollment. PROJ: the baseline survey. PQ: questions. PDONE: the answers. WEB: the training site. */
+internal val STEPS = setOf(Screen.PROJ, Screen.PQ, Screen.PDONE, Screen.YEARS, Screen.SEASONS, Screen.WEB)
 
 private const val LINE = .55f   // where the water line sits on the camera screen, from the top
 
@@ -59,42 +60,56 @@ class MainActivity : ComponentActivity() {
     internal val water = Color.parseColor("#3f93bd"); internal val pale = Color.parseColor("#dcecf3"); internal val sky = TEAM; internal var photoLogin = false; internal val flat get() = TEAM && !photoLogin; internal var base = Screen.PROJECT; internal val soft get() = if (sky) Color.argb(190, 255, 255, 255) else pale; internal val edge get() = if (sky) Color.parseColor("#6b8799") else ink
     internal val gold = Color.parseColor("#f0b557"); internal val mint = Color.parseColor("#cfe8d8")
     internal lateinit var store: Store; internal lateinit var root: FrameLayout; internal lateinit var behind: ImageView; internal var logo: LogoView? = null
-    internal var at = Screen.HOME; internal var one: Q = REG[0]; internal var ret = Screen.HOME; internal var doc: Q? = null; internal var from = Screen.HOME; internal var wantCam = false; internal var walking = false; internal var field: FieldView? = null; internal var start: Location? = null; internal var tts: TextToSpeech? = null; internal var number: Int? = null; internal var shot: File? = null; internal var taken = 0L; 
+    internal var at = Screen.HOME; internal var one: Q = LAND; internal var ret = Screen.HOME; internal var doc: Q? = null; internal var from = Screen.HOME; internal var wantCam = false; internal var walking = false; internal var field: FieldView? = null; internal var start: Location? = null; internal var tts: TextToSpeech? = null; internal var number: Int? = null; internal var shot: File? = null; internal var taken = 0L; 
     internal var line = LINE; internal var scale: Scale? = null; internal var reading = false; internal var typed = false; internal val worker = java.util.concurrent.Executors.newSingleThreadExecutor(); internal val net = java.util.concurrent.Executors.newSingleThreadExecutor(); internal var talking = false; internal var hearing = false; internal var online = true; internal var placeChanged: (() -> Unit)? = null; internal var asked = false
-    internal var place: Location? = null; internal var sheet: View? = null
+    internal var place: Location? = null; internal var sheet: View? = null; internal var advisor: View? = null
     internal val gps = object : LocationListener { override fun onLocationChanged(l: Location) { if (!mock(l)) { place = l; placeChanged?.invoke() } }
         override fun onProviderDisabled(p: String) { placeChanged?.invoke() }; override fun onProviderEnabled(p: String) { placeChanged?.invoke() }
         @Deprecated("Needed on old phones") override fun onStatusChanged(p: String?, s: Int, e: Bundle?) {} }
-    internal val permit = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { if (!wantCam) { if (at == Screen.PLACE) go(at) else if (wantWalk && has(ACCESS_FINE_LOCATION)) { wantWalk = false; closeHelp(); walkNow?.invoke() } else redraw() } else { wantCam = false; if (has(CAMERA)) go(Screen.CAMERA) else help(w("The app needs the camera to take the photo. Allow the camera in your phone’s settings.", "फ़ोटो के लिए ऐप को कैमरा चाहिए। फ़ोन की सेटिंग में कैमरे की इजाज़त दीजिए।")) } }
+    internal val permit = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { if (!wantCam) { if (at == Screen.PLACE) go(at) else if (at == Screen.PQ && wantWalk && has(ACCESS_FINE_LOCATION)) { wantWalk = false; closeHelp(); walkNow?.invoke() } else { redraw(); if (wantWalk) { wantWalk = false; if (has(ACCESS_FINE_LOCATION)) walkNow?.invoke() } } } else { wantCam = false; if (has(CAMERA)) go(Screen.CAMERA) else help(w("The app needs the camera to take the photo. Allow the camera in your phone’s settings.", "फ़ोटो के लिए ऐप को कैमरा चाहिए। फ़ोन की सेटिंग में कैमरे की इजाज़त दीजिए।")) } }
 
-    /** Small phones show everything a little smaller, so that a page fits on the screen. */
-    override fun attachBaseContext(c: android.content.Context) { val g = c.resources.configuration; val w = g.smallestScreenWidthDp; super.attachBaseContext(if (TEAM || w !in 200..399) c else c.createConfigurationContext(android.content.res.Configuration(g).apply { densityDpi = g.densityDpi * w / 400 })) }
+    private var allowed: ((Boolean) -> Unit)? = null; internal var picked: ((android.net.Uri?) -> Unit)? = null; internal var taken1: ((Boolean) -> Unit)? = null
+    private val ask1 = registerForActivityResult(ActivityResultContracts.RequestPermission()) { allowed?.invoke(it); allowed = null }
+    internal val pick = registerForActivityResult(ActivityResultContracts.GetContent()) { picked?.invoke(it); picked = null }; internal val take = registerForActivityResult(ActivityResultContracts.TakePicture()) { taken1?.invoke(it); taken1 = null }
+    /** Asks for one permission, if it is not given yet. */
+    internal fun allow(p: String, then: (Boolean) -> Unit) { if (has(p)) then(true) else { allowed = then; ask1.launch(p) } }
+
     override fun onCreate(b: Bundle?) {
         super.onCreate(b); enableEdgeToEdge(SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT), SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT))
         store = Store(this); root = FrameLayout(this); behind = ImageView(this).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
         val base = FrameLayout(this).apply { setBackgroundColor(Color.WHITE); addView(behind, FrameLayout.LayoutParams(FULL, FULL)); addView(root, FrameLayout.LayoutParams(FULL, FULL)) }; setContentView(base)
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, i -> val s = i.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime() or WindowInsetsCompat.Type.displayCutout()); v.setPadding(s.left, s.top, s.right, s.bottom); i }
-        photoLogin = TEAM && choice(); if (TEAM) hindi = store.hi else choose(store.lang.ifEmpty { "hi" }, false); onBackPressedDispatcher.addCallback(this) { if (sheet != null) closeHelp() else goBack() }
-        go(first())
+        photoLogin = TEAM && choice(); hindi = store.hi; onBackPressedDispatcher.addCallback(this) { if (sheet != null) closeHelp() else goBack() }
+        if (BuildConfig.DEMO && b == null) demo(); go(first())
         if (b == null) { val bars = WindowCompat.getInsetsController(window, base); bars.isAppearanceLightStatusBars = !TEAM; bars.isAppearanceLightNavigationBars = !TEAM; root.alpha = 0f; var s: View? = null
             s = Splash(this, getColor(R.color.gold), if (TEAM) Color.WHITE else good2, if (TEAM) ink else good2, sea, if (TEAM) "Horizon" else "Farmers", { logo }) { logo?.visibility = View.VISIBLE; root.animate().alpha(1f).setDuration(280).withEndAction { base.removeView(s) }; bars.isAppearanceLightStatusBars = true; bars.isAppearanceLightNavigationBars = true }
             logo?.visibility = View.INVISIBLE; base.addView(s, FrameLayout.LayoutParams(FULL, FULL)) }
     }
+    /** The steps of the project enrollment have more on one page, so everything there is a little smaller. */
+    internal val slim get() = at in STEPS
     internal val good2 = Color.parseColor("#1c8a4f"); internal val sea = Color.parseColor("#3fa6d3")
-    internal fun first() = if (TEAM) (if (store.me.isEmpty()) Screen.LOGIN else if (store.role.isEmpty()) Screen.ROLE else Screen.PROJECT) else if (store.lang.isEmpty()) Screen.WELCOME else Screen.HOME
+    /** The demo app: a random number that belongs to nobody (Indian mobile numbers never start with 5), a name, and nothing remembered. */
+    private fun demo() { File(filesDir, "photos").deleteRecursively(); typing = false; scan = null; heard.clear(); advisorClose(); store.startAgain(); store.put("phone", "55${(10000000..99999999).random()}"); store.put("name", "Demo Farmer") }
+    /** The icon was tapped while the app was still open: the demo starts again. Coming back another way (after a message, a call, the camera) goes on where it was. */
+    override fun onNewIntent(i: android.content.Intent) { super.onNewIntent(i); if (BuildConfig.DEMO && i.action == android.content.Intent.ACTION_MAIN) { closeHelp(); demo(); go(Screen.WELCOME) } }
+    internal fun first() = if (TEAM) (if (store.me.isEmpty()) Screen.LOGIN else if (store.role.isEmpty()) Screen.ROLE else Screen.PROJECT) else if (store.status != Status.NEW) Screen.HOME else Screen.WELCOME
     /** The sign-in choice under the phone in the browser: sky or photo. A real phone never has it, so it shows the sky. */
     internal fun choice() = runCatching { Settings.Global.getString(contentResolver, "padia_background") }.getOrNull() == "photo"
     internal val watch = object : android.database.ContentObserver(android.os.Handler(android.os.Looper.getMainLooper())) { override fun onChange(self: Boolean) { if (photoLogin != choice()) { photoLogin = choice(); if (at in OPEN) go(at) } } }
     internal fun motion() = getSystemService(android.hardware.SensorManager::class.java)
-    override fun onStop() { super.onStop(); deaf(); if (at == Screen.PQ) closeHelp(); if (TEAM) { Lean.stop(motion()); contentResolver.unregisterContentObserver(watch) }; hush(); stopGps() }
-    override fun onDestroy() { super.onDestroy(); trainer?.takeIf { it.act === this }?.let { it.web.destroy(); trainer = null }; worker.shutdown(); net.shutdown(); tts?.shutdown() }
-    override fun onStart() { super.onStart(); listen(); if (TEAM) { Lean.start(motion()); contentResolver.registerContentObserver(Settings.Global.getUriFor("padia_background"), false, watch); watch.onChange(false) }; if (walking) startGps() else if (at == Screen.PLACE) go(at) else if (at == Screen.CAMERA || at == Screen.CHECK) startGps() else if (at == Screen.HOME) { if (sheet == null) { store.load(); go(at) } } else if (at == Screen.MEASURE || at == Screen.TEAM || at == Screen.PROJECT) go(at) }
+    override fun onStop() { super.onStop(); deaf(); if (at == Screen.PQ) closeHelp(); if (at == Screen.ADVISOR) advisorQuiet(); if (TEAM) { Lean.stop(motion()); contentResolver.unregisterContentObserver(watch) }; hush(); stopGps() }
+    override fun onDestroy() { super.onDestroy(); advisorClose(); trainer?.takeIf { it.act === this }?.let { it.web.destroy(); trainer = null }; worker.shutdown(); net.shutdown(); tts?.shutdown() }
+    override fun onStart() { super.onStart(); listen(); if (TEAM) { Lean.start(motion()); contentResolver.registerContentObserver(Settings.Global.getUriFor("padia_background"), false, watch); watch.onChange(false) }; if (walking) startGps() else if (at == Screen.PLACE) go(at) else if (at == Screen.CAMERA || at == Screen.CHECK) startGps() else if (at == Screen.ADVISOR) go(at) else if (at == Screen.HOME || at == Screen.JOIN || at == Screen.PROFILE) { if (sheet == null) { store.load(); go(at) } } else if (at == Screen.MEASURE || at == Screen.TEAM || at == Screen.PROJECT) go(at) }
 
     internal fun goBack() { hush(); when (at) {
-        Screen.TRAIN -> trainingBack(); Screen.MEASURE, Screen.PROJ -> go(Screen.HOME); Screen.PQ, Screen.REVIEW, Screen.YEARS, Screen.SEASONS -> sectionBack()
-        Screen.ENR -> if (store.step > 0) { store.step--; go(at) } else go(Screen.FARMER)
-        Screen.EDIT -> go(ret); Screen.SIGNUP -> go(Screen.LOGIN); Screen.PASS, Screen.TEAM -> go(Screen.PROJECT); Screen.FARMER, Screen.SENT, Screen.STOPPED -> go(base)
-        Screen.CAMERA -> go(if (doc != null) from else Screen.MEASURE); Screen.CHECK -> go(Screen.CAMERA); Screen.PLACE -> go(Screen.CHECK); else -> finish() } }
+        Screen.FORM -> if (formStep > 0) { formStep--; go(at) } else go(Screen.HOME)
+        Screen.TRAIN -> if (lesson > 0) { lesson--; go(at) } else go(Screen.JOIN)
+        Screen.WEB -> trainingBack(); Screen.PROJ -> go(Screen.JOIN); Screen.PQ, Screen.PDONE, Screen.YEARS, Screen.SEASONS -> sectionBack()
+        Screen.ENR -> if (store.step > 0) { store.step--; go(at) } else go(if (TEAM) Screen.FARMER else Screen.JOIN)
+        Screen.EDIT -> go(if (ret == Screen.ADVISOR && !mapped()) Screen.HOME else ret); Screen.SIGNUP -> go(Screen.LOGIN); Screen.PASS, Screen.TEAM -> go(Screen.PROJECT); Screen.PROFILE, Screen.MEASURE -> go(Screen.JOIN); Screen.ADVISOR -> advisorBack(); Screen.REVIEW, Screen.JOIN -> go(Screen.HOME); Screen.FARMER, Screen.SENT, Screen.STOPPED -> go(if (TEAM) base else Screen.JOIN)
+        Screen.CAMERA -> go(if (doc != null) from else Screen.MEASURE); Screen.CHECK -> go(Screen.CAMERA); Screen.PLACE -> go(Screen.CHECK); else -> leave() } }
+    /** Back on the first page stays in the app; the Home button of the phone leaves it. */
+    private fun leave() {}
     internal fun due() = due(store.readings, System.currentTimeMillis())
     internal fun has(p: String) = ContextCompat.checkSelfPermission(this, p) == PERMISSION_GRANTED
 
@@ -102,40 +117,42 @@ class MainActivity : ComponentActivity() {
         if (at == Screen.CAMERA && to != Screen.CAMERA) { ProcessCameraProvider.getInstance(this).let { f -> f.addListener({ if (at != Screen.CAMERA) f.get().unbindAll() }, ContextCompat.getMainExecutor(this)) }; if (to != Screen.CHECK) stopGps() }
         placeChanged = null; walking = false; if (to != Screen.CAMERA && to != Screen.CHECK && to != Screen.PLACE) stopGps()
         if (to == Screen.CAMERA && !has(CAMERA)) { wantCam = true; return permit.launch(arrayOf(CAMERA, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)) }
-        val moved = at != to; hush(); at = to; closeHelp(); root.removeAllViews()
+        val moved = at != to; if (at == Screen.ADVISOR && moved) advisorQuiet(); hush(); at = to; closeHelp(); root.removeAllViews()
+        root.background = if (to == Screen.ADVISOR) GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xffcfe6f1.toInt(), 0xffcfe6f1.toInt(), Color.WHITE)) else null
         currentFocus?.let { WindowCompat.getInsetsController(window, it).hide(WindowInsetsCompat.Type.ime()) }
-        if (to == Screen.CAMERA) { behind.setImageDrawable(null); logo = null; camera() } else if (to == Screen.TRAIN) { behind.setImageDrawable(null); logo = null; trainingPage() } else {
-            val open = to in OPEN; val reg = to == Screen.HOME; logo = null; val high = if (!TEAM) 62 else if (resources.configuration.screenHeightDp < 760) 72 else 110
-            val photo = when { open -> if (flat) 0 else if (TEAM) R.drawable.bg_team else R.drawable.bg_farmer; reg -> R.drawable.p_farm; else -> 0 }
+        if (to == Screen.CAMERA) { behind.setImageDrawable(null); logo = null; camera() } else if (to == Screen.ADVISOR) { behind.setImageDrawable(null); logo = null; root.addView(advisorPage(), FrameLayout.LayoutParams(FULL, FULL)) } else if (to == Screen.WEB) { behind.setImageDrawable(null); logo = null; trainingPage() } else {
+            val open = to in OPEN; val asks = to == Screen.FORM; val reg = asks || to == Screen.HOME; logo = null; val q = FORM[formStep]; val low = resources.configuration.screenHeightDp < 760; val high = if (!asks) (if (low) 72 else 150) else 150
+            val photo = when { open -> if (flat) 0 else if (TEAM) R.drawable.bg_team else R.drawable.bg_farmer; asks -> above(q.id); reg -> R.drawable.p_farm; else -> 0 }
             if (photo == 0) behind.setImageDrawable(if (sky) Sky() else null) else behind.setImageResource(photo)
-            behind.layoutParams = FrameLayout.LayoutParams(FULL, if (open || sky) FULL else dp(high + 30) + maxOf(root.paddingTop, dp(40))); cover(if (!reg || open || sky) null else .6f)
-            val page = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(12), dp(20), dp(if (open) 14 else if (to in CALM || !TEAM) 26 else 120)) }
-            when (to) { Screen.WELCOME -> welcomePage(page); Screen.LOGIN -> login(page); Screen.SIGNUP -> signup(page); Screen.PASS -> pass(page); Screen.ROLE -> role(page); Screen.HOME -> homePage(page); Screen.EDIT, Screen.ENR -> question(page); Screen.PROJ -> baselinePage(page); Screen.PQ -> questionsPage(page); Screen.REVIEW -> reviewPage(page); Screen.YEARS -> yearsPage(page); Screen.SEASONS -> seasonsPage(page); Screen.MEASURE -> measure(page); Screen.PLACE -> place(page)
+            behind.layoutParams = FrameLayout.LayoutParams(FULL, if (open || sky) FULL else dp(high + 30) + maxOf(root.paddingTop, dp(40))); cover(if (!reg || open || sky) null else if (q.id == "other" && asks) .72f else .6f)
+            val page = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(12), dp(20), dp(if (open) 14 else if (to in CALM || to in STEPS) 26 else 120)) }
+            when (to) { Screen.WELCOME -> welcomePage(page); Screen.LOGIN -> login(page); Screen.SIGNUP -> signup(page); Screen.PASS -> pass(page); Screen.ROLE -> role(page); Screen.HOME -> homePage(page); Screen.PROFILE -> profilePage(page); Screen.JOIN -> joinPage(page); Screen.FORM -> askPage(page); Screen.EDIT -> if (TEAM) question(page) else askPage(page); Screen.ENR -> if (TEAM) question(page) else selfPage(page); Screen.REVIEW -> reviewPage(page); Screen.TRAIN -> trainPage(page); Screen.MEASURE -> measure(page); Screen.PLACE -> place(page); Screen.PROJ -> baselinePage(page); Screen.PQ -> questionsPage(page); Screen.PDONE -> answersPage(page); Screen.YEARS -> yearsPage(page); Screen.SEASONS -> seasonsPage(page)
                 Screen.PROJECT -> project(page); Screen.TEAM -> team(page); Screen.FARMER -> farmer(page); Screen.SENT -> sent(page); Screen.STOPPED -> stopped(page); else -> check(page) }
             val all = if (!reg) page else LinearLayout(this).apply { orientation = LinearLayout.VERTICAL
-                addView(onPhoto(false), LinearLayout.LayoutParams(FULL, dp(high)))
+                addView(onPhoto(asks), LinearLayout.LayoutParams(FULL, dp(high)))
                 page.background = GradientDrawable().apply { setColor(Color.WHITE); val q = dp(26).toFloat(); cornerRadii = floatArrayOf(q, q, q, q, 0f, 0f, 0f, 0f) }; addView(page, LinearLayout.LayoutParams(FULL, 0, 1f)) }
             root.addView(ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFillViewport = true; addView(all) })
         }
         if (at == Screen.PROJECT || at == Screen.TEAM) base = at
-        if (!TEAM) { (root.getChildAt(0) as? ScrollView)?.let { s -> if (moved && moves()) { s.alpha = .3f; s.animate().alpha(1f).setDuration(170) } }; if (at !in setOf(Screen.TRAIN, Screen.HOME, Screen.PROJ, Screen.PQ, Screen.REVIEW, Screen.YEARS, Screen.SEASONS) && (at != Screen.CAMERA || doc == null)) helper() } else if (at !in OPEN && at !in CALM && at != Screen.PASS) helper()
+        if (!TEAM) { (root.getChildAt(0) as? ScrollView)?.let { s -> if (moved && moves()) { s.alpha = .3f; s.animate().alpha(1f).setDuration(170) } }; if (at != Screen.ADVISOR && at !in STEPS && (at != Screen.CAMERA || doc == null)) helper() } else if (at !in OPEN && at !in CALM && at != Screen.PASS) helper()
     }
 
     /* ---------- screens ---------- */
+    /** The photo at the top of each registration question. Never a photo of one of the answers: it would push the farmer to that answer. */
+    internal fun above(id: String) = when (id) { "before" -> R.drawable.p_map; "water", "plant" -> R.drawable.p_data; "other" -> R.drawable.p_team; else -> R.drawable.p_farm }
     /** Fills the space with the photo. down: which part to show, 0 = top, 1 = bottom, null = the middle. */
     internal fun cover(down: Float?) { if (down == null) { behind.scaleType = ImageView.ScaleType.CENTER_CROP; return }; behind.scaleType = ImageView.ScaleType.MATRIX
         val f = { val d = behind.drawable; if (d != null && behind.width > 0) { val k = maxOf(behind.width / d.intrinsicWidth.toFloat(), behind.height / d.intrinsicHeight.toFloat()); behind.imageMatrix = Matrix().apply { setScale(k, k); postTranslate((behind.width - d.intrinsicWidth * k) / 2, (behind.height - d.intrinsicHeight * k) * down) } } }; behind.doOnNextLayout { f() }; behind.requestLayout() }
-    /** Padia Horizon: the other of its two languages. Padia Farmers: the language on the screen; a tap opens the list. */
-    internal fun tongue(t: TextView) = t.apply { tag = "language"; style(if (!TEAM) LANGS.first { it.first == lang }.second + " ▾" else if (hindi) "English" else "हिन्दी", 16f, true); gravity = Gravity.CENTER; setOnClickListener { if (!TEAM) languageSheet() else { store.hi = !store.hi; hindi = store.hi; redraw() } } }
-    internal fun pill() = tongue(TextView(this)).apply { minHeight = dp(42); setPadding(dp(16), dp(3), dp(16), dp(3)); background = shape(Color.WHITE, 21) }
+    internal fun pill() = TextView(this).apply { style(if (hindi) "English" else "हिन्दी", 16f, true); gravity = Gravity.CENTER; minHeight = dp(46); setPadding(dp(18), dp(4), dp(18), dp(4)); background = shape(Color.WHITE, 23); setOnClickListener { store.hi = !store.hi; hindi = store.hi; redraw() } }
     /** The row that lies on a photo: back on the left, listen and language on the right. */
     internal fun onPhoto(back: Boolean) = LinearLayout(this).apply { gravity = Gravity.TOP; setPadding(dp(16), dp(10), dp(16), 0)
-        if (back) addView(back(Color.WHITE), LinearLayout.LayoutParams(dp(46), dp(46))); if (!TEAM && at == Screen.HOME) addView(helpPill()); addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
+        if (back) addView(back(Color.WHITE), LinearLayout.LayoutParams(dp(46), dp(46))); addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
+        if (at == Screen.FORM) addView(ImageView(context).apply { setImageResource(R.drawable.listen); scaleType = ImageView.ScaleType.CENTER; background = shape(Color.WHITE, 23); contentDescription = w("Read this page aloud", "यह पेज पढ़कर सुनाइए"); setOnClickListener { page()?.let { read(it) } } }, LinearLayout.LayoutParams(dp(46), dp(46)).apply { rightMargin = dp(10) })
         addView(pill()) }
     /** An opening page: photo behind, the name on top, then whatever comes at the bottom. */
     internal fun LinearLayout.opening(back: Boolean, name: Boolean = true) { if (flat) { setPadding(dp(26), dp(14), dp(26), dp(26)); mark(back, 170) { pill() }; addView(View(context), LinearLayout.LayoutParams(1, 0, 1f)); return }
         setPadding(dp(14), 0, dp(14), dp(14)); addView(onPhoto(back).apply { setPadding(dp(2), dp(10), dp(2), 0) })
-        if (name) { val v = LogoView(context, if (TEAM) ink else good2, sea, if (TEAM) "Horizon" else "Farmers"); v.contentDescription = if (TEAM) "Padia Horizon" else "Padia Farmers"; logo = v; addView(v, LinearLayout.LayoutParams(dp(190), dp(86)).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(if (TEAM) 30 else 62) }) }
+        if (name) { val v = LogoView(context, if (TEAM) ink else good2, sea, if (TEAM) "Horizon" else "Farmers"); v.contentDescription = if (TEAM) "Padia Horizon" else "Padia Farmers"; logo = v; addView(v, LinearLayout.LayoutParams(dp(190), dp(86)).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(30) }) }
         addView(View(context), LinearLayout.LayoutParams(1, 0, 1f).apply { topMargin = dp(26) }) }
     internal fun LinearLayout.white(f: LinearLayout.() -> Unit) = addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; if (!flat) { background = if (sky) Sky(dp(26).toFloat()) else shape(Color.WHITE, 26); setPadding(dp(20), dp(14), dp(20), dp(18)) }; f() })
     internal fun LinearLayout.link(t: String, f: () -> Unit) = addView(TextView(context).apply { style(t, 18f, true, Color.parseColor("#14506f")); gravity = Gravity.CENTER; minHeight = dp(50); setOnClickListener { f() } }, wide(4))
@@ -148,6 +165,11 @@ class MainActivity : ComponentActivity() {
     internal fun scrambled(work: () -> Boolean, then: (Boolean) -> Unit) { val here = at; worker.execute { val ok = work(); runOnUiThread { if (!isDestroyed && at == here) then(ok) } } }
 
     internal fun EditText.wrong(t: String) { requestFocus(); error = t }
+    /** The whole registration: phone number and name. */
+    internal fun register(n: String, name: String) { store.put("phone", n); store.put("name", name); if (store.status == Status.NEW) { store.put("code", "PF ${(3000..9999).random()}"); store.status = Status.REGISTERED }; go(Screen.HOME) }
+    /** The field with its place: made once, used by the advisor and by the project. */
+    internal fun mapped() = "map" in store.a && "org" in store.a
+    internal fun measureField(back: Screen) { one = if (back == Screen.ADVISOR) LAND.say(LAND.text, LAND.text, "The advisor needs to know where your field is and how many acres it has.", "सलाहकार को आपके खेत की जगह और एकड़ पता होने चाहिए।") else LAND; ret = back; go(Screen.EDIT) }
 
     internal class Demo(val role: String, val mail: String)
     /** For the design, until the server exists: three ready accounts. The password fills itself in. */
@@ -158,7 +180,7 @@ class MainActivity : ComponentActivity() {
             addView(pick, LinearLayout.LayoutParams(FULL, dp(58)).apply { topMargin = dp(6) })
             val list = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; background = shape(Color.WHITE, 14, edge); clipToOutline = true; visibility = View.GONE }; addView(list, wide(6))
             val s = secret(w("Password", "पासवर्ड")); var mail = ""
-            fun choose(m: String) { mail = m; pick.text = m; pick.contentDescription = null; list.visibility = View.GONE; s.setText(if (demos.any { it.mail == m }) "change-me" else ""); s.error = null }
+            fun choose(m: String) { mail = m; pick.text = m; pick.contentDescription = null; list.visibility = View.GONE; s.setText(if (demos.any { it.mail == m }) "padia-example" else ""); s.error = null }
             fun row(top: String, m: String) = list.addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(15), dp(9), dp(15), dp(11)); setOnClickListener { choose(m); (this@white.getChildAt(this@white.childCount - 1)).visibility = View.VISIBLE }; addView(TextView(context).apply { style(top, 19f, true) }); addView(TextView(context).apply { style(m, 16f) }) })
             demos.forEach { row(roleName(it.role), it.mail) }; store.mails().forEach { m -> row(store.user(m)!!.getString("name"), m) }
             val links = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
@@ -168,7 +190,7 @@ class MainActivity : ComponentActivity() {
             go(w("Sign in", "साइन इन")) { val typed = s.text.toString(); val demo = demos.firstOrNull { it.mail == mail }; val u = store.user(mail)
                 fun enter(role: String) { store.me = mail; store.last = mail; store.role = role; store.token = ""; go(first()); listen() }
                 if (mail.isEmpty()) open(true) else if (typed.isEmpty()) s.wrong(w("Write your password", "पासवर्ड लिखिए"))
-                else if (demo != null) { if (typed == "change-me") enter(demo.role) else s.wrong(w("The password is wrong", "पासवर्ड गलत है")) }
+                else if (demo != null) { if (typed == "padia-example") enter(demo.role) else s.wrong(w("The password is wrong", "पासवर्ड गलत है")) }
                 else scrambled({ u != null && Account.right(typed, u.getString("salt"), u.getString("kept")) }) { ok -> if (ok) enter(u!!.optString("role")) else s.wrong(w("The password is wrong", "पासवर्ड गलत है")) } }
             addView(links); links.link(w("Forgot password?", "पासवर्ड भूल गए?")) { help(w("We will send a link for a new password to your email. This works when our server runs.", "नए पासवर्ड का लिंक आपके ईमेल पर आएगा। यह हमारा सर्वर शुरू होने पर चलेगा।")) }
             links.link(w("New here? Create account", "नए हैं? अकाउंट बनाइए")) { go(Screen.SIGNUP) } }
@@ -256,7 +278,7 @@ class MainActivity : ComponentActivity() {
         if (f.isNotEmpty()) p.box(gold) { head(w("Look at this", "इसे देखिए")); f.forEach { words(it) } }
         if (store.role == "field" && s < Status.SENT) p.big(if (store.step == 0) w("Start enrollment", "जोड़ना शुरू कीजिए") else w("Continue enrollment", "आगे जारी रखिए")) { store.stop = ""; go(Screen.ENR) }
         if (store.role == "office" && s == Status.SENT) { p.big(w("Approve", "मंज़ूर कीजिए")) { decide("approve") }; p.second(w("Send back to the field assistant", "फ़ील्ड असिस्टेंट को वापस भेजिए")) { decide("back") } }
-        p.space(14); p.head(w("What the farmer said", "किसान ने जो बताया")); (REG + FORM).forEach { p.answer(it, false) }
+        p.space(14); p.head(w("What the farmer said", "किसान ने जो बताया")); (listOf(LAND) + FORM).forEach { p.answer(it, false) }
     }
     internal fun sent(p: LinearLayout) {
         p.bar(w("Enrollment", "जोड़ना")); val ok = store.status == Status.ENROLLED
@@ -264,8 +286,8 @@ class MainActivity : ComponentActivity() {
             if (ok) words(w("Measuring is open in Padia Farmers.", "Padia Farmers में नापना खुल गया है।")) else flags(store.a).forEach { words(it) } }
         if (store.finished) p.words(w("Waiting for the internet. It sends itself.", "इंटरनेट का इंतज़ार है। यह अपने आप भेज दिया जाएगा।")); p.big(w("Back to my farmers", "मेरे किसान")) { go(base) }
     }
-    internal fun stopped(p: LinearLayout) { p.bar(w("Enrollment", "जोड़ना")); p.box(gold) { title(w("We stop here today", "आज यहीं रुकते हैं")); words(store.stop, bold = true); words(w("The registration stays.", "रजिस्ट्रेशन हमारे पास रहेगा।")) }; p.big(w("Back to my farmers", "मेरे किसान")) { go(base) } }
-    internal fun stop(why: String) { store.stop = why; store.stopping = why; go(Screen.STOPPED); syncTeam() }
+    internal fun stopped(p: LinearLayout) { if (!TEAM) return stoppedSelf(p); p.bar(w("Enrollment", "जोड़ना")); p.box(gold) { title(w("We stop here today", "आज यहीं रुकते हैं")); words(store.stop, bold = true); words(w("The registration stays.", "रजिस्ट्रेशन हमारे पास रहेगा।")) }; p.big(w("Back to my farmers", "मेरे किसान")) { go(base) } }
+    internal fun stop(why: String) { store.stop = why; store.stopping = why; go(Screen.STOPPED); if (TEAM) syncTeam() else syncFarmer() }
 
     /* ---------- one question per screen, the same for both apps ---------- */
     internal fun acre(v: String?) = if (v == null) "" else "$v " + w(if (v == "1") "acre" else "acres", "एकड़")
@@ -273,15 +295,16 @@ class MainActivity : ComponentActivity() {
     internal fun said(q: Q): String { val a = store.a; val v = a[q.id]; if (!has(q)) return ""; return when (q.id) { "idc" -> if ("name" in a) "${a["name"]}, ✕✕✕✕ ${a["four"]}" else w("Photo taken", "फ़ोटो ली गई"); "map" -> "${a["area"]} " + w("acres", "एकड़"); "photo" -> w("Added", "लगी है")
         else -> when (q.kind) { Kind.NUM -> q.fields.joinToString(", ") { if (it.id == "acres") acre(a[it.id]) else "${a[it.id]} ${it.text}" }; Kind.YESNO -> if (v == "y") w("Yes", "हाँ") else w("No", "नहीं"); else -> v!!.split(",").map { x -> q.opts.firstOrNull { it.id == x }?.text ?: w("None", "कोई नहीं") }.joinToString(", ") } } }
     internal fun next() { closeHelp(); when (at) {
-        Screen.ENR -> { val l = steps(); if (store.step + 1 < l.size) { store.step++; go(at) } else { store.finished = true; store.status = if (flags(store.a).isEmpty()) Status.ENROLLED else Status.SENT; go(Screen.SENT); syncTeam() } }
+        Screen.FORM -> if (formStep + 1 < FORM.size) { formStep++; go(at) } else go(Screen.REVIEW)
+        Screen.ENR -> { val l = steps(); if (store.step + 1 < l.size) { store.step++; go(at) } else { store.finished = true; if (TEAM) { store.status = if (flags(store.a).isEmpty()) Status.ENROLLED else Status.SENT; go(Screen.SENT); syncTeam() } else { store.status = Status.SENT; go(Screen.JOIN); syncFarmer(); talk(w("Well done. Your enrollment is complete. Our team looks at it now. When they say yes, you can measure your water here.", "शाबाश! आपकी सारी जानकारी भर गई। अब हमारी टीम इसे देखेगी। उनकी हाँ के बाद आप यहाँ पानी नाप सकेंगे।")) } } }
         else -> go(ret) } }
-    internal fun LinearLayout.progress(a: Float, b: Float, track: Int = Color.WHITE) = addView(LinearLayout(context).apply { background = shape(track, 7); clipToOutline = true; addView(View(context).apply { setBackgroundColor(water) }, LinearLayout.LayoutParams(0, dp(8), a)); addView(View(context), LinearLayout.LayoutParams(0, dp(8), b)) }, wide(4))
+    internal fun LinearLayout.progress(a: Float, b: Float, track: Int = Color.WHITE) = addView(LinearLayout(context).apply { background = shape(track, 7); clipToOutline = true; addView(View(context).apply { setBackgroundColor(water) }, LinearLayout.LayoutParams(0, dp(if (slim) 8 else 14), a)); addView(View(context), LinearLayout.LayoutParams(0, dp(if (slim) 8 else 14), b)) }, wide(8))
     internal fun photo(name: String?) = name?.let { small(File(File(filesDir, "photos"), it)) }
     internal fun added(q: Q, f: File) { if (q.id == "idc") { scan = small(f); f.delete(); typing = false; store.put("idc", "photo") } else { store.a[q.id]?.let { File(f.parentFile, it).delete() }; store.put(q.id + "_cover", null); if (q.id.endsWith("id_photo")) cardOnly(f); store.put(q.id, f.name) } }
-    internal var typing = false; internal var scan: Bitmap? = null; internal var walkNow: (() -> Unit)? = null; internal var wantWalk = false; internal var turn = 0
+    internal var typing = false; internal var scan: Bitmap? = null; internal var formStep = 0; internal var lesson = 0; internal var number1: EditText? = null; internal var walkNow: (() -> Unit)? = null; internal var drawNow: (() -> Unit)? = null; internal var wantWalk = false; internal var turn = 0
     internal fun LinearLayout.shoot(q: Q, t: String, again: Boolean = false) { val f = { doc = q; from = at; go(Screen.CAMERA) }; if (again) second(t, f = f) else big(t, f) }
     internal fun LinearLayout.picture(b: Bitmap) = addView(ImageView(context).apply { setImageBitmap(b); scaleType = ImageView.ScaleType.FIT_CENTER; adjustViewBounds = true; maxHeight = dp(300); contentDescription = w("Your photo", "आपकी फ़ोटो") }, wide(12))
-    internal fun steps() = enrollment(store.a, store.steps)
+    internal fun steps() = enrollment(store.a, store.steps, !TEAM)
     internal fun question(p: LinearLayout) {
         val l = steps(); val i = store.step.coerceIn(0, l.lastIndex); val q = if (at == Screen.EDIT) one else l[i]; val a = store.a; val nx = w("Next", "आगे")
         p.bar(when (at) { Screen.ENR -> w("Enrollment", "जोड़ना"); else -> w("Question", "सवाल") })
@@ -293,7 +316,7 @@ class MainActivity : ComponentActivity() {
             Kind.PICK -> q.opts.forEach { o -> p.second(o.text, a[q.id] == o.id) { if (q.id == "quiz" && o.id != "5") help(w("Look again: water again when the ruler says 5. The water is then 10 cm below the soil.", "फिर से देखिए: रूलर पर 5 आए, तब पानी दीजिए। तब पानी मिट्टी से 10 सेमी नीचे होता है।")) else set(o.id) } }
             Kind.YESNO -> { if (q.id == "shape") a["map"]?.let { m -> p.addView(FieldView(this).apply { points += shape(m); closed = true; background = shape(pale, 16); clipToOutline = true }, LinearLayout.LayoutParams(FULL, dp(260))); p.words("${a["area"]} " + w("acres", "एकड़"), bold = true) }
                 if (q.id == "idm") p.box(soft) { head(farmerName()); words("✕✕✕✕ ✕✕✕✕ ${a["four"]}") }
-                p.second(w("Yes", "हाँ"), a[q.id] == "y") { set("y") }; p.second(w("No", "नहीं"), a[q.id] == "n") { if (q.id == "shape") { one = REG[0]; ret = at; go(Screen.EDIT) } else if (q.stop.isNotEmpty()) stop(w(q.stop, q.stopHi)) else set("n") } }
+                p.second(w("Yes", "हाँ"), a[q.id] == "y") { set("y") }; p.second(w("No", "नहीं"), a[q.id] == "n") { if (q.id == "shape") { one = LAND; ret = at; go(Screen.EDIT) } else if (q.stop.isNotEmpty()) stop(w(q.stop, q.stopHi)) else set("n") } }
             Kind.MULTI -> { val got = a[q.id].orEmpty().split(",").filter { x -> q.opts.any { it.id == x } }.toMutableSet()
                 q.opts.forEach { o -> p.second((if (o.id in got) "✓  " else "") + o.text, o.id in got) { if (!got.add(o.id)) got.remove(o.id); store.put(q.id, q.opts.map { it.id }.filter { it in got }.joinToString(",")); redraw() } }
                 val more = q.fields.firstOrNull(); if (more != null) p.field(more.text, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS, 30, a[more.id].orEmpty()) { store.put(more.id, it) }
@@ -315,17 +338,18 @@ class MainActivity : ComponentActivity() {
                     b(w("Change", "बदलिए"), false) { store.put("check", (ok + c.id).joinToString(",")); one = c; ret = Screen.ENR; go(Screen.EDIT) }; b(if (t) w("✓ Right", "✓ सही") else w("Right", "सही"), !t) { if (!has(c)) { one = c; ret = Screen.ENR; go(Screen.EDIT) } else { store.put("check", (if (t) ok - c.id else ok + c.id).joinToString(",")); redraw() } } }, wide(8)) } }
                 p.big(nx) { if (ok.containsAll(ALARM.map { it.id })) next() else help(w("Ask the farmer about each one first.", "पहले हर एक के बारे में किसान से पूछिए।")) } }
             Kind.TEACH -> { p.addView(PipeView(this, q.level, q.id == "t4"), wide(12).apply { height = dp(330) }); p.big(nx) { next() } }
-            Kind.PAPER -> { p.box(soft) { paper(q.id, a).forEach { words(it) } }; val b = photo(a[q.id]); if (b != null) { p.picture(b); p.big(nx) { next() }; p.shoot(q, w("Take it again", "फिर से लीजिए"), true) }
+            Kind.PAPER -> if (!TEAM && q.id != "noc") agree(p, q) else { p.box(soft) { paper(q.id, a).forEach { words(it) } }; val b = photo(a[q.id]); if (b != null) { p.picture(b); p.big(nx) { next() }; p.shoot(q, w("Take it again", "फिर से लीजिए"), true) }
                 else { p.second(w("Read it aloud", "पढ़कर सुनाइए")) { read(p.getChildAt(p.childCount - 4) as ViewGroup) }; p.shoot(q, w("Photo of the signed paper", "साइन के बाद फ़ोटो लीजिए")); p.second(if (q.id == "noc") w("The owner says no", "मालिक ने मना किया") else w("The farmer says no", "किसान ने मना किया")) { stop(w(q.stop, q.stopHi)) } } }
             Kind.SHARE -> { var v = a["share"]?.toInt() ?: 70; val t = TextView(this); fun d() = t.style(w("Farmer $v %, owner ${100 - v} %", "किसान $v %, मालिक ${100 - v} %"), 21f, true)
                 d(); p.addView(t, wide(8)); p.stepper("$v", 10.0, w("% for the farmer", "% किसान के लिए")) { it.toDoubleOrNull()?.let { x -> v = x.toInt().coerceIn(0, 100); d() } }; p.big(nx) { set("$v") } }
             Kind.MONTHS -> { q.fields.forEach { f -> p.space(10); p.words(f.text, bold = true); p.second(a[f.id]?.let { m -> MONTHS[m.toInt()].let { w(it.first, it.second) } + "  ▾" } ?: (w("Choose the month", "महीना चुनिए") + "  ▾"), a[f.id] != null) { sheet { box -> box.head(f.text); MONTHS.forEachIndexed { k, m -> box.second(w(m.first, m.second), a[f.id] == "$k") { closeHelp(); store.put(f.id, "$k"); redraw() } } } } }; p.big(nx) { if (q.fields.all { it.id in a }) set("ok") else help(empty) } }
             Kind.MAP -> mapping(p)
+            Kind.ID -> {}
         }
     }
     internal fun LinearLayout.stepper(first: String, step: Double, unit: String, f: (String) -> Unit) { words(unit, bold = true); addView(LinearLayout(context).apply { gravity = Gravity.CENTER_VERTICAL
-        val e = EditText(context).apply { inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL; textSize = 26f; gravity = Gravity.CENTER; setTextColor(ink); background = null; filters = arrayOf(android.text.InputFilter.LengthFilter(6)); setText(first); contentDescription = unit; addTextChangedListener(object : TextWatcher { override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}; override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}; override fun afterTextChanged(s: Editable) = f(s.toString()) }) }
-        fun by(t: String, d: String, n: Double) = addView(button(t, false).apply { textSize = 26f; contentDescription = d; setOnClickListener { val x = ((e.text.toString().toDoubleOrNull() ?: 0.0) + n).coerceAtLeast(0.0); e.setText(if (x % 1 == 0.0) "${x.toInt()}" else "$x") } }, LinearLayout.LayoutParams(dp(60), dp(50)))
+        val e = EditText(context).apply { inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL; textSize = if (slim) 26f else 34f; gravity = Gravity.CENTER; setTextColor(ink); background = null; filters = arrayOf(android.text.InputFilter.LengthFilter(6)); setText(first); contentDescription = unit; addTextChangedListener(object : TextWatcher { override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}; override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}; override fun afterTextChanged(s: Editable) = f(s.toString()) }) }
+        fun by(t: String, d: String, n: Double) = addView(button(t, false).apply { textSize = if (slim) 26f else 32f; contentDescription = d; setOnClickListener { val x = ((e.text.toString().toDoubleOrNull() ?: 0.0) + n).coerceAtLeast(0.0); e.setText(if (x % 1 == 0.0) "${x.toInt()}" else "$x") } }, LinearLayout.LayoutParams(dp(if (slim) 60 else 72), dp(if (slim) 50 else 66)))
         by("−", w("Less", "कम"), -step); addView(e, LinearLayout.LayoutParams(0, WRAP, 1f)); by("+", w("More", "ज़्यादा"), step) }, wide(6)) }
 
     /** Walk around the field with GPS, or draw it. It can only be saved when the loop is closed. */
@@ -363,7 +387,7 @@ class MainActivity : ComponentActivity() {
         root.addView(TextView(this).apply { style(when (doc?.id) { null -> w("Put the line where the water touches the ruler", "लाइन को वहाँ रखिए, जहाँ पानी रूलर को छूता है"); "photo" -> w("Show your face", "अपना चेहरा दिखाइए"); "tphoto" -> w("Show the farmer and the pipe", "किसान और पाइप दिखाइए"); "idc", "p.id_photo", "p.resp_id_photo" -> w("Put the card inside the frame", "कार्ड को चौखट के अंदर रखिए"); else -> w("Show the whole paper", "पूरा काग़ज़ दिखाइए") }, 18f, true); background = shape(Color.WHITE, 14); setPadding(dp(14), dp(9), dp(14), dp(9)) }, FrameLayout.LayoutParams(WRAP, WRAP).apply { setMargins(dp(12), dp(76), dp(12), 0) })
         val press = !TEAM && doc != null; val shutter = (if (press) cameraButton() else if (TEAM) View(this) else ico("cam", 38).apply { scaleType = ImageView.ScaleType.CENTER }).apply { contentDescription = w("Take photo", "फ़ोटो लीजिए"); isEnabled = false; alpha = .5f; if (!press) background = shape(Color.WHITE, 40, ink, 6) }
         root.addView(shutter, if (press) FrameLayout.LayoutParams(FULL, WRAP, Gravity.BOTTOM).apply { setMargins(dp(14), 0, dp(14), dp(22)) } else FrameLayout.LayoutParams(dp(80), dp(80), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(26) })
-        if (!TEAM && doc != null) root.addView(FrameView(this, if (doc?.id?.endsWith("id_photo") == true) .63f else 1.1f), 1, FrameLayout.LayoutParams(FULL, FULL))
+        if (!TEAM && doc != null) root.addView(FrameView(this, if (doc?.id == "idc" || doc?.id?.endsWith("id_photo") == true) .63f else 1.1f), 1, FrameLayout.LayoutParams(FULL, FULL))
         val live = TextView(this).apply { style(w("Looking for the ruler…", "रूलर ढूँढ रहे हैं…"), 22f, true); gravity = Gravity.CENTER; background = shape(Color.WHITE, 16, ink); setPadding(dp(16), dp(8), dp(16), dp(8)) }
         val steady = Steady(); var turn = -1; var missed = 0
         if (doc == null) { startGps()
@@ -433,7 +457,7 @@ class MainActivity : ComponentActivity() {
         placeChanged = { draw() }; draw(); p.postDelayed({ waited = true; if (p.isAttachedToWindow) draw() }, 30_000)
     }
     internal fun save(l: Location?) { val v = number ?: return go(Screen.CHECK); val file = shot ?: return go(Screen.MEASURE)
-        if (store.add(Reading(v, taken, file.name, l?.latitude, l?.longitude, l?.accuracy, seen()))) { shot = null; go(Screen.MEASURE) } else help(w("The reading was not saved. Your phone may be full.", "नाप जमा नहीं हुई। शायद फ़ोन भर गया है।")) }
+        if (store.add(Reading(v, taken, file.name, l?.latitude, l?.longitude, l?.accuracy, seen()))) { shot = null; go(Screen.MEASURE); syncFarmer() } else help(w("The reading was not saved. Your phone may be full.", "नाप जमा नहीं हुई। शायद फ़ोन भर गया है।")) }
     internal fun LinearLayout.gpsProblem(ok: Boolean) { if (!ok) { box(gold) { head(w("Location is not allowed", "जगह देखने की इजाज़त नहीं है")); words(w("The app needs it to save the place of your field.", "खेत की जगह जमा करने के लिए ऐप को यह चाहिए।")) }
             second(w("Allow location", "इजाज़त दीजिए")) { if (!asked || shouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION)) { asked = true; permit.launch(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)) } else startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))) } }
         else { box(gold) { head(w("Location is off", "लोकेशन बंद है")); words(w("Turn it on, then come back here.", "उसे चालू कीजिए, फिर यहाँ आइए।")) }; second(w("Turn on location", "लोकेशन चालू कीजिए")) { startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) } } }
@@ -447,47 +471,33 @@ class MainActivity : ComponentActivity() {
     /* ---------- the voice: reads the page and lights up what it is reading ---------- */
     internal var lit: Pair<TextView, Int>? = null
     internal fun page() = ((root.getChildAt(0) as? ScrollView)?.getChildAt(0) as? ViewGroup)
-    internal fun texts(v: View): List<TextView> = when { v is EditText -> emptyList(); v is TextView -> listOf(v).filter { it.text.any(Char::isLetterOrDigit) && it.tag != "language" }; v is ViewGroup -> (0 until v.childCount).flatMap { texts(v.getChildAt(it)) }; else -> emptyList() }
+    internal fun texts(v: View): List<TextView> = when { v is EditText -> emptyList(); v is TextView -> listOf(v).filter { it.text.any(Char::isLetterOrDigit) && it.text != "English" && it.text != "हिन्दी" && it.tag != "quiet" }; v is ViewGroup -> (0 until v.childCount).flatMap { texts(v.getChildAt(it)) }; else -> emptyList() }
     internal fun unlight() { lit?.let { (v, c) -> v.setTextColor(c) }; lit = null }
-    internal fun hush() { turn++; waiting = null; if (ready) tts?.stop(); unlight() }
-    private var ready = false; private var waiting: ((Boolean) -> Unit)? = null
-    /** The voice service of the phone needs a moment to start. What was asked for meanwhile is said as soon as it is ready. f(false): there is no voice service. */
-    private fun voiced(f: (Boolean) -> Unit) { if (tts != null && ready) return f(true); waiting = f; if (tts == null) { ready = false; begin(listOf<String?>(null) + runCatching { packageManager.queryIntentServices(Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0).map { it.serviceInfo.packageName } }.getOrDefault(emptyList())) } }
-    /** Starts the voice. First the one chosen in the settings of the phone (null). Some phones have a voice, but none is chosen there: then the others are tried, one after the other. */
-    private fun begin(all: List<String?>) { var mine: TextToSpeech? = null
-        mine = TextToSpeech(applicationContext, { s -> root.post { if (tts === mine && !isDestroyed) { ready = s == TextToSpeech.SUCCESS
-            if (!ready) { mine?.shutdown(); tts = null }; if (!ready && all.size > 1) begin(all.drop(1)) else { val g = waiting; waiting = null; g?.invoke(ready) } } } }, all.first()); tts = mine }
+    internal fun hush() { turn++; ownHush(); tts?.stop(); unlight() }
     /** Says one text. The fader learns which word is being said, so the words appear with the voice. asked: tell the farmer if there is no voice. */
-    /** A phone that is turned down too far seems silent: the sound goes up, and the phone shows it. With earphones nothing changes. */
-    @Suppress("DEPRECATION") internal fun loud() { runCatching { val a = getSystemService(AUDIO_SERVICE) as android.media.AudioManager; val m = android.media.AudioManager.STREAM_MUSIC; val aim = a.getStreamMaxVolume(m) * 4 / 5
-        if (!a.isWiredHeadsetOn && !a.isBluetoothA2dpOn && a.getStreamVolume(m) < aim) a.setStreamVolume(m, aim, android.media.AudioManager.FLAG_SHOW_UI) } }
-    internal fun speak(text: String, asked: Boolean, fader: Fader?) { hush(); if (asked) loud(); val mine = turn; voiced { ok -> if (!ok) { if (asked) noVoice() else silent() } else if (mine == turn) say(text, asked, fader, mine) } }
-    /** Help was opened, but the phone cannot speak: the words stay on the screen, and a short line says why it is quiet. */
-    private fun silent() = android.widget.Toast.makeText(this, w("This phone has no voice for this language. It can be added in the phone’s settings.", "इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन की सेटिंग में जोड़ी जा सकती है।"), android.widget.Toast.LENGTH_LONG).show()
-    private fun say(text: String, asked: Boolean, fader: Fader?, mine: Int) { val t = tts ?: return
-        val way = voice(t); if (way == null) { if (asked) noVoice() else silent(); return }
-        t.setSpeechRate(.92f); val say = way(text).replace("AWD", if (hindi) "ए-डब्ल्यू-डी" else "A-W-D")
+    internal fun speak(text: String, asked: Boolean, fader: Fader?) { hush(); if (ownVoice(listOf(text), hindi, { _, i -> fader?.said(i) }, {}, { speak(text, asked, fader) })) return; val mine = turn
+        val t = tts; if (t == null) { tts = TextToSpeech(this) { s -> runOnUiThread { if (s != TextToSpeech.SUCCESS) { tts = null; if (asked) noVoice() } else if (mine == turn) speak(text, asked, fader) } }; return }
+        if (t.setLanguage(if (hindi) Locale("hi", "IN") else Locale("en", "IN")) < 0) { if (asked) noVoice(); return }
+        t.setSpeechRate(.92f); val say = text.replace("AWD", if (hindi) "ए-डब्ल्यू-डी" else "A-W-D")
         t.setOnUtteranceProgressListener(object : UtteranceProgressListener() { override fun onStart(id: String) {}; override fun onDone(id: String) {}; @Deprecated("Needed by Android") override fun onError(id: String) {}
             override fun onRangeStart(id: String, start: Int, end: Int, frame: Int) { val i = say.take(start).count { it == ' ' }; runOnUiThread { if (mine == turn) fader?.said(i) } } })
-        t.speak(say.take(3900), TextToSpeech.QUEUE_FLUSH, null, "help") }
-    /** Sets the voice of the chosen language. A phone without that voice lets its Hindi voice read the same words. Null: there is no voice at all. */
-    private fun voice(t: TextToSpeech): ((String) -> String)? { fun has(l: Locale) = runCatching { t.setLanguage(l) }.getOrDefault(TextToSpeech.LANG_NOT_SUPPORTED) >= 0
-        return if (has(Locale(lang, "IN")) || has(Locale(lang))) ({ it }) else if (lang != "en" && lang != "ur" && has(Locale("hi", "IN"))) ({ forHindiVoice(it) }) else null }
-    internal fun read(v: ViewGroup) { hush(); loud(); voiced { ok -> if (!ok) noVoice() else if (v.isAttachedToWindow) readNow(v) } }
-    private fun readNow(v: ViewGroup) { val t = tts ?: return
-        val way = voice(t) ?: return noVoice()
+        t.speak(say, TextToSpeech.QUEUE_FLUSH, null, "help") }
+    internal fun read(v: ViewGroup) { val all = texts(v); hush(); var now = -1
+        fun light(x: TextView) { unlight(); if (x.isAttachedToWindow) { lit = x to x.currentTextColor; x.setTextColor(if (x.currentTextColor == Color.WHITE) gold else good); x.requestRectangleOnScreen(Rect(0, 0, x.width, x.height)) } }
+        if (ownVoice(all.map { it.text.toString() }, hindi, { n, _ -> if (n != now) { now = n; all.getOrNull(n)?.let { light(it) } } }, { unlight() }, { if (v.isAttachedToWindow) read(v) })) return
+        val t = tts; if (t == null) { tts = TextToSpeech(this) { s -> runOnUiThread { if (s == TextToSpeech.SUCCESS) { if (v.isAttachedToWindow) read(v) } else { tts = null; noVoice() } } }; return }
+        if (t.setLanguage(if (hindi) Locale("hi", "IN") else Locale("en", "IN")) < 0) return noVoice()
         hush(); t.setSpeechRate(.9f); val l = texts(v)
         t.setOnUtteranceProgressListener(object : UtteranceProgressListener() { override fun onStart(id: String) { runOnUiThread { unlight(); l.getOrNull(id.toInt())?.let { x -> if (x.isAttachedToWindow) { lit = x to x.currentTextColor; x.setTextColor(if (x.currentTextColor == Color.WHITE) gold else good); x.requestRectangleOnScreen(Rect(0, 0, x.width, x.height)) } } } }
             override fun onDone(id: String) { runOnUiThread { if (lit?.first === l.getOrNull(id.toInt())) unlight() } }; @Deprecated("Needed by Android") override fun onError(id: String) {} })
-        l.forEachIndexed { i, x -> t.speak(way(x.text.toString()).replace("✕", "").replace("_", " ").replace("▾", ""), TextToSpeech.QUEUE_ADD, null, "$i") }
+        l.forEachIndexed { i, x -> t.speak(x.text.toString().replace("✕", "").replace("_", ""), TextToSpeech.QUEUE_ADD, null, "$i") }
     }
-    internal fun noVoice() { val t = w("This phone has no voice for this language. It can be added in the phone’s settings.", "इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन की सेटिंग में जोड़ी जा सकती है।"); if (TEAM) return help(t); val none = tts == null; ready = false; tts?.shutdown(); tts = null; sheet { b -> b.space(6); b.box(gold) { words(t, bold = true) }
-        glow(b, w("Add a voice", "आवाज़ जोड़िए"), "speak") { closeHelp(); val shop = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.google.android.tts")); val own = Intent("com.android.settings.TTS_SETTINGS"); (if (none) listOf(shop, own) else listOf(own, shop)).any { runCatching { startActivity(it) }.isSuccess } }; b.second(w("No, go back", "नहीं, वापस जाइए")) { closeHelp() } } }
+    internal fun noVoice() { val t = w("This phone has no voice for this language. It can be added in the phone’s settings.", "इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन की सेटिंग में जोड़ी जा सकती है।"); if (TEAM) help(t) else talk(t, say = false) }
     internal fun sheet(fill: (LinearLayout) -> Unit) { closeHelp(); val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; background = shape(Color.WHITE, 26); setPadding(dp(20), dp(10), dp(20), dp(22)); isClickable = true }; fill(box); show(box) }
     internal fun show(box: View) { sheet = FrameLayout(this).apply { setBackgroundColor(Color.argb(140, 15, 22, 18)); isClickable = true; setOnClickListener { closeHelp() }; setPadding(0, root.paddingTop + dp(6), 0, 0); addView(ScrollView(context).apply { addView(box) }, FrameLayout.LayoutParams(FULL, WRAP, Gravity.BOTTOM)) }; box.setPadding(box.paddingLeft, box.paddingTop, box.paddingRight, box.paddingBottom + root.paddingBottom); (root.parent as ViewGroup).addView(sheet, FrameLayout.LayoutParams(FULL, FULL)) }
 
     internal fun helper() {
-        val top = at == Screen.CHECK || at == Screen.WELCOME; val ping = at == Screen.HOME && store.status == Status.ENROLLED && (due().left ?: 9) <= 2
+        val top = at == Screen.CHECK || at == Screen.WELCOME; val ping = (at == Screen.HOME || at == Screen.JOIN) && store.status == Status.ENROLLED && (due().left ?: 9) <= 2
         root.addView(FrameLayout(this).apply { contentDescription = w("Help", "मदद"); setOnClickListener { help() }
             addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; background = shape(Color.WHITE, 20, ink); setPadding(0, dp(6), 0, dp(5)); addView(ImageView(context).apply { setImageResource(R.drawable.pipe) }, LinearLayout.LayoutParams(dp(46), dp(56))); addView(TextView(context).apply { style(w("Help", "मदद"), 17f, true); gravity = Gravity.CENTER }) }, FrameLayout.LayoutParams(dp(90), WRAP, Gravity.BOTTOM or Gravity.START))
             if (ping) addView(TextView(context).apply { style("!", 20f, true, Color.WHITE); gravity = Gravity.CENTER; background = shape(bad, 16) }, FrameLayout.LayoutParams(dp(32), dp(32), Gravity.TOP or Gravity.END))
@@ -507,7 +517,7 @@ class MainActivity : ComponentActivity() {
 
     /* ---------- place and photo ---------- */
     @SuppressLint("MissingPermission") internal fun startGps() { if (!has(ACCESS_FINE_LOCATION)) return
-        val m = getSystemService(LocationManager::class.java); for (by in listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)) if (by in m.allProviders) { place = place ?: m.getLastKnownLocation(by); m.requestLocationUpdates(by, 1000L, 0f, gps) } }
+        val m = getSystemService(LocationManager::class.java); for (by in if (at == Screen.PQ) listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER) else listOf(LocationManager.GPS_PROVIDER)) if (by in m.allProviders) { place = place ?: m.getLastKnownLocation(by); m.requestLocationUpdates(by, 1000L, 0f, gps) } }
     @Suppress("DEPRECATION") private fun mock(l: Location) = l.isFromMockProvider
     internal fun stopGps() = getSystemService(LocationManager::class.java).removeUpdates(gps)
     internal fun small(f: File): Bitmap? { val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }; BitmapFactory.decodeFile(f.path, o); o.inSampleSize = maxOf(1, Integer.highestOneBit(maxOf(1, maxOf(o.outWidth, o.outHeight) / 1000))); o.inJustDecodeBounds = false
@@ -520,19 +530,19 @@ class MainActivity : ComponentActivity() {
     internal fun shape(fill: Int, r: Int, line: Int? = null, w: Int = 2) = GradientDrawable().apply { setColor(fill); cornerRadius = dp(r).toFloat(); line?.let { setStroke(dp(w), it) } }
     internal fun TextView.style(t: String, size: Float, bold: Boolean = false, color: Int = ink) { text = t; textSize = size; setTextColor(color); if (bold) typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL) }
     internal fun LinearLayout.space(h: Int) = addView(View(context), LinearLayout.LayoutParams(1, dp(h)))
-    internal fun LinearLayout.words(t: String, size: Float = 16f, bold: Boolean = false, color: Int = ink) = addView(TextView(context).apply { style(t, size, bold, color) }, wide(4))
-    internal fun LinearLayout.title(t: String) = words(t, 23f, true)
-    internal fun LinearLayout.head(t: String) = words(t, 18f, true)
+    internal fun LinearLayout.words(t: String, size: Float = if (slim) 16f else 18f, bold: Boolean = false, color: Int = ink) = addView(TextView(context).apply { style(t, size, bold, color) }, wide(4))
+    internal fun LinearLayout.title(t: String) = words(t, if (slim) 23f else 28f, true)
+    internal fun LinearLayout.head(t: String) = words(t, if (slim) 18f else 21f, true)
     internal fun back(fill: Int) = ImageView(this).apply { setImageResource(R.drawable.back); scaleType = ImageView.ScaleType.CENTER; background = shape(fill, 26); contentDescription = w("Back", "पीछे"); setOnClickListener { goBack() } }
-    internal fun LinearLayout.bar(t: String, back: Boolean = true) = addView(LinearLayout(context).apply { gravity = Gravity.CENTER_VERTICAL; if (back) addView(back(Color.TRANSPARENT), LinearLayout.LayoutParams(dp(44), dp(44)).apply { leftMargin = -dp(10) })
-        addView(TextView(context).apply { style(t, 21f, true) }, LinearLayout.LayoutParams(0, WRAP, 1f)); if (at != Screen.CHECK) addView(tongue(TextView(context)).apply { minHeight = dp(40); setPadding(dp(14), dp(4), dp(14), dp(4)); background = shape(Color.WHITE, 20, ink) }) })
-    internal fun LinearLayout.box(fill: Int, f: LinearLayout.() -> Unit) = addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; background = shape(fill, 14); setPadding(dp(14), dp(8), dp(14), dp(12)); f() }, wide(8))
-    internal fun button(t: String, dark: Boolean, on: Boolean = false) = TextView(this).apply { style(t, 16f, true, if (dark) Color.WHITE else ink); gravity = Gravity.CENTER; minHeight = dp(46); setPadding(dp(12), dp(5), dp(12), dp(5)); background = if (dark) shape(ink, 12) else shape(if (on) pale else Color.WHITE, 12, ink, 1) }
+    internal fun LinearLayout.bar(t: String, back: Boolean = true) = addView(LinearLayout(context).apply { gravity = Gravity.CENTER_VERTICAL; if (back) addView(back(Color.TRANSPARENT), LinearLayout.LayoutParams(dp(48), dp(48)).apply { leftMargin = -dp(10) })
+        addView(TextView(context).apply { style(t, if (slim) 21f else 26f, true) }, LinearLayout.LayoutParams(0, WRAP, 1f)); if (at != Screen.CHECK) addView(TextView(context).apply { style(if (hindi) "English" else "हिन्दी", 16f, true); gravity = Gravity.CENTER; minHeight = dp(40); setPadding(dp(14), dp(4), dp(14), dp(4)); background = shape(Color.WHITE, 20, ink); setOnClickListener { store.hi = !store.hi; hindi = store.hi; redraw() } }) })
+    internal fun LinearLayout.box(fill: Int, f: LinearLayout.() -> Unit) = addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; background = shape(fill, if (slim) 14 else 18); if (slim) setPadding(dp(14), dp(8), dp(14), dp(12)) else setPadding(dp(18), dp(12), dp(18), dp(16)); f() }, wide(if (slim) 8 else 12))
+    internal fun button(t: String, dark: Boolean, on: Boolean = false) = TextView(this).apply { style(t, if (slim) 16f else 19f, true, if (dark) Color.WHITE else ink); gravity = Gravity.CENTER; minHeight = dp(if (slim) 46 else 58); (if (slim) 5 else 8).let { setPadding(dp(12), dp(it), dp(12), dp(it)) }; background = if (dark) shape(ink, if (slim) 12 else 16) else if (slim) shape(if (on) pale else Color.WHITE, 12, ink, 1) else shape(if (on) pale else Color.WHITE, 16, ink) }
     internal fun LinearLayout.big(t: String, f: () -> Unit) = addView(button(t, true).apply { setOnClickListener { f() } }, wide(14))
     internal fun LinearLayout.second(t: String, on: Boolean = false, f: () -> Unit) = addView(button(t, false, on).apply { setOnClickListener { f() } }, wide(10))
-    internal fun LinearLayout.field(t: String, type: Int, max: Int, value: String = "", typed: ((String) -> Unit)? = null): EditText { space(8); words(t, bold = true); return EditText(context).apply { inputType = type; textSize = 17f; setTextColor(ink); background = shape(Color.WHITE, 14, edge); setPadding(dp(15), 0, dp(15), 0); filters = arrayOf(android.text.InputFilter.LengthFilter(max)); contentDescription = t; setText(value); typed?.let { g -> addTextChangedListener(object : TextWatcher { override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}; override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}; override fun afterTextChanged(s: Editable) = g(s.toString().trim()) }) } }.also { addView(it, LinearLayout.LayoutParams(FULL, dp(46)).apply { topMargin = dp(4) }) } }
+    internal fun LinearLayout.field(t: String, type: Int, max: Int, value: String = "", typed: ((String) -> Unit)? = null): EditText { space(if (slim) 8 else 14); words(t, bold = true); return EditText(context).apply { inputType = type; textSize = if (slim) 17f else 21f; setTextColor(ink); background = shape(Color.WHITE, 14, edge); setPadding(dp(15), 0, dp(15), 0); filters = arrayOf(android.text.InputFilter.LengthFilter(max)); contentDescription = t; setText(value); typed?.let { g -> addTextChangedListener(object : TextWatcher { override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}; override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}; override fun afterTextChanged(s: Editable) = g(s.toString().trim()) }) } }.also { addView(it, LinearLayout.LayoutParams(FULL, dp(if (slim) 46 else 58)).apply { topMargin = dp(6) }) } }
     internal fun LinearLayout.card(icon: Int, t: String, status: String, ok: Boolean, more: String, f: () -> Unit) = addView(LinearLayout(context).apply { gravity = Gravity.CENTER_VERTICAL; background = shape(Color.WHITE, 18, ink); setPadding(dp(15), dp(16), dp(12), dp(16)); setOnClickListener { f() }
         addView(ImageView(context).apply { setImageResource(icon) }, LinearLayout.LayoutParams(dp(60), dp(60))); addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; head(t); words("●  $status", bold = true, color = if (ok) good else bad); words(more) }, LinearLayout.LayoutParams(0, WRAP, 1f).apply { leftMargin = dp(14) }) }, wide(16))
-    internal fun LinearLayout.row(t: String, sub: String, state: String, ok: Boolean, f: (() -> Unit)?) { addView(LinearLayout(context).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(5), 0, dp(7)); f?.let { g -> setOnClickListener { g() } }
-        addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; words(t, bold = true); if (sub.isNotEmpty()) words(sub, 15f) }, LinearLayout.LayoutParams(0, WRAP, 1f)); addView(TextView(context).apply { style(state, 15f, true, if (ok) good else bad); setPadding(dp(10), 0, 0, 0) }) }, wide(0)); addView(View(context).apply { setBackgroundColor(ink) }, LinearLayout.LayoutParams(FULL, dp(1))) }
+    internal fun LinearLayout.row(t: String, sub: String, state: String, ok: Boolean, f: (() -> Unit)?) { addView(LinearLayout(context).apply { gravity = Gravity.CENTER_VERTICAL; if (slim) setPadding(0, dp(5), 0, dp(7)) else setPadding(0, dp(10), 0, dp(12)); f?.let { g -> setOnClickListener { g() } }
+        addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; words(t, bold = true); if (sub.isNotEmpty()) words(sub, if (slim) 15f else 17f) }, LinearLayout.LayoutParams(0, WRAP, 1f)); addView(TextView(context).apply { style(state, if (slim) 15f else 17f, true, if (ok) good else bad); setPadding(dp(10), 0, 0, 0) }) }, wide(0)); addView(View(context).apply { setBackgroundColor(ink) }, LinearLayout.LayoutParams(FULL, dp(1))) }
 }

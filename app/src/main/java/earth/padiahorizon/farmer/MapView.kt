@@ -51,12 +51,13 @@ private const val DEEP = 18   // the closest satellite pictures that exist almos
 
     private var held = -1; private var lx = 0f; private var ly = 0f; private var far = false; private var two = false
     private val pinch = ScaleGestureDetector(c, object : ScaleGestureDetector.SimpleOnScaleGestureListener() { override fun onScale(g: ScaleGestureDetector): Boolean { val p = at(g.focusX, g.focusY); zoom = (zoom + ln(g.scaleFactor.toDouble()) / ln(2.0)).coerceIn(4.0, 20.0); val x = px(p.second); val y = py(p.first); move(g.focusX - x, g.focusY - y); return true } })
+    /** Too far away to see a field: there a touch comes closer and sets no corner (zoom below 14). */
     fun closer(by: Double) { zoom = (zoom + by).coerceIn(4.0, 20.0); invalidate() }
     private fun move(dx: Float, dy: Float) { val p = at(width / 2 - dx, height / 2 - dy); lat = p.first.coerceIn(-80.0, 80.0); lon = p.second; invalidate() }
     @SuppressLint("ClickableViewAccessibility") override fun onTouchEvent(e: MotionEvent): Boolean { parent.requestDisallowInterceptTouchEvent(true); pinch.onTouchEvent(e)
         when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { lx = e.x; ly = e.y; far = false; two = false; held = if (frozen) -1 else corners.indices.minByOrNull { hypot(px(corners[it].second) - e.x, py(corners[it].first) - e.y) }?.takeIf { hypot(px(corners[it].second) - e.x, py(corners[it].first) - e.y) < 26 * d } ?: -1 }
             MotionEvent.ACTION_POINTER_DOWN -> { two = true; held = -1 }
             MotionEvent.ACTION_MOVE -> if (!two) { if (!far && hypot(e.x - lx, e.y - ly) > 8 * d) { far = true; if (held < 0) { lx = e.x; ly = e.y } }; if (far) { if (held >= 0) { corners[held] = at(e.x, e.y); invalidate() } else { move(e.x - lx, e.y - ly); lx = e.x; ly = e.y } } }
-            MotionEvent.ACTION_UP -> if (!two) { if (far && held >= 0) changed?.invoke() else if (!far && held < 0 && !frozen) { corners += at(e.x, e.y); invalidate(); changed?.invoke() } } }
+            MotionEvent.ACTION_UP -> if (!two) { if (far && held >= 0) changed?.invoke() else if (!far && held < 0 && !frozen) { if (zoom < 14) { val p = at(e.x, e.y); lat = p.first; lon = p.second; closer(3.0) } else { corners += at(e.x, e.y); invalidate(); changed?.invoke() } } } }
         return true }
 }

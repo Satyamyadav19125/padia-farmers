@@ -8,7 +8,7 @@ import org.json.JSONObject
 object Status { const val NEW = 0; const val REGISTERED = 1; const val SENT = 2; const val ENROLLED = 3 }
 
 /** Everything is kept on the phone first. Net.kt sends what the server needs.
- *  Padia Farmers has one key per farmer: the mobile number ("" until it is known). Padia has one key per farmer code. */
+ *  Padia Farmers keeps one farmer (key = ""). Padia keeps many, one key per farmer code. */
 class Store(c: Context) {
     private val p = c.getSharedPreferences("padia", Context.MODE_PRIVATE)
     var key = ""; private set
@@ -16,14 +16,6 @@ class Store(c: Context) {
     var step: Int get() = p.getInt(key + "step", 0); set(v) { p.edit().putInt(key + "step", v).commit() }
     var stop: String get() = p.getString(key + "stop", "")!!; set(v) { p.edit().putString(key + "stop", v).commit() }
     var hi: Boolean get() = p.getBoolean("hi", !BuildConfig.TEAM); set(v) { p.edit().putBoolean("hi", v).commit() }
-    /** Padia Farmers: the chosen language ("" = not chosen yet), and the mobile number of the farmer who uses the app now. */
-    var lang: String get() = p.getString("lang", "")!!; set(v) { p.edit().putString("lang", v).commit() }
-    private var now: String get() = p.getString("now", "")!!; set(v) { p.edit().putString("now", v).commit() }
-    fun known(phone: String) = p.contains(phone + "a")
-    fun enter(phone: String) { if (key.isEmpty()) p.edit().remove("a").commit(); now = phone; use(phone) }
-    /** The answers given so far move to this number. */
-    fun move(phone: String) { val had = a.toMap(); p.edit().remove(key + "a").commit(); now = phone; use(phone); putAll(had) }
-    fun leave() { now = ""; use("") }
     private fun s(k: String) = p.getString(key + k, "")!!; private fun s(k: String, v: String) { p.edit().putString(key + k, v).commit() }
     private fun b(k: String) = p.getBoolean(key + k, false); private fun b(k: String, v: Boolean) { p.edit().putBoolean(key + k, v).commit() }
     /** This phone's secret key. The server knows the farmer by it. */
@@ -52,7 +44,7 @@ class Store(c: Context) {
     fun users(mail: String, o: JSONObject) { p.edit().putString("user $mail", o.toString()).commit() }
     fun keep(mail: String, name: String, password: String, role: String = "") { val salt = Account.salt(); users(mail, JSONObject().put("name", name).put("salt", salt).put("kept", Account.scramble(password, salt)).put("role", role)) }
     val a = sortedMapOf<String, String>(); val readings = mutableListOf<Reading>()
-    init { if (!BuildConfig.TEAM) key = now; load() }
+    init { load() }
     fun use(k: String) { key = k; load() }
     fun load() {
         a.clear(); readings.clear(); a.putAll(map(p.getString(key + "a", "{}")!!))

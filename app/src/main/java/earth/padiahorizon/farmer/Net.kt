@@ -7,15 +7,15 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 
-/* Padia Horizon and its server. Padia Farmers sends nothing yet: its answers stay on the phone until there is a server for them. */
+/* The phones and the server. Farmers: pre-enrollment > server > update > enrollment > reading. Everything is first kept on the phone and sent when the server answers. */
 private const val BASE = "http://127.0.0.1:8101/api/"   // for now the computer the phone is connected to (adb reverse)
 class Reply(val code: Int, val text: String) { val ok get() = code == 200; val o: JSONObject by lazy { runCatching { JSONObject(text) }.getOrElse { JSONObject() } } }
 fun ask(method: String, path: String, key: String, body: JSONObject? = null): Reply { var c: HttpURLConnection? = null
     return try { c = (URL(BASE + path).openConnection() as HttpURLConnection).apply { requestMethod = method; connectTimeout = 4000; readTimeout = 8000; setRequestProperty("x-padia", "1"); if (key.isNotEmpty()) setRequestProperty("Authorization", "Bearer $key")
             if (body != null) { doOutput = true; setRequestProperty("Content-Type", "application/json"); outputStream.use { it.write(body.toString().toByteArray()) } } }
         val n = c.responseCode; Reply(n, (if (n < 400) c.inputStream else c.errorStream)?.bufferedReader()?.use { it.readText() }.orEmpty()) } catch (e: Exception) { Reply(0, "") } finally { c?.disconnect() } }
-/** These never leave the phone yet: ID and bank numbers, and every photo. */
-private val PRIVATE = setOf("four", "bacc", "ifsc", "bname", "ophone", "photo", "phone", "phone2", "code", "map", "org", "drawn", "formok", "awdok")
+/** These never leave the phone yet: ID and bank numbers, every photo, and (until the server knows them) all answers of the six steps ("p."). */
+private val PRIVATE = setOf("four", "bacc", "ifsc", "bname", "ophone", "photo", "phone", "phone2", "code", "map", "org", "drawn", "formok", "awdok", "region", "avar", "adate", "mapskip", "saidplace", "saidacres")
 fun open(a: Map<String, String>) = JSONObject(a.filter { (k, v) -> !k.startsWith("p.") && k !in PRIVATE && !v.endsWith(".jpg") } as Map<*, *>)
 
 private val main = Handler(Looper.getMainLooper())
@@ -23,12 +23,32 @@ private fun MainActivity.web(work: () -> Reply, then: (Reply) -> Unit) { if (net
 /** Looks for news while a page that shows it is open. */
 internal fun MainActivity.listen() { hearing = true; main.removeCallbacksAndMessages(null); beat() }
 internal fun MainActivity.deaf() { hearing = false; main.removeCallbacksAndMessages(null) }
-private fun MainActivity.beat() { if (!hearing) return; if (!BuildConfig.TEAM) return; if (store.me.isNotEmpty() && at in setOf(Screen.PROJECT, Screen.TEAM, Screen.FARMER, Screen.SENT)) syncTeam(); main.postDelayed({ beat() }, 4000) }
-private fun MainActivity.show(changed: Boolean) { if (changed && sheet == null && (at == Screen.PROJECT || at == Screen.TEAM || at == Screen.FARMER || at == Screen.SENT)) redraw() }
+private fun MainActivity.beat() { if (!hearing) return; if (BuildConfig.TEAM) { if (store.me.isNotEmpty() && at in setOf(Screen.PROJECT, Screen.TEAM, Screen.FARMER, Screen.SENT)) syncTeam() } else if ("formok" in store.a) syncFarmer(); main.postDelayed({ beat() }, 4000) }
+private fun MainActivity.show(changed: Boolean) { if (changed && sheet == null && (at == Screen.HOME || at == Screen.JOIN || at == Screen.REVIEW || at == Screen.PROJECT || at == Screen.TEAM || at == Screen.FARMER || at == Screen.SENT)) redraw() }
+
+/* ---------- Padia Farmers ---------- */
+internal fun MainActivity.syncFarmer() { if (talking) return; talking = true; val s = store; val key = s.device; val a = s.a.toMap()
+    if (!s.posted) { val o = a["org"]?.split(" "); val points = a["map"]?.let { shape(it) }; if (o == null || points == null) { talking = false; return }
+        val b = JSONObject().put("code", a["code"]).put("phone", a["phone"]).put("lat", o[0].toDouble()).put("lon", o[1].toDouble()).put("drawn", "drawn" in a).put("answers", open(a)).put("points", JSONArray(points.map { JSONArray(listOf(it.first.toDouble(), it.second.toDouble())) }))
+        return web({ ask("POST", "mine", key, b) }) { r -> talking = false; online = r.code != 0
+            if (r.ok) { s.posted = true; syncFarmer() } else if (r.code == 409) { s.put("code", "PF ${(3000..9999).random()}") } else if (r.code == 400) { s.put("formok", null); s.put("map", null); s.put("org", null); go(Screen.HOME); talk(w("The shape of your field is not right. Please measure your field again.", "आपके खेत का नक्शा सही नहीं है। अपना खेत फिर से नापिए।"), "loop"); return@web }
+            show(r.ok) } }
+    val send = s.finished; val left = s.readings.filter { it.at !in s.sentAt }.toList(); val stop = s.stopping
+    web({ if (stop.isNotEmpty()) ask("POST", "mine-stop", key, JSONObject().put("why", stop)) else if (send) ask("POST", "mine-done", key, JSONObject().put("answers", open(a)))
+        ask("GET", "mine", key) }) { r -> talking = false; val was = s.update + s.status; val net0 = online; online = r.code != 0
+        if (r.code == 401) { s.posted = false; return@web }; if (!r.ok) { if (net0 != online) show(true); return@web }
+        val u = r.o.optJSONObject("update"); val state = u?.optString("state").orEmpty(); s.update = u?.toString().orEmpty(); if (state != "open") { s.finished = false; s.stopping = "" }
+        if (u == null) s.steps = ""; val on = r.o.optBoolean("enrolled"); if (state == "open" && s.status == Status.SENT && !send) { s.step = 0 }
+        s.status = if (on) Status.ENROLLED else if (state == "checking" || s.finished) Status.SENT else Status.REGISTERED
+        if (on && left.isNotEmpty()) sendReadings(left)
+        show(was != s.update + s.status || !net0) } }
+private fun MainActivity.sendReadings(l: List<Reading>) { val key = store.device; l.forEach { x -> web({ ask("POST", "mine-reading", key, JSONObject().put("cm", x.ruler - Rule.SOIL).put("at", x.at)) }) { r -> if (r.ok) store.sentAt = store.sentAt + x.at } } }
+/** The tap on "Download". */
+internal fun MainActivity.download(done: (Boolean) -> Unit) { val key = store.device; web({ ask("POST", "mine-got", key, JSONObject()) }) { r -> online = r.code != 0; if (r.ok) { val l = r.o.getJSONArray("steps"); store.steps = (0 until l.length()).joinToString(",") { l.getString(it) }; store.step = 0 }; done(r.ok) } }
 
 /* ---------- Padia Horizon ---------- */
 internal fun MainActivity.syncTeam() { if (talking || demos.none { it.mail == store.me && it.role != "customer" }) return; talking = true; val s = store; val me = s.me; val t = s.token
-    if (t.isEmpty()) return web({ ask("POST", "signin", "", JSONObject().put("email", me).put("password", "change-me")) }) { r -> talking = false; val o = online; online = r.code != 0; if (r.ok && s.me == me) { s.token = r.o.getString("token"); syncTeam() } else show(o != online) }
+    if (t.isEmpty()) return web({ ask("POST", "signin", "", JSONObject().put("email", me).put("password", "padia-example")) }) { r -> talking = false; val o = online; online = r.code != 0; if (r.ok && s.me == me) { s.token = r.o.getString("token"); syncTeam() } else show(o != online) }
     val here = s.key; val out = s.jobs.mapNotNull { c -> s.use(c); val id = s.jobId; if (s.stopping.isNotEmpty()) Triple("jobs/$id/stop", JSONObject().put("why", s.stopping), c) else if (s.finished) Triple("jobs/$id/done", JSONObject().put("answers", open(s.a)), c) else null }; s.use(here)
     web({ out.forEach { (p, b, _) -> ask("POST", p, t, b) }; ask("GET", "jobs", t) }) { r -> talking = false; val net0 = online; online = r.code != 0
         if (r.code == 401) { s.token = ""; return@web }; if (!r.ok || s.me != me) { if (net0 != online) show(true); return@web }

@@ -18,7 +18,7 @@ private val FINE: (A, String) -> String? = { _, _ -> null }
 class P(val id: String, val kind: K, private val en: String, private val hi: String, private val hintEn: String = "", private val hintHi: String = "",
         val opts: List<O> = emptyList(), val units: List<Unit1> = emptyList(), val max: Int = 80, val digits: Boolean = false, val must: Boolean = true, private val of: List<Any> = emptyList(), private val hintOf: List<Any> = emptyList(), val on: When? = null, val land: String = "",
         val need: (A) -> Boolean = ALWAYS, val wrong: (A, String) -> String? = FINE, val odd: (A, String) -> String? = FINE) {
-    val text get() = say(en, hi, *of.toTypedArray()); val hint get() = say(hintEn, hintHi, *hintOf.toTypedArray())
+    val text get() = say(en, hi, *of.toTypedArray()); val hint get() = if (hintOf.any { it == "" }) "" else say(hintEn, hintHi, *hintOf.toTypedArray())
 }
 /** A unit. k: how much one of it is, in the unit that is compared. */
 class Unit1(val id: String, private val en: String, private val hi: String, val k: Double) { val text get() = w(en, hi) }
@@ -132,7 +132,7 @@ private fun head(a: A, key: String, c: String, s: When) = P("", K.HEAD, "{0}, {1
 /* ---------- 1 to 4: registration, pre-enrollment, project KYC, farmer and farm KYC ---------- */
 private fun registration(a: A) = listOf(
     Page(P("phone", K.PHONE, "Mobile number", "मोबाइल नंबर", "10 numbers", "10 अंक", need = { it("fixed") == "" }, wrong = { _, v -> if (!Regex("[6-9]\\d{9}").matches(v)) w("Write a mobile number with 10 numbers. It starts with 6, 7, 8 or 9.", "10 अंकों का मोबाइल नंबर लिखिए। यह 6, 7, 8 या 9 से शुरू होता है।") else null }),
-        P("name", K.TEXT, "Your full name", "आपका पूरा नाम", "As on your ID card", "जैसा पहचान पत्र पर है", wrong = name3)),
+        P("name", K.TEXT, "Your full name", "आपका पूरा नाम", "As on your ID card", "जैसा पहचान पत्र पर है", need = { it("fixed") == "" }, wrong = name3)),
     Page(P("spot", K.PLACE, "Where are you now?", "आप अभी कहाँ हैं?", "Press the button. Your state, district and village are filled in. You can change them.", "बटन दबाइए। राज्य, ज़िला और गाँव अपने आप भर जाएँगे। आप इन्हें बदल सकते हैं।", must = false),
         P("state", K.LIST, "State", "राज्य"), P("district", K.LIST, "District", "ज़िला"), P("block", K.LIST, "Block", "ब्लॉक"), P("village", K.LIST, "Village", "गाँव")))
 
@@ -146,7 +146,7 @@ private fun allPre(a: A) = listOf(
     Page(P("before", K.PICK, "What was on this land 10 years ago?", "10 साल पहले इस ज़मीन पर क्या था?", opts = FORM[3].opts)),
     Page(P("other", K.PICK, "Is this land already in another carbon project?", "क्या यह ज़मीन पहले से किसी दूसरे कार्बन प्रोजेक्ट में है?", opts = FORM[4].opts)),
     Page(P("did_awd", K.YES, "Have you done AWD on this land before?", "क्या आपने इस ज़मीन पर पहले AWD किया है?", "AWD means: the field dries a little before you give water again.", "AWD यानी दोबारा पानी देने से पहले खेत को थोड़ा सूखने देना।")),
-    Page(P("plant", K.PICK, "How do you plant your paddy?", "आप धान कैसे लगाते हैं?", opts = FORM[5].opts)))
+    Page(P("plant", K.PICK, "How do you plant your paddy?", "आप धान कैसे लगाते हैं?", opts = FORM.last().opts)))
 
 /** The identity document. pre: "" = of the farmer, "resp_" = of the person who answers for the farmer. */
 private fun identity(pre: String, need: (A) -> Boolean): List<Page> = listOf(
@@ -207,7 +207,7 @@ private fun endOfSeason(a: A): List<Page> { val s = When(year(a), 'k'); val key 
         Page(head(a, key, c, s), feed("${id}_food", c, land, "Which fertilisers did you use?", "कौन सी खाद डाली?")),
         Page(head(a, key, c, s), yieldOf("${id}_yield", c, cropName(a, key, c), land, "What was the yield of {0} from one acre?", "एक एकड़ से {0} की पैदावार कितनी हुई?"))) } }
 
-val REGISTRATION = Sec("reg", "Registration", "रजिस्ट्रेशन", "card", ::registration)
+val REGISTRATION = Sec("reg", "Your place", "आपकी जगह", "card", ::registration)
 val PRE = Sec("pre", "Pre-enrollment", "प्री-एनरोलमेंट", "words", ::preEnrollment)
 val PROJECT = Sec("project", "Project KYC", "प्रोजेक्ट KYC", "pen") { projectKyc() }
 val FARM = Sec("farm", "Farmer and Farm KYC", "किसान और खेत KYC", "loop", ::farmKyc)
@@ -221,7 +221,9 @@ val BASELINE = listOf(FIVE, LAST, COMING)
 private val TOLD = setOf(K.HEAD, K.KNOWN, K.NOTE)
 /** Something that is only shown, not asked. */
 fun told(q: P) = q.kind in TOLD
-fun asked(p: Page, a: A) = p.qs.filter { it.need(a) }
+/** Only in the demo: a question that was skipped still opens the pages behind it, as if it had this answer. No answer is written down. */
+val SEEN = mapOf("respondent" to "farmer", "consent" to "yes", "land_holder" to "tenant", "noc_agrees" to "yes")
+fun asked(p: Page, a: A): List<P> { val b: A = { k -> a(k).ifEmpty { if (k in SEEN && a("seen_$k") != "") SEEN.getValue(k) else "" } }; return p.qs.filter { it.need(b) } }
 fun pages(s: Sec, a: A) = s.all(a).filter { asked(it, a).isNotEmpty() }
 /** Why an answer cannot stay as it is, or null. */
 fun wrong(q: P, a: A): String? { val v = a(q.id)
@@ -244,10 +246,10 @@ private val ALONE = setOf("none", "rain", "fallow", "dk")
 fun toggle(q: P, now: String, id: String): String { val had = now.split(",").filter { it.isNotEmpty() }.toSet(); val new = if (id in had) had - id else if (id in ALONE && !(q.id == "water")) setOf(id) else had - (ALONE - if (q.id == "water") setOf("rain") else emptySet()) + id
     return q.opts.map { it.id }.filter { it in new }.joinToString(",") }
 
-/** Submitted, and still complete. */
-fun full(s: Sec, a: A) = a("done_${s.id}") != "" && missing(s, a) == 0
+/** Submitted, and still complete. skip_ and open_ exist only in the demo: they let a page be shown without filling in everything before it. */
+fun full(s: Sec, a: A) = a("done_${s.id}") != "" && (missing(s, a) == 0 || a("skip_${s.id}") != "")
 /** The sections open one after the other. The farm ID comes with the project KYC, and the training opens with it. */
-fun isOpen(id: String, a: A): Boolean = when (id) { "reg" -> true; "pre" -> full(REGISTRATION, a); "project" -> full(PRE, a) && ruledOut(a).isEmpty(); "farm", "awd" -> isOpen("project", a) && full(PROJECT, a) && a("consent") == "yes"
+fun isOpen(id: String, a: A): Boolean = a("open_$id") != "" || when (id) { "reg" -> full(PRE, a) && ruledOut(a).isEmpty(); "project" -> isOpen("reg", a) && full(REGISTRATION, a); "farm", "awd" -> isOpen("project", a) && full(PROJECT, a) && (a("consent") == "yes" || a("skip_project") != "")
     "five" -> isOpen("farm", a) && full(FARM, a); "last" -> isOpen("five", a) && full(FIVE, a); "coming" -> isOpen("last", a) && full(LAST, a); "end" -> isOpen("coming", a) && full(COMING, a); else -> false }
 
 /** Why a field cannot join. These answers rule it out under the rice protocol of Isometric (irrigated fields only, paddy in the years before,
@@ -274,6 +276,8 @@ fun farmId(a: A, latin: (String) -> String = { it }): String { fun two(s: String
 fun spots(v: String) = v.split(";").mapNotNull { x -> x.split(" ").mapNotNull { it.toDoubleOrNull() }.takeIf { it.size == 2 }?.let { it[0] to it[1] } }
 /** Places as metres from the first one. */
 fun flat(l: List<Pair<Double, Double>>): List<Pair<Float, Float>> { val z = l.firstOrNull() ?: return emptyList(); val k = 111_320 * Math.cos(Math.toRadians(z.first)); return l.map { ((it.second - z.second) * k).toFloat() to ((z.first - it.first) * 110_540).toFloat() } }
+/** The other way round: the field of the app (metres from its first point) as places on the earth. */
+fun onEarth(org: String, map: String): String { val (lat, lon) = org.split(" ").map { it.toDouble() }; val k = 111_320 * Math.cos(Math.toRadians(lat)); return shape(map).joinToString(";") { (x, y) -> String.format(java.util.Locale.ENGLISH, "%.6f %.6f", lat - y / 110_540, lon + x / k) } }
 /** Do two sides of the shape cross each other? */
 fun crosses(p: List<Pair<Float, Float>>): Boolean { val n = p.size; fun side(a: Pair<Float, Float>, b: Pair<Float, Float>, c: Pair<Float, Float>) = (b.first - a.first).toDouble() * (c.second - a.second) - (b.second - a.second).toDouble() * (c.first - a.first)
     for (i in 0 until n) for (j in i + 2 until n) { if (i == 0 && j == n - 1) continue; val a = p[i]; val b = p[i + 1]; val c = p[j]; val d = p[(j + 1) % n]; if (side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0) return true }

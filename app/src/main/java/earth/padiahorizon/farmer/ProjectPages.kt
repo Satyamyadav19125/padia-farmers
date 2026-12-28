@@ -19,7 +19,6 @@ import java.util.*
 private var section: Sec = REGISTRATION; private var pageNo = 0
 private var marks = mapOf<String, String>()          // the answers that have to be corrected
 private val before = mutableListOf<() -> Unit>()     // what has to be saved when Next is pressed: a signature
-internal var trainingBack: () -> Unit = {}
 private val GOLD = Color.parseColor("#ffe9a8")
 
 internal fun MainActivity.get(): A = { id -> store.a["p.$id"].orEmpty() }
@@ -45,12 +44,13 @@ internal fun MainActivity.baselinePage(p: LinearLayout) { val a = get(); p.bar(w
         tile(p, listOf(R.drawable.a_farm, R.drawable.a_t_form, R.drawable.a_hand)[i], s.text, if (ok) w("Complete", "पूरा हुआ") else if (!open) w("Opens after the part above", "ऊपर वाला भाग पूरा होने पर खुलेगा") else if (s === FIVE) say("{0} of {1} complete", "{1} में से {0} पूरे", (1..5).count { yearDone(year(a) - it, a) }, 5) else if (s === COMING) w("You can leave answers empty", "जवाब खाली छोड़ सकते हैं") else if (n == 0) w("Open", "खुला है") else say("{0} questions left", "{0} सवाल बाकी", n), ok, !open, s === next) { if (open) openSection(s) else talk(w("Please complete the part above first.", "पहले ऊपर वाला भाग पूरा कीजिए।"), "lock") } } }
 
 /* ---------- opening a section, and its answers ---------- */
-internal fun MainActivity.openSection(s: Sec) { section = s; marks = emptyMap(); val a = get(); if (s === FIVE) return go(Screen.YEARS); if (full(s, a)) return go(Screen.REVIEW)
+internal fun MainActivity.openSection(s: Sec) { section = s; marks = emptyMap(); val a = get(); if (s === FIVE) return go(Screen.YEARS); if (full(s, a)) return go(Screen.PDONE)
     var fresh = false
     if (s === END) { val y = "${year(a)}_k"; if (a("end_$y").isEmpty()) { fresh = true; val plan = grown(a, "crops_$y"); put("end_$y", plan.joinToString(",")); put("end_${y}_other", a("crops_${y}_other")); plan.forEach { c -> put("end_${y}_a_$c", a("crops_${y}_a_$c")); put("end_${y}_v_$c", a("crops_${y}_v_$c")) } } }   // the plan is filled in and can be changed
+    if (s === LAST) lastYear(a).forEach { x -> val from = "crops_${x.id}"; val to = "last_${x.id}"; if (a(to).isEmpty() && a(from).isNotEmpty()) { fresh = true; put(to, a(from)); put("${to}_other", a("${from}_other")); grown(a, from).forEach { c -> put("${to}_a_$c", a("${from}_a_$c")); put("${to}_v_$c", a("${from}_v_$c")) } } }   // told a moment ago, in the five years
     pageNo = if (fresh) 0 else firstOpen(s, get()); go(Screen.PQ) }
 /** Back to where the section was opened. When all three parts of the baseline survey are complete, that is the home page. */
-private fun MainActivity.up() = go(if (section in BASELINE && !BASELINE.all { full(it, get()) }) Screen.PROJ else Screen.HOME)
+private fun MainActivity.up() = go(if (section in BASELINE && !BASELINE.all { full(it, get()) }) Screen.PROJ else Screen.JOIN)
 
 /* ---------- the crops of five years: first the year, then its season, then the crops ---------- */
 private var openYear = 0
@@ -59,13 +59,13 @@ private fun yearDone(y: Int, a: A) = fiveYears(a).filter { it.y == y }.all { sea
 private fun seasonOf(s: When, a: A) = pages(FIVE, a).first { it.qs[0].id == "crops_${s.id}" }.qs[0]
 private fun MainActivity.farmBar(p: LinearLayout, t: String) { p.bar(t); p.addView(row(this) { addView(TextView(context).apply { style(get()("farm_id"), 11.5f, true) }, LinearLayout.LayoutParams(0, WRAP, 1f)); pills(this) }, wide(2)) }
 internal fun MainActivity.yearsPage(p: LinearLayout) { val a = get(); farmBar(p, FIVE.text); p.words(w("Choose a year.", "साल चुनिए।"), 20f, true); p.space(4); val years = (1..5).map { year(a) - it }; val next = years.firstOrNull { !yearDone(it, a) }
-    years.forEach { y -> val n = fiveYears(a).count { it.y == y && a("crops_${it.id}") != "" }; tile(p, R.drawable.a_farm, "$y", if (yearDone(y, a)) w("Complete", "पूरा हुआ") else say("{0} of {1} complete", "{1} में से {0} पूरे", n, 3), yearDone(y, a), false, y == next) { openYear = y; go(Screen.SEASONS) } } }
+    years.forEach { y -> val n = fiveYears(a).count { it.y == y && a("crops_${it.id}") != "" }; tile(p, R.drawable.a_farm, "$y", if (yearDone(y, a)) w("Complete", "पूरा हुआ") else say("{0} of {1} complete", "{1} में से {0} पूरे", n, 3), yearDone(y, a), false, y == next) { openYear = y; go(Screen.SEASONS) } }; p.space(6); skipPage(p) }
 internal fun MainActivity.seasonsPage(p: LinearLayout) { val a = get(); farmBar(p, "$openYear"); p.words(w("Choose a season.", "सीज़न चुनिए।"), 20f, true); p.space(4); val l = fiveYears(a).filter { it.y == openYear }; val next = l.firstOrNull { a("crops_${it.id}") == "" }
     l.forEach { s -> val q = seasonOf(s, a); val ok = a(q.id) != "" && wrong(q, a) == null; tile(p, when (s.s) { 'k' -> R.drawable.a_rain; 'r' -> R.drawable.a_farm; else -> R.drawable.a_seed }, s.text, if (a(q.id) != "") told(q, a) else s.months, ok, false, s === next) { openSeason(s) } }
     p.space(6); if (next == null) glow(p, w("Go on", "आगे बढ़िए"), "next") { go(Screen.YEARS) } }
 private fun MainActivity.openSeason(s: When) { marks = emptyMap(); pageNo = pages(FIVE, get()).indexOfFirst { it.qs[0].id == "crops_${s.id}" }; go(Screen.PQ) }
 
-internal fun MainActivity.sectionBack() { marks = emptyMap(); if (at() == Screen.YEARS) go(Screen.PROJ) else if (at() == Screen.SEASONS) go(Screen.YEARS) else if (section === FIVE) go(Screen.SEASONS) else if (at() == Screen.PQ && pageNo > 0) { pageNo--; go(Screen.PQ) } else if (at() == Screen.PQ && full(section, get())) go(Screen.REVIEW) else up() }
+internal fun MainActivity.sectionBack() { marks = emptyMap(); if (at() == Screen.YEARS) go(Screen.PROJ) else if (at() == Screen.SEASONS) go(Screen.YEARS) else if (section === FIVE) go(Screen.SEASONS) else if (at() == Screen.PQ && pageNo > 0) { pageNo--; go(Screen.PQ) } else if (at() == Screen.PQ && full(section, get())) go(Screen.PDONE) else up() }
 /** A name in the letters of the chosen language. The farmer can correct how the own name is written. */
 internal fun shownName(v: String, a: A, id: String = "name") = (if (id == "name" && !written(v, lang)) a("name_$lang") else "").ifEmpty { nameIn(v, lang) }
 private fun kindName(crop: String, v: String) = varieties(crop).firstOrNull { it.id == v }?.text ?: v
@@ -74,15 +74,16 @@ private fun MainActivity.told(q: P, a: A): String { val v = a(q.id); fun name(id
     return if (v.isEmpty()) w("Not answered", "जवाब नहीं दिया") else when (q.kind) { K.YES -> if (v == "yes") w("Yes", "हाँ") else w("No", "नहीं"); K.PICK, K.LIST, K.MANY -> v.split(",").joinToString(", ") { name(it) }; K.COUNT -> say("{0} acres", "{0} एकड़", v); K.DATE -> shown(v); K.AMOUNT -> v + " " + (q.units.firstOrNull { it.id == a(q.id + "_unit") } ?: q.units.first()).text
         K.CROPS -> v.split(",").joinToString(", ") { c -> name(c) + a("${q.id}_v_$c").let { if (it.isEmpty() || it == "dk") "" else " (" + kindName(c, it) + ")" } + a("${q.id}_a_$c").let { if (it.isEmpty()) "" else " " + say("{0} acres", "{0} एकड़", it) } }
         K.FOOD -> if (v == "none") name(v) else v.split(",").joinToString(", ") { f -> name(f) + (foodKg(q.id, f, a)?.let { " " + say("{0} kg per acre", "{0} किलो प्रति एकड़", short(it)) } ?: "") }; K.PHOTO, K.PLACE -> w("Saved", "जमा है"); K.SIGN -> w("Signed", "साइन हो गया"); K.MAP -> say("{0} acres", "{0} एकड़", short(acres(flat(spots(v))))); else -> if (q.id in setOf("name", "resp_name", "landowner_name")) shownName(v, a, q.id) else if (q.id == "bank_account") "✕✕✕✕ " + v.takeLast(4) else v } }
-internal fun MainActivity.reviewPage(p: LinearLayout) { val a = get(); p.bar(section.text); p.addView(row(this) { addView(View(context), LinearLayout.LayoutParams(0, 1, 1f)); pills(this) }, wide(4)); p.box(mint) { head(w("Complete", "पूरा हुआ")); if (a("farm_id") != "" && section !== REGISTRATION && section !== PRE) words(say("Farm ID: {0}", "खेत आईडी: {0}", a("farm_id")), bold = true); words(w("Your answers are saved on this phone.", "आपके जवाब इस फ़ोन में जमा हैं।")) }
+internal fun MainActivity.answersPage(p: LinearLayout) { val a = get(); p.bar(section.text); p.addView(row(this) { addView(View(context), LinearLayout.LayoutParams(0, 1, 1f)); pills(this) }, wide(4)); p.box(mint) { head(w("Complete", "पूरा हुआ")); if (a("farm_id") != "" && section !== REGISTRATION && section !== PRE) words(say("Farm ID: {0}", "खेत आईडी: {0}", a("farm_id")), bold = true); words(w("Your answers are saved on this phone.", "आपके जवाब इस फ़ोन में जमा हैं।")) }
     glow(p, w("Go on", "आगे बढ़िए"), "next") { up() }; line(p, w("Change the answers", "जवाब बदलिए"), "pen") { pageNo = 0; go(Screen.PQ) }; p.space(8); var last = ""
     if (section === REGISTRATION) p.row(w("Mobile number", "मोबाइल नंबर"), a("phone"), "", true, null)
     pages(section, a).forEach { g -> asked(g, a).forEach { q -> if (q.kind == K.HEAD) { if (q.text != last) { last = q.text; p.space(12); p.head(q.text) } } else if (!told(q)) p.row(q.text, told(q, a), "", true, null) } } }
 
 /* ---------- one page of questions ---------- */
 internal fun MainActivity.questionsPage(p: LinearLayout) { val a = get(); val all = pages(section, a); pageNo = pageNo.coerceIn(0, all.lastIndex); val qs = asked(all[pageNo], a); before.clear()
-    p.bar(section.text); if (section !== FIVE) p.progress(pageNo + .5f, all.size - pageNo - .5f, pale); val hope: A = { id -> a(id).ifEmpty { if (id == "consent") "yes" else if (id == "respondent") "farmer" else "" } }   // so that the number of pages does not grow on the way
-    p.addView(row(this) { addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; if (section !== FIVE) words(say("Page {0} of {1}", "पेज {0} / {1}", pageNo + 1, maxOf(all.size, pages(section, hope).size)), 14f); if (a("farm_id") != "" && section !== REGISTRATION && section !== PRE) words(a("farm_id"), 11.5f, true) }, LinearLayout.LayoutParams(0, WRAP, 1f))
+    p.bar(section.text); val hope: A = { id -> a(id).ifEmpty { if (id == "consent") "yes" else if (id == "respondent") "farmer" else "" } }   // so that the number of pages does not grow on the way
+    val many = maxOf(all.size, pages(section, hope).size); if (section !== FIVE) p.progress(pageNo + .5f, many - pageNo - .5f, pale)
+    p.addView(row(this) { addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; if (section !== FIVE) words(say("Page {0} of {1}", "पेज {0} / {1}", pageNo + 1, many), 14f); if (a("farm_id") != "" && section !== REGISTRATION && section !== PRE) words(a("farm_id"), 11.5f, true) }, LinearLayout.LayoutParams(0, WRAP, 1f))
         pills(this) }, wide(8))
     val choice = qs.filter { !told(it) }; val quick = choice.size == 1 && choice[0].kind in setOf(K.PICK, K.YES)   // one tap answers the page
     qs.forEach { q -> question(p, q, a, quick) }
@@ -90,6 +91,7 @@ internal fun MainActivity.questionsPage(p: LinearLayout) { val a = get(); val al
     if (shot != null && (a(shot.id).isEmpty() || !covered(shot, a))) Unit
     else if (!quick || a(choice[0].id).isNotEmpty()) (section === FIVE || pageNo == all.lastIndex).let { last -> glow(p, if (last) w("Submit", "जमा कीजिए") else w("Next", "आगे बढ़िए"), if (last) "send" else "next") { forward() } }
     if (section === COMING && pageNo == 0 && comingYear(a).all { a("crops_${it.id}") == "" }) line(p, w("I do not know yet", "अभी पता नहीं"), "next") { submit() }
+    skipPage(p)
 }
 private fun MainActivity.question(p: LinearLayout, q: P, a: A, quick: Boolean) { val v = a(q.id); val typed = q.kind in setOf(K.TEXT, K.PHONE, K.NUM)
     if (!typed) { p.space(10); p.words(q.text, if (q.kind in setOf(K.LIST, K.AMOUNT, K.DATE, K.FOOD)) 17f else 20f, true) }
@@ -240,17 +242,19 @@ private fun MainActivity.forward() { closeHelp(); if (walking) return talk(w("Fi
     if (marks.isNotEmpty()) { redraw(); return talk(if (marks.size == 1) marks.values.first() else w("Please look at the red lines.", "कृपया लाल लाइनें देखिए।"), "pen") }
     val odd = qs.firstOrNull { q -> val v = a(q.id); v.isNotEmpty() && !told(q) && q.odd(a, v) != null && a(q.id + "_ok") != v + q.odd(a, v) }
     if (odd != null) return sheet { b -> val why = odd.odd(a, a(odd.id))!!; b.space(6); b.head(odd.text); b.box(GOLD) { words(why) }; b.big(w("Change the answer", "जवाब बदलिए")) { closeHelp(); redraw() }; b.second(w("Yes, it is right", "हाँ, सही है")) { put(odd.id + "_ok", a(odd.id) + why); forward() } }
-    if (section === REGISTRATION && qs.any { it.id == "phone" } && store.key != a("phone")) { if (store.known(a("phone"))) { store.enter(a("phone")); go(Screen.HOME); return brief(say("Welcome back, {0}. All your answers are here.", "{0}, फिर से स्वागत है। आपके सारे जवाब यहाँ हैं।", shownName(get()("name"), get()))) }; store.move(a("phone")) }
     if (section === FIVE) return if (missing(FIVE, a) == 0) submit() else fiveYears(a).firstOrNull { it.y == openYear && !seasonDone(it, a) }?.let { openSeason(it) } ?: go(Screen.YEARS)   // the next season of this year opens by itself
     val all = pages(section, a); val i = all.indexOfFirst { it.qs.map { q -> q.id } == now.qs.map { q -> q.id } }
+    if (now.qs.any { it.id == "map" }) share()   // the advisor knows the field at once
     if (i < all.lastIndex) { pageNo = i + 1; go(Screen.PQ) } else submit() }
-private fun MainActivity.submit() { val a = get(); if (missing(section, a) > 0) { pageNo = firstOpen(section, a); go(Screen.PQ); return talk(w("Some answers are missing. Please fill them in.", "कुछ जवाब बाकी हैं। कृपया उन्हें भरिए।"), "pen") }
+private fun MainActivity.submit() { val a = get(); if (missing(section, a) == 0) put("skip_${section.id}", null) else if (a("skip_${section.id}") == "") { pageNo = firstOpen(section, a); go(Screen.PQ); return talk(w("Some answers are missing. Please fill them in.", "कुछ जवाब बाकी हैं। कृपया उन्हें भरिए।"), "pen") }
     put("done_${section.id}", iso()); if (section === REGISTRATION) tried = false; if (section === REGISTRATION && a("fixed") == "") { put("fixed", "1"); put("base_year", "${baseYear()}") }
-    val new = section === PROJECT && a("consent") == "yes" && a("farm_id") == ""; if (new) put("farm_id", farmId(a, ::latin)); up(); val b = get()
+    share(); val new = section === PROJECT && (a("consent") == "yes" || a("skip_project") != "") && a("farm_id") == ""; if (new) put("farm_id", farmId(a, ::latin)); up(); val b = get()
     if (new) sheet { s -> s.space(6); s.head(w("This is your farm ID", "यह आपकी खेत आईडी है")); s.box(mint) { words(b("farm_id"), 21f, true) }; s.words(w("All your answers belong to this farm ID.", "आपके सारे जवाब इसी खेत आईडी से जुड़े हैं।")); glow(s, w("OK", "ठीक है"), "tick") { closeHelp() } }
     else if (section === PROJECT && b("consent") == "no") talk(w("You did not agree, so we stop here. You can change this answer later.", "आप सहमत नहीं हुए, इसलिए हम यहीं रुकते हैं। आप यह जवाब बाद में बदल सकते हैं।"))
     else if (section === PRE && ruledOut(b).isNotEmpty()) talk(w("Your field cannot join the project now.", "आपका खेत अभी प्रोजेक्ट में शामिल नहीं हो सकता।") + " " + ruledOut(b).joinToString(" "), "lock")
     else brief(say("{0}: complete. Your answers are saved on this phone.", "{0}: पूरा हुआ। आपके जवाब इस फ़ोन में जमा हैं।", section.text)) }
+/** Only in the demo: goes on without an answer. After the last page the step counts as skipped. */
+private fun MainActivity.skipPage(p: LinearLayout) { if (BuildConfig.DEMO) line(p, w("Skip (demo)", "छोड़िए (डेमो)"), "next") { closeHelp(); if (walking) { walking = false; stopGps() }; marks = emptyMap(); val a = get(); if (at() == Screen.PQ) page(a).qs.forEach { if (it.id in SEEN && a(it.id) == "") put("seen_${it.id}", "1") }; if (at() == Screen.PQ && section === FIVE) go(Screen.YEARS) else if (at() == Screen.PQ && pageNo < pages(section, a).lastIndex) { pageNo++; go(Screen.PQ) } else { put("skip_${section.id}", "1"); submit() } } }
 /** A short line at the bottom that goes away by itself. It asks for nothing and does not speak. */
 private fun MainActivity.brief(t: String) = Toast.makeText(this, t, Toast.LENGTH_SHORT).show()
 /** For the farm ID a name is written with A to Z. */
