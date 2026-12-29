@@ -10,7 +10,6 @@ Farm ID
 Your field cannot join now
 Closed
 Complete
-Opens after step {0}
 You did not agree
 {0} of {1} complete
 Continue
@@ -20,9 +19,11 @@ Open
 Your field cannot join the project now.
 If an answer is wrong, open the pre-enrollment and change it.
 Please complete step {0} first.
-Another farmer
-Open the app for another farmer?
-Your answers stay on this phone. Write your mobile number in step 1 to open them again.
+New registration
+Removed: {0}
+Bring it back
+My profile
+No farmers yet.
 Yes
 No, go back
 The training needs internet. Please switch it on and try again.
@@ -37,7 +38,6 @@ Close
 Listen
 OK
 Listen to this page
-Opens after the part above
 You can leave answers empty
 {0} questions left
 Please complete the part above first.
@@ -343,10 +343,10 @@ No paddy was grown here in the last three years.
 This land was forest or wetland 10 years ago.
 This land is already in another carbon project.
 AWD is already done on this land.
-You are joining an AWD project. AWD means: the paddy field dries a little before you give water again.
-This saves water. It also reduces methane, a gas that warms the earth.
-The saved gas is measured and checked. It can then be sold as carbon credits, and you get a part of the money.
-The amount of money is not fixed. It is paid only after the check and the sale.
+You are joining an AWD project: Alternate Wetting and Drying. You will need to flood the field up to a maximum level, and then let the water go below the surface of the soil before you flood it again.
+It saves water. It saves electricity, and it reduces methane emissions from your field.
+Successfully implementing AWD can give you methane reduction credits that reward you with money.
+Joining this project is completely voluntary.
 We ask about you, your farm and your crops, and we mark your field on a map.
 During the season our team visits the field and measures the water.
 We use this information only for the project. Your name and your ID are kept private.
@@ -441,15 +441,9 @@ Your readings
 Your reading is saved.
 Outside: {0} cm. Water inside: {1} cm.
 Your field is not marked on the map yet.
-Demo
-Demo forms
-You can add up to 10 demo forms and fill them in yourself. They stay on this phone until you remove them.
-Add a demo form
-Demo {0}
-Remove this demo form?
-All its answers and photos will be deleted.
-Close the demo
-There are already 10 demo forms. Remove one first.
+Farmers
+Search, filter or sort the farmers. Tap a farmer to see the answers.
+No name
 Ask me about paddy and AWD, in your own language.
 Write your question
 Speak
@@ -476,3 +470,17 @@ If you tap Yes, we do not ask these things again.
 You have not answered this yet.
 I also know the answers you have given, for example your acres and your farm ID.
 What have I answered so far?
+Pre-monitoring
+Monitoring
+Post-monitoring
+All
+All villages
+Newest first
+Oldest first
+Name: A to Z
+Name: Z to A
+No farmer was found.
+Refresh
+You have the latest version.
+There is no internet. Please try again later.
+Loading the latest version

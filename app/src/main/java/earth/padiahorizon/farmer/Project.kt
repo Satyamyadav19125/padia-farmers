@@ -286,11 +286,11 @@ private val ALONE = setOf("none", "rain", "fallow", "dk")
 fun toggle(q: P, now: String, id: String): String { val had = now.split(",").filter { it.isNotEmpty() }.toSet(); val new = if (id in had) had - id else if (id in ALONE && !(q.id == "water")) setOf(id) else had - (ALONE - if (q.id == "water") setOf("rain") else emptySet()) + id
     return q.opts.map { it.id }.filter { it in new }.joinToString(",") }
 
-/** Submitted, and still complete. skip_ and open_ exist only in the demo: they let a page be shown without filling in everything before it. */
+/** Submitted, and still complete. skip_ exists only while DEMO is true: a part can be left without filling it in. */
 fun full(s: Sec, a: A) = a("done_${s.id}") != "" && (missing(s, a) == 0 || a("skip_${s.id}") != "")
-/** The sections open one after the other. The farm ID comes with the project KYC, and the training opens with it. */
-fun isOpen(id: String, a: A): Boolean = if (id == "read") isOpen("pipe", a) && full(PIPE, a) else a("open_$id") != "" || a("demo") != "" || when (id) { "reg" -> full(PRE, a) && ruledOut(a).isEmpty(); "project", "kyc" -> isOpen("reg", a) && full(REGISTRATION, a); "farm" -> isOpen("project", a) && full(PROJECT, a) && (a("consent") == "yes" || a("skip_project") != "")
-    "five", "awd", "pipe", "measure" -> isOpen("farm", a) && full(FARM, a); "last" -> isOpen("five", a) && full(FIVE, a); "coming" -> isOpen("last", a) && full(LAST, a); "end" -> isOpen("coming", a) && full(COMING, a); else -> false }
+/** While DEMO is true every part is open from the start, in any order. For real farmers the sections open one after the other. The farm ID comes with the project KYC, and the training opens with it. */
+fun isOpen(id: String, a: A, all: Boolean = BuildConfig.DEMO): Boolean = all || if (id == "read") isOpen("pipe", a, false) && full(PIPE, a) else when (id) { "reg" -> full(PRE, a) && ruledOut(a).isEmpty(); "project", "kyc" -> isOpen("reg", a, false) && full(REGISTRATION, a); "farm" -> isOpen("project", a, false) && full(PROJECT, a) && (a("consent") == "yes" || a("skip_project") != "")
+    "five", "awd", "pipe", "measure" -> isOpen("farm", a, false) && full(FARM, a); "last" -> isOpen("five", a, false) && full(FIVE, a); "coming" -> isOpen("last", a, false) && full(LAST, a); "end" -> isOpen("coming", a, false) && full(COMING, a); else -> false }
 
 /** Why a field cannot join. These answers rule it out under the rice protocol of Isometric (irrigated fields only, paddy in the years before,
  *  no forest or wetland cleared in the last 10 years) and Verra VM0051 (AWD must be new). Everything that is only unclear stays open. */
@@ -331,10 +331,10 @@ fun crosses(p: List<Pair<Float, Float>>): Boolean { val n = p.size; fun side(a: 
 fun note(id: String): List<String> = when (id) {
     "pipe_note" -> listOf(w("The AWD pipe is 30 cm long. The lower half has holes, the upper half has no holes.", "AWD पाइप 30 सेमी लंबा है। नीचे के आधे हिस्से में छेद हैं, ऊपर के आधे हिस्से में छेद नहीं हैं।"), w("Put the half with the holes into the soil: 15 cm below the ground.", "छेद वाला आधा हिस्सा मिट्टी में डालिए: ज़मीन के 15 सेमी नीचे।"), w("The other half stays above the ground: 15 cm.", "दूसरा आधा हिस्सा ज़मीन के ऊपर रहता है: 15 सेमी।"),
         w("Take the mud out of the pipe, down to the bottom. Then the pipe shows the water in the soil.", "पाइप के अंदर की मिट्टी नीचे तक निकाल दीजिए। तब पाइप मिट्टी का पानी दिखाता है।"), w("Choose a place that is easy to reach, about 1 metre away from the bund.", "ऐसी जगह चुनिए जहाँ पहुँचना आसान हो, मेड़ से लगभग 1 मीटर दूर।"))
-    "carbon_note" -> listOf(w("You are joining an AWD project. AWD means: the paddy field dries a little before you give water again.", "आप एक AWD प्रोजेक्ट में जुड़ रहे हैं। AWD यानी दोबारा पानी देने से पहले धान के खेत को थोड़ा सूखने देना।"),
-        w("This saves water. It also reduces methane, a gas that warms the earth.", "इससे पानी बचता है। मीथेन गैस भी कम निकलती है, जो धरती को गरम करती है।"),
-        w("The saved gas is measured and checked. It can then be sold as carbon credits, and you get a part of the money.", "बची हुई गैस नापी और जाँची जाती है। फिर वह कार्बन क्रेडिट के रूप में बिक सकती है, और पैसे का एक हिस्सा आपको मिलता है।"),
-        w("The amount of money is not fixed. It is paid only after the check and the sale.", "पैसे की रकम तय नहीं है। पैसा जाँच और बिक्री के बाद ही मिलता है।"))
+    "carbon_note" -> listOf(w("You are joining an AWD project: Alternate Wetting and Drying. You will need to flood the field up to a maximum level, and then let the water go below the surface of the soil before you flood it again.", "आप एक AWD प्रोजेक्ट में जुड़ रहे हैं: बारी-बारी से गीला करना और सुखाना। आपको खेत में अधिकतम स्तर तक पानी भरना होगा, और फिर दोबारा पानी भरने से पहले पानी को मिट्टी की सतह से नीचे जाने देना होगा।"),
+        w("It saves water. It saves electricity, and it reduces methane emissions from your field.", "इससे पानी बचता है। इससे बिजली बचती है, और आपके खेत से मीथेन गैस कम निकलती है।"),
+        w("Successfully implementing AWD can give you methane reduction credits that reward you with money.", "AWD को सफलतापूर्वक अपनाने पर आपको मीथेन घटाने के क्रेडिट मिल सकते हैं, जिनसे आपको पैसा मिलता है।"),
+        w("Joining this project is completely voluntary.", "इस प्रोजेक्ट में जुड़ना पूरी तरह आपकी इच्छा पर है।"))
     "consent_note" -> listOf(w("We ask about you, your farm and your crops, and we mark your field on a map.", "हम आपसे आपके, आपके खेत और फ़सलों के बारे में पूछते हैं, और खेत को नक्शे पर बनाते हैं।"),
         w("During the season our team visits the field and measures the water.", "सीज़न के दौरान हमारी टीम खेत पर आकर पानी नापती है।"),
         w("We use this information only for the project. Your name and your ID are kept private.", "यह जानकारी केवल प्रोजेक्ट के लिए है। आपका नाम और पहचान पत्र गुप्त रखे जाते हैं।"),

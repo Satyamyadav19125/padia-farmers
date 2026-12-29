@@ -9,7 +9,7 @@ self.addEventListener("activate", e => e.waitUntil(caches.keys().then(l => Promi
 async function first(name, request) { const c = await caches.open(name), had = await c.match(request, { ignoreSearch: true, ignoreVary: true }); if (had) return had; const r = await fetch(request); if (r.ok) await c.put(request, r.clone()).catch(() => {}); return r; }
 self.addEventListener("fetch", e => { const u = new URL(e.request.url); if (e.request.method !== "GET") return;
   if (u.host === "server.arcgisonline.com") return e.respondWith(first(MAP, e.request).then(r => { e.waitUntil(tidy()); return r; }));
-  if (u.origin !== location.origin || u.pathname.startsWith("/api/")) return;   // the answers of the adviser are never stored
+  if (u.origin !== location.origin || u.pathname.startsWith("/api/") || u.searchParams.has("live")) return;   // the answers of the adviser are never stored, and the version is always asked from the internet
   if (e.request.mode === "navigate") return e.respondWith(caches.open(APP).then(c => c.match("./")).then(r => r || fetch(e.request)));
   e.respondWith(first(u.pathname.includes("/villages/") ? LAND : APP, e.request)); });
 /** Not more than 900 satellite pictures: the oldest go. */

@@ -27,10 +27,10 @@ class ProjectTest {
 
     /** The whole way of one farmer, in the order of the home page. The survey years are moved back so that no date is in the future. */
     @Test fun allPartsInOrder() { m["fixed"] = "1"; m["name"] = "Demo Farmer"; m["base_year"] = "${y - 2}"; val order = listOf("pre", "reg", "project", "farm", "five", "last", "coming", "end")
-        all.forEachIndexed { i, s -> order.forEachIndexed { k, id -> if (id != "pre") assertEquals("before ${s.id}: $id", k <= i, isOpen(id, a)) }; assertEquals("awd", i >= 4, isOpen("awd", a)); assertEquals("kyc", i >= 2, isOpen("kyc", a)); assertEquals("pipe", i >= 4, isOpen("pipe", a)); assertFalse(isOpen("read", a)); fill(s) }
-        fill(PIPE); assertTrue(isOpen("read", a)); fill(READ) }
-    /** First the pipe is fixed, also in a demo form, where everything else is open. */
-    @Test fun theDemoIsOpenButThePipeComesFirst() { val d = of("demo" to "1"); assertTrue(listOf("reg", "pre", "kyc", "farm", "five", "awd", "measure", "pipe", "end").all { isOpen(it, d) }); assertFalse(isOpen("read", d)); val b = of("demo" to "1", "pipe_steps" to "ready,below,above,mud", "pipe" to "30.900700 75.850700", "done_pipe" to "x"); assertTrue(isOpen("read", b)) }
+        all.forEachIndexed { i, s -> order.forEachIndexed { k, id -> if (id != "pre") assertEquals("before ${s.id}: $id", k <= i, isOpen(id, a, false)) }; assertEquals("awd", i >= 4, isOpen("awd", a, false)); assertEquals("kyc", i >= 2, isOpen("kyc", a, false)); assertEquals("pipe", i >= 4, isOpen("pipe", a, false)); assertFalse(isOpen("read", a, false)); fill(s) }
+        fill(PIPE); assertTrue(isOpen("read", a, false)); fill(READ) }
+    /** While DEMO is true everything is open. For real farmers the parts open in order. */
+    @Test fun everyPartIsOpenFromTheStart() { val none: A = { "" }; val ids = listOf("reg", "pre", "kyc", "project", "farm", "five", "last", "coming", "awd", "measure", "pipe", "read", "end"); assertTrue(BuildConfig.DEMO); assertTrue(ids.all { isOpen(it, none) }); assertTrue(ids.none { isOpen(it, none, false) }) }
     @Test fun thePipeAndItsReading() { val far = "30.910000 75.850700"; val here = "30.900700 75.850700"; val b = of("map" to field, "pipe" to here)
         assertNotNull(wrong(q(PIPE, "pipe_steps"), of("pipe_steps" to "ready,below,above"))); assertNull(q(PIPE, "pipe").odd(b, here)); assertNotNull(q(PIPE, "pipe").odd(b, far)); assertNotNull(wrong(q(READ, "r_mud"), of("r_mud" to "no")))
         assertNotNull(wrong(q(READ, "r_out"), of("r_out" to "31"))); assertNull(wrong(q(READ, "r_out"), of("r_out" to "18"))); assertNotNull(q(READ, "r_out").odd(b, "25")); assertNull(q(READ, "r_out").odd(b, "14")); assertNull(wrong(q(READ, "r_in"), of("r_in" to "0"))); assertNotNull(q(READ, "r_gps").odd(b, far)); assertNull(q(READ, "r_gps").odd(b, here))
@@ -51,7 +51,7 @@ class ProjectTest {
     @Test fun preEnrollmentPicksTheFarmers() { val good = mapOf("water" to "pump", "years" to "${y - 1}", "before" to "farm", "other" to "free", "did_awd" to "no", "plant" to "hand"); fun out(x: Map<String, String>) = ruledOut { x[it].orEmpty() }.size
         assertEquals(0, out(good)); assertEquals(0, out(good + ("water" to "canal,rain"))); assertEquals(0, out(good + ("other" to "dunno")))
         listOf("water" to "rain", "years" to "none", "before" to "wild", "before" to "wet", "other" to "flag", "did_awd" to "yes").forEach { assertEquals("$it", 1, out(good + it)) } }
-    @Test fun onlyRainStopsAtOnce() { val r = of("water" to "rain"); assertEquals(listOf("", "acres", "water"), ids(PRE, r)); assertTrue("years" in ids(PRE, of("water" to "pump,rain"))); m["done_reg"] = "x"; val b = of("water" to "rain", "acres" to "5", "done_pre" to "x"); assertTrue(full(PRE, b)); assertFalse(isOpen("project", b)) }
+    @Test fun onlyRainStopsAtOnce() { val r = of("water" to "rain"); assertEquals(listOf("", "acres", "water"), ids(PRE, r)); assertTrue("years" in ids(PRE, of("water" to "pump,rain"))); m["done_reg"] = "x"; val b = of("water" to "rain", "acres" to "5", "done_pre" to "x"); assertTrue(full(PRE, b)); assertFalse(isOpen("project", b, false)) }
     @Test fun theComingYearCanStayEmpty() { assertEquals(0, missing(COMING, a)); assertTrue(full(COMING, of("done_coming" to "x"))); val k = "crops_${y}_k"; assertEquals(0, missing(COMING, of(k to "paddy"))); assertEquals(0, missing(COMING, of(k to "paddy", "plan_${y}_k_paddy_food" to "urea"))); assertTrue(missing(END, of("end_${endSeason(a).y}_k" to "paddy")) > 3) }
     /** Nothing that the baseline survey has is asked again, and the survey is about this year. */
     @Test fun theEndOfSeasonRepeatsNothing() { val now = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR); val next = "base_year" to "${now + 1}"; val e = "end_${now}_k"; 
@@ -86,10 +86,11 @@ class ProjectTest {
     /* ---------- inside our app ---------- */
     @Test fun theFieldOfTheAppIsTheSameFieldOnTheMap() { val l = spots(field); val back = spots(onEarth("${l[0].first} ${l[0].second}", flat(l).joinToString(";") { "${it.first} ${it.second}" })); assertEquals(l.size, back.size)
         l.zip(back).forEach { (p, q) -> assertEquals(p.first, q.first, 2e-6); assertEquals(p.second, q.second, 2e-6) } }
-    @Test fun aSkippedStepOpensTheNext() { val base = arrayOf("water" to "pump", "years" to "none")
-        assertFalse(isOpen("reg", of(*base))); assertTrue(isOpen("end", of("open_end" to "1"))); assertTrue(isOpen("last", of("open_five" to "1", "done_five" to "x", "skip_five" to "1"))); assertFalse(isOpen("last", of("open_five" to "1", "done_five" to "x")))
-        assertTrue(isOpen("farm", of("open_project" to "1", "done_project" to "x", "skip_project" to "1"))); assertFalse(isOpen("farm", of("open_project" to "1", "done_project" to "x"))) }
+    @Test fun aSkippedStepCountsAsDone() { assertTrue(full(FIVE, of("done_five" to "x", "skip_five" to "1"))); assertFalse(full(FIVE, of("done_five" to "x"))); assertTrue(full(PROJECT, of("done_project" to "x", "skip_project" to "1"))) }
     @Test fun thePreEnrollmentHasTheSameAnswers() { val o = FORM.associateBy { it.id }; for (id in listOf("water", "before", "other", "plant")) assertEquals(o[id]!!.opts.map { it.id }, q(PRE, id, of("water" to "pump")).opts.map { it.id }); assertTrue("did_awd" in o); assertEquals(listOf("water", "years", "before", "other", "plant"), ALARM.map { it.id }) }
+
+    /** A Demo Farmer without an answer is not in the list of enrolled farmers. Everything else is. */
+    @Test fun onlyFilledFormsAreListed() { val m = mapOf("phone" to "5512345678", "name" to "Demo Farmer", "code" to "PF 3000", "p.name" to "Demo Farmer"); assertTrue(untouched(m)); assertFalse(untouched(m + ("acres" to "2"))); assertFalse(untouched(m + ("name" to "Asha"))); assertFalse(untouched(m + ("phone" to "9876543210"))); assertFalse(untouched(mapOf("p.name" to "Asha", "p.phone" to "9876543210"))) }
 
     /* ---------- the languages ---------- */
     private val dir = File("../languages"); private fun lines(c: String) = File(dir, "$c.txt").readLines().filter { it.isNotBlank() }

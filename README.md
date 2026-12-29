@@ -1,6 +1,6 @@
 # Padia Farmers
 
-The Android app for rice farmers. Version 0.16 = version 0.15 (with the Advisor) and the changes of Satyam: one KYC section, the measurement, demo forms, no screenshots, and a website for Vercel (`web/`). Version 0.17: nearer villages and towns, an end of season survey that repeats nothing, own answers in the Advisor, the place of a reading fills itself in. The Android version of Satyam before this merge, with all 13 languages, is kept in the branch `satyam-0.15`.
+The Android app for rice farmers. Version 0.16 = version 0.15 (with the Advisor) and the changes of Satyam: one KYC section, the measurement, demo forms, no screenshots, and a website for Vercel (`web/`). Version 0.17: nearer villages and towns, an end of season survey that repeats nothing, own answers in the Advisor, the place of a reading fills itself in. Version 0.18: the list of farmers with search and filters, everything open from the start, a new text about AWD, and a website that updates itself and has a refresh button. The Android version of Satyam before this merge, with all 13 languages, is kept in the branch `satyam-0.15`.
 
 Languages in the app: English and Hindi. The 11 other languages are kept in `languages/`, outside the app for now. The website has all 13.
 
@@ -23,8 +23,11 @@ The six steps of the project enrollment:
    - **How to fix the AWD pipe**: 30 cm long, the half with holes 15 cm in the soil, the other half 15 cm above it, the mud taken out. Then the farmer marks the place of the pipe on the map.
    - **Take a reading** (only after the pipe is fixed, as often as needed): farm ID, map with field, pipe and farmer, mud taken out, cm of the pipe above the ground, cm of water inside, photo of the scale, photo of the field and a note (both can be left out), location. The location fills itself in and is shown; the farmer does not choose it. The app shows how far the water is below or above the ground and whether it is time to give water.
 
-## Demo forms
-The Demo button at the top of the home page opens up to 10 demo forms. They are filled in by hand, everything in them is open (only the pipe comes before the readings), and each one can be removed. They are never sent to a server, and they stay when the demo mode starts the app again.
+## Farmers
+The button "Farmers" at the top of the home page (in the app also on the first page) lists every farmer enrolled on this device, each under the mobile number. The list has a search field, tabs for the three stages, and lists to choose the village and the order. One tap opens a farmer with all answers, the pen changes them, and the cross removes the farmer at once, without a question. Until the page is left, "Bring it back" restores the one that was removed last. "New registration" on the home page starts the next farmer.
+
+## Everything is open
+All parts can be opened from the start, in any order. Under each part stands its stage: pre-monitoring (registration, pre-enrollment, KYC, baseline survey, AWD training), monitoring (Adviser, measurement) or post-monitoring (end of season survey). For real farmers set `DEMO` to false, in `app/build.gradle.kts` for the app and in `web/project.js` for the website: then the parts open one after the other.
 
 ## Screenshots
 The Android app blocks screenshots and screen recordings (`FLAG_SECURE`), and the list of open apps shows an empty page. A website cannot block them fully.
@@ -37,7 +40,7 @@ Nothing is asked twice: name, phone, pre-enrollment answers, age and gender are 
 ## Changed from 0.14
 - The home page has three parts instead of seven; the seven parts became registration, pre-enrollment and the six steps.
 - "Another farmer" on one phone is left out: the server knows a phone by one key, a second farmer would overwrite the first.
-- **Demo mode is on** (`DEMO` in `app/build.gradle.kts`): the app always starts at registration, with a random number and the name Demo Farmer, and remembers nothing except the demo forms and the farmers saved by version 0.14. "Skip (demo)" buttons open the closed parts. Set it to false for real farmers.
+- **Demo mode is on** (`DEMO` in `app/build.gradle.kts`): the app always starts at registration, with a random number, and no farmer is open. All farmers stay in the list "Farmers". Every part is open, and "Skip" leaves a page without an answer. Set it to false for real farmers.
 - New module `advisor/`.
 
 ## When a field is not eligible
@@ -67,7 +70,7 @@ The APK is then in `app/build/outputs/apk/release/`.
 - `Project.kt`: all questions, their checks and texts, the order of the parts, the eligibility rules and the farm ID
 - `ProjectPages.kt`: the pages of the questions, the answers, the map, photos and signatures
 - `Farmers.kt`: language, home page, training and the helper
-- `Field.kt`: the measurement and the demo forms
+- `Field.kt`: the measurement and the list of farmers
 - `MapView.kt`: the satellite map
 - `Names.kt`: the name of the farmer in the letters of the chosen language
 - `Places.kt` and `app/src/main/assets/villages/`: all villages of India with their position (Local Government Directory, the same lists as in Padia Field). `towns.txt` has the towns. Towns, city areas and positions that the directory does not have come from [GeoNames](https://www.geonames.org), licence CC BY 4.0.

@@ -21,6 +21,7 @@ for (const f of readdirSync(texts)) if (/^[a-z]{2}\.txt$/.test(f) && f !== "en.t
 /* What the device stores for use without internet (sw.js). The version changes only when a file changes. */
 const files = readdirSync(site, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => relative(site, join(f.parentPath, f.name)).replaceAll("\\", "/")).sort(), land = files.filter(f => f.startsWith("villages/")), pages = files.filter(f => !land.includes(f) && f !== "sw.js");
 const sign = l => { const s = createHash("sha256"); for (const f of l) s.update(f).update(readFileSync(join(site, f))); return s.digest("hex").slice(0, 10); };
-const worker = readFileSync(join(here, "sw.js"), "utf8").replace("app-VERSION", "app-" + sign([...pages, "sw.js"])).replace("villages-LANDS", "villages-" + sign(land)).replace("FILES = []", "FILES = " + JSON.stringify(["./", ...pages.filter(f => f !== "index.html")]));
+const version = sign([...pages, "sw.js"]); writeFileSync(join(site, "version.txt"), version); pages.push("version.txt");   // app.js compares it with the version on the internet
+const worker = readFileSync(join(here, "sw.js"), "utf8").replace("app-VERSION", "app-" + version).replace("villages-LANDS", "villages-" + sign(land)).replace("FILES = []", "FILES = " + JSON.stringify(["./", ...pages.filter(f => f !== "index.html")]));
 writeFileSync(join(site, "sw.js"), worker);
 console.log(`Website ready: ${files.length} files in web/site`);

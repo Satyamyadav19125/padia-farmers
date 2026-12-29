@@ -34,9 +34,9 @@ import java.util.*
 import kotlin.math.abs
 
 /** Padia Farmers: WELCOME, HOME, then FORM (pre-enrollment), ADVISOR and JOIN (project enrollment). Padia Horizon: LOGIN, SIGNUP, PASS, ROLE, TEAM, FARMER, ENR, SENT, STOPPED. */
-enum class Screen { HOME, ADVISOR, JOIN, PROFILE, EDIT, MEASURE, CAMERA, CHECK, PLACE, WELCOME, LOGIN, SIGNUP, PASS, ROLE, PROJECT, FORM, REVIEW, TRAIN, TEAM, FARMER, ENR, SENT, STOPPED, PROJ, PQ, PDONE, YEARS, SEASONS, WEB, DEMO }
-/** The pages of the six steps of the project enrollment. PROJ: the parts of a mother section (KYC, baseline survey, measurement). DEMO: the demo forms. PQ: questions. PDONE: the answers. WEB: the training site. */
-internal val STEPS = setOf(Screen.PROJ, Screen.PQ, Screen.PDONE, Screen.YEARS, Screen.SEASONS, Screen.WEB, Screen.DEMO)
+enum class Screen { HOME, ADVISOR, JOIN, PROFILE, EDIT, MEASURE, CAMERA, CHECK, PLACE, WELCOME, LOGIN, SIGNUP, PASS, ROLE, PROJECT, FORM, REVIEW, TRAIN, TEAM, FARMER, ENR, SENT, STOPPED, PROJ, PQ, PDONE, YEARS, SEASONS, WEB, FARMERS, ANSWERS }
+/** The pages of the six steps of the project enrollment. PROJ: the parts of a mother section (KYC, baseline survey, measurement). FARMERS: all forms filled on this phone. ANSWERS: one of them. PQ: questions. PDONE: the answers. WEB: the training site. */
+internal val STEPS = setOf(Screen.PROJ, Screen.PQ, Screen.PDONE, Screen.YEARS, Screen.SEASONS, Screen.WEB, Screen.FARMERS, Screen.ANSWERS)
 
 private const val LINE = .55f   // where the water line sits on the camera screen, from the top
 
@@ -81,7 +81,7 @@ class MainActivity : ComponentActivity() {
         val base = FrameLayout(this).apply { setBackgroundColor(Color.WHITE); addView(behind, FrameLayout.LayoutParams(FULL, FULL)); addView(root, FrameLayout.LayoutParams(FULL, FULL)) }; setContentView(base)
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, i -> val s = i.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime() or WindowInsetsCompat.Type.displayCutout()); v.setPadding(s.left, s.top, s.right, s.bottom); i }
         photoLogin = TEAM && choice(); hindi = store.hi; onBackPressedDispatcher.addCallback(this) { if (sheet != null) closeHelp() else goBack() }
-        if (BuildConfig.DEMO && b == null) demo(); go(first())
+        if (BuildConfig.DEMO && b == null) demo() else if (!TEAM) store.open(store.now); go(first())
         if (b == null) { val bars = WindowCompat.getInsetsController(window, base); bars.isAppearanceLightStatusBars = !TEAM; bars.isAppearanceLightNavigationBars = !TEAM; root.alpha = 0f; var s: View? = null
             s = Splash(this, getColor(R.color.gold), if (TEAM) Color.WHITE else good2, if (TEAM) ink else good2, sea, if (TEAM) "Horizon" else "Farmers", { logo }) { logo?.visibility = View.VISIBLE; root.animate().alpha(1f).setDuration(280).withEndAction { base.removeView(s) }; bars.isAppearanceLightStatusBars = true; bars.isAppearanceLightNavigationBars = true }
             logo?.visibility = View.INVISIBLE; base.addView(s, FrameLayout.LayoutParams(FULL, FULL)) }
@@ -89,8 +89,10 @@ class MainActivity : ComponentActivity() {
     /** The steps of the project enrollment have more on one page, so everything there is a little smaller. */
     internal val slim get() = at in STEPS
     internal val good2 = Color.parseColor("#1c8a4f"); internal val sea = Color.parseColor("#3fa6d3")
-    /** The demo app: a random number that belongs to nobody (Indian mobile numbers never start with 5), a name, and nothing remembered. Only the demo forms stay (Field.kt), with their photos. */
-    private fun demo() { val stay = store.forget(); File(filesDir, "photos").listFiles()?.forEach { if (it.name !in stay) it.delete() }; typing = false; scan = null; heard.clear(); advisorClose(); store.put("phone", "55${(10000000..99999999).random()}"); store.put("name", "Demo Farmer") }
+    /** The demo app: a random number that belongs to nobody (Indian mobile numbers never start with 5), and no form is open. The filled forms stay (Field.kt), with their photos. */
+    private fun demo() { val stay = store.forget(); File(filesDir, "photos").listFiles()?.forEach { if (it.name !in stay) it.delete() }; other(); store.put("phone", "55${(10000000..99999999).random()}") }
+    /** Another farmer: nothing of the one before stays on the pages. */
+    internal fun other() { typing = false; scan = null; heard.clear(); formStep = 0; advisorClose() }
     /** The icon was tapped while the app was still open: the demo starts again. Coming back another way (after a message, a call, the camera) goes on where it was. */
     override fun onNewIntent(i: android.content.Intent) { super.onNewIntent(i); if (BuildConfig.DEMO && i.action == android.content.Intent.ACTION_MAIN) { closeHelp(); demo(); go(Screen.WELCOME) } }
     internal fun first() = if (TEAM) (if (store.me.isEmpty()) Screen.LOGIN else if (store.role.isEmpty()) Screen.ROLE else Screen.PROJECT) else if (store.status != Status.NEW) Screen.HOME else Screen.WELCOME
@@ -107,14 +109,14 @@ class MainActivity : ComponentActivity() {
         Screen.TRAIN -> if (lesson > 0) { lesson--; go(at) } else go(Screen.JOIN)
         Screen.WEB -> trainingBack(); Screen.PROJ -> go(Screen.JOIN); Screen.PQ, Screen.PDONE, Screen.YEARS, Screen.SEASONS -> sectionBack()
         Screen.ENR -> if (store.step > 0) { store.step--; go(at) } else go(if (TEAM) Screen.FARMER else Screen.JOIN)
-        Screen.EDIT -> go(if (ret == Screen.ADVISOR && !mapped()) Screen.HOME else ret); Screen.SIGNUP -> go(Screen.LOGIN); Screen.PASS, Screen.TEAM -> go(Screen.PROJECT); Screen.PROFILE, Screen.MEASURE -> go(Screen.JOIN); Screen.ADVISOR -> advisorBack(); Screen.REVIEW, Screen.JOIN, Screen.DEMO -> go(Screen.HOME); Screen.FARMER, Screen.SENT, Screen.STOPPED -> go(if (TEAM) base else Screen.JOIN)
+        Screen.EDIT -> go(if (ret == Screen.ADVISOR && !mapped()) Screen.HOME else ret); Screen.SIGNUP -> go(Screen.LOGIN); Screen.PASS, Screen.TEAM -> go(Screen.PROJECT); Screen.PROFILE, Screen.MEASURE -> go(Screen.JOIN); Screen.ADVISOR -> advisorBack(); Screen.REVIEW, Screen.JOIN -> go(Screen.HOME); Screen.FARMERS -> go(first()); Screen.ANSWERS -> go(Screen.FARMERS); Screen.FARMER, Screen.SENT, Screen.STOPPED -> go(if (TEAM) base else Screen.JOIN)
         Screen.CAMERA -> go(if (doc != null) from else Screen.MEASURE); Screen.CHECK -> go(Screen.CAMERA); Screen.PLACE -> go(Screen.CHECK); else -> leave() } }
     /** Back on the first page stays in the app; the Home button of the phone leaves it. */
     private fun leave() {}
     internal fun due() = due(store.readings, System.currentTimeMillis())
     internal fun has(p: String) = ContextCompat.checkSelfPermission(this, p) == PERMISSION_GRANTED
 
-    internal fun go(to: Screen) {
+    internal fun go(to: Screen) { if (!TEAM && to != Screen.FARMERS) cleanGone()
         if (at == Screen.CAMERA && to != Screen.CAMERA) { ProcessCameraProvider.getInstance(this).let { f -> f.addListener({ if (at != Screen.CAMERA) f.get().unbindAll() }, ContextCompat.getMainExecutor(this)) }; if (to != Screen.CHECK) stopGps() }
         placeChanged = null; walking = false; if (to != Screen.CAMERA && to != Screen.CHECK && to != Screen.PLACE) stopGps()
         if (to == Screen.CAMERA && !has(CAMERA)) { wantCam = true; return permit.launch(arrayOf(CAMERA, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)) }
@@ -127,7 +129,7 @@ class MainActivity : ComponentActivity() {
             if (photo == 0) behind.setImageDrawable(if (sky) Sky() else null) else behind.setImageResource(photo)
             behind.layoutParams = FrameLayout.LayoutParams(FULL, if (open || sky) FULL else dp(high + 30) + maxOf(root.paddingTop, dp(40))); cover(if (!reg || open || sky) null else if (q.id == "other" && asks) .72f else .6f)
             val page = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(12), dp(20), dp(if (open) 14 else if (to in CALM || to in STEPS) 26 else 120)) }
-            when (to) { Screen.WELCOME -> welcomePage(page); Screen.LOGIN -> login(page); Screen.SIGNUP -> signup(page); Screen.PASS -> pass(page); Screen.ROLE -> role(page); Screen.HOME -> homePage(page); Screen.PROFILE -> profilePage(page); Screen.JOIN -> joinPage(page); Screen.FORM -> askPage(page); Screen.EDIT -> if (TEAM) question(page) else askPage(page); Screen.ENR -> if (TEAM) question(page) else selfPage(page); Screen.REVIEW -> reviewPage(page); Screen.TRAIN -> trainPage(page); Screen.MEASURE -> measure(page); Screen.PLACE -> place(page); Screen.PROJ -> groupPage(page); Screen.DEMO -> demoPage(page); Screen.PQ -> questionsPage(page); Screen.PDONE -> answersPage(page); Screen.YEARS -> yearsPage(page); Screen.SEASONS -> seasonsPage(page)
+            when (to) { Screen.WELCOME -> welcomePage(page); Screen.LOGIN -> login(page); Screen.SIGNUP -> signup(page); Screen.PASS -> pass(page); Screen.ROLE -> role(page); Screen.HOME -> homePage(page); Screen.PROFILE -> profilePage(page); Screen.JOIN -> joinPage(page); Screen.FORM -> askPage(page); Screen.EDIT -> if (TEAM) question(page) else askPage(page); Screen.ENR -> if (TEAM) question(page) else selfPage(page); Screen.REVIEW -> reviewPage(page); Screen.TRAIN -> trainPage(page); Screen.MEASURE -> measure(page); Screen.PLACE -> place(page); Screen.PROJ -> groupPage(page); Screen.FARMERS -> farmersPage(page); Screen.ANSWERS -> formPage(page); Screen.PQ -> questionsPage(page); Screen.PDONE -> answersPage(page); Screen.YEARS -> yearsPage(page); Screen.SEASONS -> seasonsPage(page)
                 Screen.PROJECT -> project(page); Screen.TEAM -> team(page); Screen.FARMER -> farmer(page); Screen.SENT -> sent(page); Screen.STOPPED -> stopped(page); else -> check(page) }
             val all = if (!reg) page else LinearLayout(this).apply { orientation = LinearLayout.VERTICAL
                 addView(onPhoto(asks), LinearLayout.LayoutParams(FULL, dp(high)))
@@ -147,7 +149,7 @@ class MainActivity : ComponentActivity() {
     internal fun pill() = TextView(this).apply { style(if (hindi) "English" else "हिन्दी", 16f, true); gravity = Gravity.CENTER; minHeight = dp(46); setPadding(dp(18), dp(4), dp(18), dp(4)); background = shape(Color.WHITE, 23); setOnClickListener { store.hi = !store.hi; hindi = store.hi; redraw() } }
     /** The row that lies on a photo: back on the left, listen and language on the right. */
     internal fun onPhoto(back: Boolean) = LinearLayout(this).apply { gravity = Gravity.TOP; setPadding(dp(16), dp(10), dp(16), 0)
-        if (back) addView(back(Color.WHITE), LinearLayout.LayoutParams(dp(46), dp(46))); if (!TEAM && at == Screen.HOME) addView(demoPill()); addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
+        if (back) addView(back(Color.WHITE), LinearLayout.LayoutParams(dp(46), dp(46))); if (!TEAM && at == Screen.HOME) addView(farmersPill()); addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
         if (at == Screen.FORM) addView(ImageView(context).apply { setImageResource(R.drawable.listen); scaleType = ImageView.ScaleType.CENTER; background = shape(Color.WHITE, 23); contentDescription = w("Read this page aloud", "यह पेज पढ़कर सुनाइए"); setOnClickListener { page()?.let { read(it) } } }, LinearLayout.LayoutParams(dp(46), dp(46)).apply { rightMargin = dp(10) })
         addView(pill()) }
     /** An opening page: photo behind, the name on top, then whatever comes at the bottom. */
@@ -167,7 +169,8 @@ class MainActivity : ComponentActivity() {
 
     internal fun EditText.wrong(t: String) { requestFocus(); error = t }
     /** The whole registration: phone number and name. */
-    internal fun register(n: String, name: String) { store.put("phone", n); store.put("name", name); if (store.status == Status.NEW) { store.put("code", "PF ${(3000..9999).random()}"); store.status = Status.REGISTERED }; go(Screen.HOME) }
+    /** Every farmer is kept under the mobile number. A number that is already on this phone opens its form. */
+    internal fun register(n: String, name: String) { if (store.key != n) { if (store.known(n)) { store.open(n); adopt(); if (store.status != Status.NEW) return go(Screen.HOME) } else store.move(n) }; store.put("phone", n); store.put("name", name); if (store.status == Status.NEW) { store.put("code", "PF ${(3000..9999).random()}"); store.status = Status.REGISTERED }; go(Screen.HOME) }
     /** The field with its place: made once, used by the advisor and by the project. */
     internal fun mapped() = "map" in store.a && "org" in store.a
     internal fun measureField(back: Screen) { one = if (back == Screen.ADVISOR) LAND.say(LAND.text, LAND.text, "The advisor needs to know where your field is and how many acres it has.", "सलाहकार को आपके खेत की जगह और एकड़ पता होने चाहिए।") else LAND; ret = back; go(Screen.EDIT) }

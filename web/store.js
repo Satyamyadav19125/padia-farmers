@@ -6,23 +6,24 @@ export const store = {
   key: "", all: {},
   get lang() { return get("lang"); }, set lang(v) { set("lang", v); },
   use(phone) { this.key = phone; try { this.all = JSON.parse(get("a." + phone) || "{}"); } catch { this.all = {}; } },
-  start() { this.use(get("now")); },
+  start() { this.clean(); for (const k of this.forms()) if (k.startsWith("demo")) { const all = this.peek(k); if (all.demo) { delete all.demo; if (/^DEMO_/.test(all.farm_id)) delete all.farm_id; set("a." + k, JSON.stringify(all)); } } this.use(get("now")); },
   a: id => store.all[id] || "",
   put(id, v) { v = (v ?? "").toString(); if (v.trim()) this.all[id] = v; else delete this.all[id]; set("a." + this.key, JSON.stringify(this.all)); },
   known: phone => get("a." + phone) !== "",
-  /** Opens the answers of this number. */
-  enter(phone) { if (!this.key) set("a.", ""); set("now", phone); this.use(phone); },
+  /** Registration with a number that is already here: its answers open, and the farmer that was open keeps the own number. */
+  enter(phone) { if (/^\d{10}$/.test(this.key)) this.put("phone", this.key); else if (!this.key) set("a.", ""); this.open(phone); },
   /** The answers given so far move to this number. */
-  move(phone) { const had = this.all; set("a." + this.key, ""); set("now", phone); this.key = phone; this.all = had; set("a." + phone, JSON.stringify(had)); },
+  move(phone) { const had = this.all; set("a." + this.key, ""); set("order", [phone, ...get("order").split(",").filter(k => k && k !== this.key && k !== phone)].join(",")); set("now", phone); this.key = phone; this.all = had; set("a." + phone, JSON.stringify(had)); },
   leave() { set("now", ""); this.use(""); },
-  /* Demo forms: up to 10, each with its own answers under "demo1" to "demo10". The farmer who used the app before is remembered. */
-  get demo() { return /^demo\d+$/.test(this.key) ? +this.key.slice(4) : 0; },
-  demos: () => Array.from({ length: 10 }, (_, i) => i + 1).filter(n => get("a.demo" + n) !== ""),
-  /** The answers of a demo form that is not open. */
-  peek(n) { try { return JSON.parse(get("a.demo" + n) || "{}"); } catch { return {}; } },
-  openDemo(n) { if (!this.demo) set("real", this.key); set("now", "demo" + n); this.use("demo" + n); if (!this.a("demo")) { this.put("demo", "1"); this.put("farm_id", `DEMO_FARM_${String(n).padStart(2, "0")}`); } },
-  closeDemo() { if (!this.demo) return; const real = get("real"); set("real", ""); set("now", real); this.use(real); },
-  dropDemo(n) { const all = this.peek(n); if (this.demo === n) this.closeDemo(); set("a.demo" + n, ""); for (const id of JSON.stringify(all).match(/\bp\d{13}\b/g) || []) photos.drop(id); },
+  /* The enrolled farmers: every form filled on this device, the newest first. The demo forms of version 0.17 ("demo1" to "demo10") are among them. */
+  forms() { let all = []; try { all = Object.keys(localStorage).map(k => k.match(/^padia\.a\.(\d{10}|demo\d+)$/)?.[1]).filter(Boolean).sort(); } catch {} const order = get("order").split(","), at = k => (order.indexOf(k) + 1) || 1e6; return all.sort((x, y) => at(x) - at(y)); },
+  /** The answers of a form that is not open. */
+  peek(key) { try { return JSON.parse(get("a." + key) || "{}"); } catch { return {}; } },
+  open(key) { set("now", key); this.use(key); },
+  /** Removes a form. Its photos are deleted a little later (clean), so that "Bring it back" can bring everything back. */
+  drop(key) { this.clean(); const all = get("a." + key), open = this.key === key; set("a." + key, ""); set("gone", (all.match(/\bp\d{13}\b/g) || []).join(",")); if (open) this.leave(); return { key, all, open }; },
+  undo(was) { set("gone", ""); set("a." + was.key, was.all); if (was.open) this.open(was.key); },
+  clean() { for (const id of get("gone").split(",")) if (id) photos.drop(id); set("gone", ""); },
 };
 
 /* ---------- photos ---------- */

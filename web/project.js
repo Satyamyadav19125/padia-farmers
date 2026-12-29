@@ -252,12 +252,13 @@ export function toggle(q, now, id) { const had = now.split(",").filter(Boolean),
 
 /** Submitted, and still complete. */
 export const full = (s, a) => a("done_" + s.id) !== "" && missing(s, a) === 0;
-/** The sections open one after the other. The farm ID comes with the project KYC. After the whole KYC the baseline survey, the training and the measurement open. The adviser is always open.
- *  In a demo form everything is open, but the pipe still comes before the readings. */
-export function isOpen(id, a) { if (id === "read") return isOpen("pipe", a) && full(PIPE, a); if (a("demo") !== "") return true;
+/** true: every part is open from the start, in any order. false: the parts open one after the other, for real farmers. */
+export const DEMO = true;
+/** The order when DEMO is false: the farm ID comes with the project KYC, after the whole KYC the baseline survey, the training and the measurement open, and the pipe comes before the readings. The adviser is always open. */
+export function isOpen(id, a, all = DEMO) { const open = x => isOpen(x, a, all); if (all) return true; if (id === "read") return open("pipe") && full(PIPE, a);
   switch (id) { case "reg": case "adviser": return true; case "pre": return full(REGISTRATION, a); case "project": case "kyc": return full(PRE, a) && !ruledOut(a).length;
-  case "farm": return isOpen("project", a) && full(PROJECT, a) && a("consent") === "yes"; case "five": case "awd": case "pipe": case "measure": return isOpen("farm", a) && full(FARM, a); case "last": return isOpen("five", a) && full(FIVE, a);
-  case "coming": return isOpen("last", a) && full(LAST, a); case "end": return isOpen("coming", a) && full(COMING, a); default: return false; } }
+  case "farm": return open("project") && full(PROJECT, a) && a("consent") === "yes"; case "five": case "awd": case "pipe": case "measure": return open("farm") && full(FARM, a); case "last": return open("five") && full(FIVE, a);
+  case "coming": return open("last") && full(LAST, a); case "end": return open("coming") && full(COMING, a); default: return false; } }
 
 /** Why a field cannot join. These answers rule it out under the rice protocol of Isometric (irrigated fields only, paddy in the years before,
  *  no forest or wetland cleared in the last 10 years) and Verra VM0051 (AWD must be new). Everything that is only unclear stays open. */
@@ -296,7 +297,7 @@ export function crosses(p) { const n = p.length, side = (a, b, c) => (b[0] - a[0
 /* ---------- the texts to read. A lawyer must check them; the name of the project developer is still an empty line. ---------- */
 const NOTES = {
   pipe_note: ["The AWD pipe is 30 cm long. The lower half has holes, the upper half has no holes.", "Put the half with the holes into the soil: 15 cm below the ground.", "The other half stays above the ground: 15 cm.", "Take the mud out of the pipe, down to the bottom. Then the pipe shows the water in the soil.", "Choose a place that is easy to reach, about 1 metre away from the bund."],
-  carbon_note: ["You are joining an AWD project. AWD means: the paddy field dries a little before you give water again.", "This saves water. It also reduces methane, a gas that warms the earth.", "The saved gas is measured and checked. It can then be sold as carbon credits, and you get a part of the money.", "The amount of money is not fixed. It is paid only after the check and the sale."],
+  carbon_note: ["You are joining an AWD project: Alternate Wetting and Drying. You will need to flood the field up to a maximum level, and then let the water go below the surface of the soil before you flood it again.", "It saves water. It saves electricity, and it reduces methane emissions from your field.", "Successfully implementing AWD can give you methane reduction credits that reward you with money.", "Joining this project is completely voluntary."],
   consent_note: ["We ask about you, your farm and your crops, and we mark your field on a map.", "During the season our team visits the field and measures the water.", "We use this information only for the project. Your name and your ID are kept private.", "The programme is completely voluntary."],
   agreement_note: ["This agreement is between you and ____________ (project developer).", "1. I join by my own choice and do AWD on the land in this form.", "2. AWD pipes, visits, measuring and photos are allowed on this land.", "3. The carbon credits of this land go to the project developer. The land joins no other carbon project.", "4. The project developer gives training and help, and pays me the agreed part of the money.", "5. What I have written here is true."],
   noc_note: ["I own this land. This land may join the AWD project.", "AWD pipes and visits of the team are allowed on it.", "The project money is paid as written in this form. I will not ask for anything more."],

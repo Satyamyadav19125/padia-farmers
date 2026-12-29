@@ -16,7 +16,9 @@ The farmer app as a website: the same eight steps, questions, rules, pictures an
 
 and start with `ADVISER=on`. `npm run dev` works without all this.
 
-**Without internet:** the first opening needs internet, until "Works without internet" stands under the eight steps (about 5 MB once). After that all steps, languages, villages, photos, the signature and the map work without internet. Only the AWD training page, satellite pictures that were not opened before and the natural voices of Help need internet. A new version is loaded in the background and opens with the home page. On Android service workers work directly in Median. On iPhone, Median has to add "App-Bound Domains" (https://docs.median.co/docs/service-workers).
+**Without internet:** the first opening needs internet, until "Works offline" stands under the eight steps (about 5 MB once). After that all steps, languages, villages, photos, the signature and the map work without internet. Only the AWD training page, satellite pictures that were not opened before and the natural voices of Help need internet. A new version is loaded in the background and opens with the home page. On Android service workers work directly in Median. On iPhone, Median has to add "App-Bound Domains" (https://docs.median.co/docs/service-workers).
+
+**Updates:** with internet the website looks for a new version when it opens, when it comes to the front, and every 10 minutes, and changes to it on the home page. The round arrow button on the home page does the same at once. The answers stay. The icon for the home screen is in `icon-*.png` and `app.webmanifest`: when it changes, count `?v=2` up in `index.html` and `app.webmanifest`. Android then changes a saved icon by itself after some time; on an iPhone the page must be saved on the home screen again.
 
 **Tests:** `node --test web/test.mjs`
 

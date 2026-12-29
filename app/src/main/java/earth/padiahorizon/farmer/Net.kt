@@ -27,25 +27,26 @@ private fun MainActivity.beat() { if (!hearing) return; if (BuildConfig.TEAM) { 
 private fun MainActivity.show(changed: Boolean) { if (changed && sheet == null && (at == Screen.HOME || at == Screen.JOIN || at == Screen.REVIEW || at == Screen.PROJECT || at == Screen.TEAM || at == Screen.FARMER || at == Screen.SENT)) redraw() }
 
 /* ---------- Padia Farmers ---------- */
-internal fun MainActivity.syncFarmer() { if (talking) return; talking = true; val s = store; val key = s.device; val a = s.a.toMap()
+internal fun MainActivity.syncFarmer() { if (talking) return; talking = true; val s = store; val who = s.key; val key = s.device; val a = s.a.toMap()
     if (s.demo > 0) { talking = false; return }   // a demo form is never sent
     if (!s.posted) { val o = a["org"]?.split(" "); val points = a["map"]?.let { shape(it) }; if (o == null || points == null) { talking = false; return }
         val b = JSONObject().put("code", a["code"]).put("phone", a["phone"]).put("lat", o[0].toDouble()).put("lon", o[1].toDouble()).put("drawn", "drawn" in a).put("answers", open(a)).put("points", JSONArray(points.map { JSONArray(listOf(it.first.toDouble(), it.second.toDouble())) }))
-        return web({ ask("POST", "mine", key, b) }) { r -> talking = false; online = r.code != 0
+        return web({ ask("POST", "mine", key, b) }) { r -> talking = false; if (s.key != who) return@web   // another form was opened
+             online = r.code != 0
             if (r.ok) { s.posted = true; syncFarmer() } else if (r.code == 409) { s.put("code", "PF ${(3000..9999).random()}") } else if (r.code == 400) { s.put("formok", null); s.put("map", null); s.put("org", null); go(Screen.HOME); talk(w("The shape of your field is not right. Please measure your field again.", "आपके खेत का नक्शा सही नहीं है। अपना खेत फिर से नापिए।"), "loop"); return@web }
             show(r.ok) } }
     val send = s.finished; val left = s.readings.filter { it.at !in s.sentAt }.toList(); val stop = s.stopping
     web({ if (stop.isNotEmpty()) ask("POST", "mine-stop", key, JSONObject().put("why", stop)) else if (send) ask("POST", "mine-done", key, JSONObject().put("answers", open(a)))
-        ask("GET", "mine", key) }) { r -> talking = false; val was = s.update + s.status; val net0 = online; online = r.code != 0
+        ask("GET", "mine", key) }) { r -> talking = false; if (s.key != who) return@web; val was = s.update + s.status; val net0 = online; online = r.code != 0
         if (r.code == 401) { s.posted = false; return@web }; if (!r.ok) { if (net0 != online) show(true); return@web }
         val u = r.o.optJSONObject("update"); val state = u?.optString("state").orEmpty(); s.update = u?.toString().orEmpty(); if (state != "open") { s.finished = false; s.stopping = "" }
         if (u == null) s.steps = ""; val on = r.o.optBoolean("enrolled"); if (state == "open" && s.status == Status.SENT && !send) { s.step = 0 }
         s.status = if (on) Status.ENROLLED else if (state == "checking" || s.finished) Status.SENT else Status.REGISTERED
         if (on && left.isNotEmpty()) sendReadings(left)
         show(was != s.update + s.status || !net0) } }
-private fun MainActivity.sendReadings(l: List<Reading>) { val key = store.device; l.forEach { x -> web({ ask("POST", "mine-reading", key, JSONObject().put("cm", x.ruler - Rule.SOIL).put("at", x.at)) }) { r -> if (r.ok) store.sentAt = store.sentAt + x.at } } }
+private fun MainActivity.sendReadings(l: List<Reading>) { val key = store.device; val who = store.key; l.forEach { x -> web({ ask("POST", "mine-reading", key, JSONObject().put("cm", x.ruler - Rule.SOIL).put("at", x.at)) }) { r -> if (r.ok && store.key == who) store.sentAt = store.sentAt + x.at } } }
 /** The tap on "Download". */
-internal fun MainActivity.download(done: (Boolean) -> Unit) { val key = store.device; web({ ask("POST", "mine-got", key, JSONObject()) }) { r -> online = r.code != 0; if (r.ok) { val l = r.o.getJSONArray("steps"); store.steps = (0 until l.length()).joinToString(",") { l.getString(it) }; store.step = 0 }; done(r.ok) } }
+internal fun MainActivity.download(done: (Boolean) -> Unit) { val key = store.device; val who = store.key; web({ ask("POST", "mine-got", key, JSONObject()) }) { r -> if (store.key != who) return@web; online = r.code != 0; if (r.ok) { val l = r.o.getJSONArray("steps"); store.steps = (0 until l.length()).joinToString(",") { l.getString(it) }; store.step = 0 }; done(r.ok) } }
 
 /* ---------- Padia Horizon ---------- */
 internal fun MainActivity.syncTeam() { if (talking || demos.none { it.mail == store.me && it.role != "customer" }) return; talking = true; val s = store; val me = s.me; val t = s.token
