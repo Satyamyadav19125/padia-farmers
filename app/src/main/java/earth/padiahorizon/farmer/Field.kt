@@ -37,29 +37,35 @@ internal fun LinearLayout.pipeFigure(show: String) { val m = context as MainActi
 
 /* ---------- the map with the finished field, the pipe and the farmer ---------- */
 private var askedPlace = false   // the phone asks for the location by itself only once
-/** PIN: the pipe is marked. FIND: only shown. WHERE: the place of a reading is saved. */
+/** PIN: the pipe is marked. FIND: only shown. WHERE: the place of a reading is filled in by itself, the farmer does not choose it. */
 internal fun MainActivity.pipeMap(p: LinearLayout, q: P, v: String) { val a = get(); val field = spots(a("map")); val home = spots(a("spot")).firstOrNull(); val had = spots(if (q.kind == K.PIN) v else a("pipe")).firstOrNull()
     if (q.kind == K.FIND && a("farm_id") != "") p.box(pale) { words(w("Farm ID", "खेत आईडी"), 14f); words(a("farm_id"), 17f, true); if (a("village") != "") words(w("Village", "गाँव") + ": " + a("village"), 15f) }
     if (field.size < 3) p.box(GOLD) { words(w("Your field is not marked on the map yet.", "आपका खेत अभी नक्शे पर नहीं बना है।")) }
     val m = MapView(this, field.toMutableList(), had ?: home); m.frozen = true; m.closed = true; m.pipe = had; if (q.kind == K.WHERE) m.me = spots(v).firstOrNull()
-    val far = TextView(this); val tools = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }; var waiting = false
+    val far = TextView(this); val tools = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }; var waiting = false; var best = Float.MAX_VALUE; var failed = false
     fun alive() = m.isAttachedToWindow && at == Screen.PQ
     fun way() { val here = near(3000f); val pipe = m.pipe; val t = if (q.kind == K.PIN) (if (get()(q.id) != "") w("The place of the pipe is marked.", "पाइप की जगह लग गई है।") else "") else if (here != null && pipe != null) say("You are {0} m away from the pipe.", "आप पाइप से {0} मीटर दूर हैं।", Math.round(metres(pipe, here.latitude to here.longitude))) else ""; far.style(t, 16f, true, good); far.visibility = if (t.isEmpty()) View.GONE else View.VISIBLE }
     lateinit var take: () -> Unit
     fun show() { way(); tools.removeAllViews(); if (q.kind == K.FIND) return
-        if (waiting) return tools.box(GOLD) { words(w("Finding your place…", "आपकी जगह ढूँढ रहे हैं…"), 18f, true); words(w("Stand under the open sky.", "खुले आसमान के नीचे खड़े रहिए।")) }
-        val t = if (q.kind == K.PIN) w("The pipe is here, where I stand", "पाइप यहीं है, जहाँ मैं खड़ा हूँ") else w("Save the place of this reading", "इस नाप की जगह जमा कीजिए"); if (get()(q.id) == "") dark(tools, t, "pin") { take() } else line(tools, t, "pin") { take() } }
+        val v1 = get()(q.id); if (q.kind == K.WHERE && v1 != "") return tools.box(mint) { words(w("Your place is saved.", "आपकी जगह जमा हो गई।"), 18f, true); words(v1.replace(" ", ", ")); get()("r_acc").let { if (it != "") words(say("Accurate to {0} m", "{0} मीटर तक सही", it), 15f) } }
+        if (q.kind == K.WHERE && failed) return line(tools, w("Use my location", "मेरी जगह भरिए"), "loop") { take() }
+        if (waiting || q.kind == K.WHERE) return tools.box(GOLD) { words(w("Finding your place…", "आपकी जगह ढूँढ रहे हैं…"), 18f, true); words(w("Stand under the open sky.", "खुले आसमान के नीचे खड़े रहिए।")) }
+        val t = w("The pipe is here, where I stand", "पाइप यहीं है, जहाँ मैं खड़ा हूँ"); if (v1 == "") dark(tools, t, "pin") { take() } else line(tools, t, "pin") { take() } }
     fun keep(s: Pair<Double, Double>) { put(q.id, String.format(Locale.ENGLISH, "%.6f %.6f", s.first, s.second)); if (q.kind == K.PIN) m.pipe = s else m.me = s; show() }
     fun end(l: android.location.Location?) { if (!waiting) return; waiting = false; if (l != null) { m.goTo(l.latitude to l.longitude); keep(l.latitude to l.longitude) } else { show(); brief(w("Your place was not found. Fill in the answers below.", "आपकी जगह नहीं मिली। नीचे के जवाब खुद भरिए।").split(Regex("[.।۔]"))[0] + ".") } }
-    fun watch() { placeChanged = { if (alive()) { if (!(q.kind == K.WHERE && get()(q.id) != "")) near(3000f)?.let { m.me = it.latitude to it.longitude }; way(); if (waiting) near(20f)?.takeIf { fresh(it) }?.let { end(it) } } } }
+    /** The place of a reading: the first one that the phone finds, and each more exact one after it. */
+    fun mine() { val l = place?.takeIf { fresh(it) } ?: return; m.me = l.latitude to l.longitude; if (l.accuracy < best - 1) { if (best == Float.MAX_VALUE) m.goTo(m.me!!); best = l.accuracy; failed = false; put("r_acc", "${Math.round(best)}"); keep(m.me!!) } }
+    fun watch() { placeChanged = { if (alive()) { if (q.kind == K.WHERE) mine() else near(3000f)?.let { m.me = it.latitude to it.longitude }; way(); if (waiting) near(20f)?.takeIf { fresh(it) }?.let { end(it) } } } }
     /** A good place at once; after 6 seconds a place that is good enough. */
-    take = { if (!waiting) located { waiting = true; show(); watch(); val now = near(20f)?.takeIf { fresh(it) }; if (now != null) end(now) else { m.postDelayed({ if (alive()) near(100f)?.let { end(it) } }, 6_000); m.postDelayed({ if (alive()) end(near(if (store.demo > 0) 100_000f else 200f)) }, 25_000) } } }
-    if (q.kind == K.PIN) m.pinned = { keep(it) } else if (q.kind == K.WHERE && store.demo > 0) m.pinned = { stopGps(); placeChanged = null; waiting = false; keep(it) }   // a demo can be filled in at the desk
-    p.addView(FrameLayout(this).apply { background = shape(pale, 16); clipToOutline = true; addView(m, FrameLayout.LayoutParams(FULL, FULL)); addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; fun b(t: String, by: Double, name: String) = addView(button(t, false).apply { textSize = 26f; minHeight = dp(46); setPadding(0, 0, 0, 0); contentDescription = name; setOnClickListener { m.closer(by) } }, LinearLayout.LayoutParams(dp(46), dp(46)).apply { topMargin = dp(6) })
-        b("+", 1.0, w("Closer", "पास से")); b("−", -1.0, w("Farther", "दूर से")) }, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or Gravity.END).apply { marginEnd = dp(8) }) }, LinearLayout.LayoutParams(FULL, dp(300)).apply { topMargin = dp(8) })
+    take = { if (q.kind == K.WHERE) { failed = false; show(); m.postDelayed({ if (alive() && best == Float.MAX_VALUE) { failed = true; show() } }, 45_000); located { watch(); mine() } } else if (!waiting) located { waiting = true; show(); watch(); val now = near(20f)?.takeIf { fresh(it) }; if (now != null) end(now) else { m.postDelayed({ if (alive()) near(100f)?.let { end(it) } }, 6_000); m.postDelayed({ if (alive()) end(near(if (store.demo > 0) 100_000f else 200f)) }, 25_000) } } }
+    if (q.kind == K.PIN) m.pinned = { keep(it) }
+    mapBox(p, m, 300)
     p.addView(LinearLayout(this).apply { listOf(0xff5fae6d.toInt() to w("Your field", "आपका खेत"), 0xffe2571c.toInt() to w("Your pipe", "आपका पाइप"), 0xff2f7de1.toInt() to w("Your place", "आपकी जगह")).forEach { (c, t) -> addView(LinearLayout(context).apply { gravity = Gravity.CENTER_VERTICAL; addView(View(context).apply { background = shape(c, 7) }, LinearLayout.LayoutParams(dp(14), dp(14)).apply { marginEnd = dp(5) }); addView(TextView(context).apply { style(t, 13f) }) }, LinearLayout.LayoutParams(0, WRAP, 1f)) } }, wide(6))
     p.addView(far, wide(4)); p.addView(tools, wide(0)); show()
-    m.post { if (alive() && !waiting) { if (has(android.Manifest.permission.ACCESS_FINE_LOCATION)) { watch(); startGps() } else if (!askedPlace) { askedPlace = true; located { watch() } } } } }
+    m.post { if (alive() && q.kind == K.WHERE) take() else if (alive() && !waiting) { if (has(android.Manifest.permission.ACCESS_FINE_LOCATION)) { watch(); startGps() } else if (!askedPlace) { askedPlace = true; located { watch() } } } } }
+/** A map with the buttons for closer and farther. */
+internal fun MainActivity.mapBox(p: LinearLayout, m: MapView, high: Int) = p.addView(FrameLayout(this).apply { background = shape(pale, 16); clipToOutline = true; addView(m, FrameLayout.LayoutParams(FULL, FULL)); addView(LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; fun b(t: String, by: Double, name: String) = addView(button(t, false).apply { textSize = 26f; minHeight = dp(46); setPadding(0, 0, 0, 0); contentDescription = name; setOnClickListener { m.closer(by) } }, LinearLayout.LayoutParams(dp(46), dp(46)).apply { topMargin = dp(6) })
+    b("+", 1.0, w("Closer", "पास से")); b("−", -1.0, w("Farther", "दूर से")) }, FrameLayout.LayoutParams(WRAP, WRAP, Gravity.TOP or Gravity.END).apply { marginEnd = dp(8) }) }, LinearLayout.LayoutParams(FULL, dp(high)).apply { topMargin = dp(8) })
 private fun fresh(l: android.location.Location) = android.os.SystemClock.elapsedRealtimeNanos() - l.elapsedRealtimeNanos < 15_000_000_000
 
 /* ---------- the readings ---------- */
@@ -67,7 +73,7 @@ private fun fresh(l: android.location.Location) = android.os.SystemClock.elapsed
 internal class Taken(val at: String, val out: Double, val inner: Double, val level: Double, val photo: String, val note: String)
 /** The readings of this farmer, the newest first. */
 internal fun readings(json: String): List<Taken> = runCatching { JSONArray(json.ifEmpty { "[]" }).let { l -> (0 until l.length()).map { l.getJSONObject(it) } }.map { Taken(it.getString("at"), it.getDouble("out"), it.getDouble("in"), it.getDouble("level"), it.optString("photo"), it.optString("note")) } }.getOrDefault(emptyList())
-private val DRAFT = listOf("r_day", "r_start", "r_mud", "r_out", "r_in", "r_photo", "r_around", "r_note", "r_gps")
+private val DRAFT = listOf("r_day", "r_start", "r_mud", "r_out", "r_in", "r_photo", "r_around", "r_note", "r_gps", "r_acc")
 private fun day() = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH).format(Date())
 private fun utc() = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.ENGLISH).apply { timeZone = TimeZone.getTimeZone("UTC") }
 private fun MainActivity.clearReading() = DRAFT.forEach { put(it, null); put(it + "_ok", null) }
@@ -75,7 +81,7 @@ private fun MainActivity.deletePhoto(name: String) { if (name.isNotEmpty()) File
 /** A reading that was started on another day is not continued. */
 internal fun MainActivity.startReading() { val a = get(); if (a("r_day") != day()) { deletePhoto(a("r_photo")); deletePhoto(a("r_around")); clearReading(); put("r_day", day()); put("r_start", utc().format(Date())) } }
 internal fun MainActivity.keepReading() { val a = get(); val out = a("r_out").toDouble(); val inner = a("r_in").toDouble(); val level = waterLevel(out, inner)
-    val one = JSONObject().put("at", utc().format(Date())).put("start", a("r_start")).put("farm", a("farm_id")).put("out", out).put("in", inner).put("level", level).put("photo", a("r_photo")).put("around", a("r_around")).put("gps", a("r_gps")).put("note", a("r_note")).put("pipe", a("pipe"))
+    val one = JSONObject().put("at", utc().format(Date())).put("start", a("r_start")).put("farm", a("farm_id")).put("out", out).put("in", inner).put("level", level).put("photo", a("r_photo")).put("around", a("r_around")).put("gps", a("r_gps")).put("acc", a("r_acc").toIntOrNull() ?: JSONObject.NULL).put("note", a("r_note")).put("pipe", a("pipe"))
     val old = runCatching { JSONArray(a("readings").ifEmpty { "[]" }) }.getOrDefault(JSONArray()); val all = JSONArray().put(one); for (i in 0 until old.length()) all.put(old.get(i)); put("readings", all.toString()); clearReading(); openGroup("measure")
     sheet { b -> b.space(6); b.head(w("Your reading is saved.", "आपकी नाप जमा हो गई।")); b.box(if (dry(level, inner)) GOLD else mint) { words(levelText(level, inner), 18f, true); words(advice(level, inner)) }; b.second(w("Listen", "सुनिए")) { speak(levelText(level, inner) + " " + advice(level, inner), true, null) }; glow(b, w("OK", "ठीक है"), "tick") { closeHelp() } } }
 /** The measurement: first the pipe is fixed, then readings can be taken again and again. */

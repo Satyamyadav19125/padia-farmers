@@ -1,6 +1,6 @@
 /* All questions and rules of Padia Farmers, in order, as data. The same as Project.kt of the Android app: a change there has to be made here too.
    An answer that is not given is "". a(id) reads an answer.
-   PIN: the place of the pipe on the map. FIND: the way to the pipe. WHERE: the place of a reading. */
+   PIN: the place of the pipe on the map. FIND: the way to the pipe. WHERE: the place of a reading, filled in by itself. TOLD: what was already answered in another part. */
 import { w, say } from "./lang.js";
 
 const O = (id, en) => ({ id, en, get text() { return w(en); } });
@@ -170,18 +170,31 @@ const farmKyc = a => [
 const GREW = "{0}: which crops did you grow?", HOW = "Choose the crop, then its acres and its variety. You can add more than one crop.", GOT = "What was the yield of {0} from one acre?", USED = "Which fertilisers did you use?";
 const fiveYearCrops = a => fiveYears(a).map(s => [crops("crops_" + s.id, s, GREW, HOW)]);
 /** Every season of the last year is asked by itself. Nothing is taken over from the five years. */
-const lastYearCrops = a => lastYear(a).flatMap(s => { const key = "last_" + s.id; return [[crops(key, s, GREW, HOW)], ...grown(a, key).flatMap(c => { const id = `${key}_${c}`, land = `${key}_a_${c}`, past = true;
+const lastYearCrops = a => lastYear(a).flatMap(s => lastSeason(a, s));
+const lastSeason = (a, s) => { const key = "last_" + s.id; return [[crops(key, s, GREW, HOW)], ...grown(a, key).flatMap(c => { const id = `${key}_${c}`, land = `${key}_a_${c}`, past = true;
   return [[head(a, key, c, s), date(id + "_sown", s, c, "When did you sow?", { past }), ...(RICE.has(c) ? [date(id + "_planted", s, c, "When did you transplant?", { after: [id + "_sown"], past })] : []), date(id + "_cut", s, c, "When did you harvest?", { after: [id + "_planted", id + "_sown"], past }), yieldOf(id + "_yield", c, cropName(a, key, c), land, GOT)],
-    [head(a, key, c, s), feed(id + "_food", c, land, USED)]]; })]; });
+    [head(a, key, c, s), feed(id + "_food", c, land, USED)]]; })]; };
 /** The season has not started yet, so no answer is compulsory. */
-const comingYearCrops = a => comingYear(a).flatMap(s => { const key = "crops_" + s.id; return [[crops(key, s, "{0}: which crops will you grow?", "Fill in only what you know today. You can leave everything empty.", false)], ...grown(a, key).flatMap(c => { const id = `plan_${s.id}_${c}`, land = `${key}_a_${c}`, rice = RICE.has(c), must = false;
+const comingYearCrops = a => comingYear(a).flatMap(s => planSeason(a, s));
+const planSeason = (a, s) => { const key = "crops_" + s.id; return [[crops(key, s, "{0}: which crops will you grow?", "Fill in only what you know today. You can leave everything empty.", false)], ...grown(a, key).flatMap(c => { const id = `plan_${s.id}_${c}`, land = `${key}_a_${c}`, rice = RICE.has(c), must = false;
   return [[head(a, key, c, s), date(id + "_planted", s, c, rice ? "When will you transplant?" : "When will you sow?", { must }), feed(id + "_food", c, land, "Which fertilisers will you use?", false)],
-    [head(a, key, c, s), ...(rice ? [date(id + "_flower", s, c, "When will it flower?", { after: [id + "_planted"], must })] : []), date(id + "_cut", s, c, "When will you harvest?", { after: [id + "_flower", id + "_planted"], must }), yieldOf(id + "_yield", c, cropName(a, key, c), land, "What yield of {0} do you expect from one acre?", false)]]; })]; });
-/** The paddy season of the project year. The farmer fills it in when the harvest is over; the plan is already there and can be changed. */
-const endOfSeason = a => { const s = When(year(a), "k"), key = "end_" + s.id; return [[crops(key, s, GREW, "Fill this in after the harvest. What you planned is already here. Change it if it was different.")], ...grown(a, key).flatMap(c => { const id = `${key}_${c}`, land = `${key}_a_${c}`, done = true;
-  return [[head(a, key, c, s), date(id + "_sown", s, c, "When did you sow?", { done }), ...(RICE.has(c) ? [date(id + "_planted", s, c, "When did you transplant?", { after: [id + "_sown"], done }), date(id + "_flower", s, c, "When did it flower?", { after: [id + "_planted"], done })] : []), date(id + "_cut", s, c, "When did you harvest?", { after: [id + "_flower", id + "_sown"], done })],
-    [head(a, key, c, s), feed(id + "_food", c, land, USED)],
-    [head(a, key, c, s), yieldOf(id + "_yield", c, cropName(a, key, c), land, GOT)]]; })]; };
+    [head(a, key, c, s), ...(rice ? [date(id + "_flower", s, c, "When will it flower?", { after: [id + "_planted"], must })] : []), date(id + "_cut", s, c, "When will you harvest?", { after: [id + "_flower", id + "_planted"], must }), yieldOf(id + "_yield", c, cropName(a, key, c), land, "What yield of {0} do you expect from one acre?", false)]]; })]; };
+/** The survey at the end of the season is about the paddy season of this year, never about one that comes later. */
+export const endSeason = a => When(Math.min(year(a), new Date().getFullYear()), "k");
+/** Nothing is asked twice: what the baseline survey already has is only shown. A plan counts when the farmer says that the season went like it. */
+const endOfSeason = a => { const s = endSeason(a), key = "end_" + s.id, was = "last_" + s.id, plan = "crops_" + s.id, done = true, told = (l, x = {}) => P("", "TOLD", "You have already told us this", { list: l.flat(), ...x }), grew = "When did it flower?";
+  if (s.y < year(a) && a(was) !== "") { const more = grown(a, was).filter(c => RICE.has(c)).map(c => [head(a, was, c, s), date(`${key}_${c}_flower`, s, c, grew, { after: [`${was}_${c}_planted`, `${was}_${c}_sown`], done })]);
+    return [[told(lastSeason(a, s), more.length ? {} : { hint: "There is nothing more to ask for this season." })], ...more]; }
+  const planned = s.y === year(a) && grown(a, plan).length > 0, same = a(key + "_same");
+  const first = [told(planSeason(a, s)), P(key + "_same", "YES", "Did the season go as you planned?", { hint: "If you tap Yes, we do not ask these things again." })];
+  if (planned && !same) return [first];
+  if (planned && same === "yes") return [first, ...grown(a, plan).flatMap(c => { const p = `plan_${s.id}_${c}`, id = `${key}_${c}`, land = `${plan}_a_${c}`, rice = RICE.has(c), gap = (k, q) => a(p + "_" + k) === "" ? [q] : [], had = k => [`${id}_${k}`, `${p}_${k}`];
+    return [[...(rice ? [date(id + "_sown", s, c, "When did you sow?", { done }), ...gap("planted", date(id + "_planted", s, c, "When did you transplant?", { after: [id + "_sown"], done })), ...gap("flower", date(id + "_flower", s, c, grew, { after: had("planted"), done }))] : gap("planted", date(id + "_planted", s, c, "When did you sow?", { done }))), ...gap("cut", date(id + "_cut", s, c, "When did you harvest?", { after: [...had("flower"), ...had("planted"), id + "_sown"], done }))],
+      gap("food", feed(id + "_food", c, land, USED)), gap("yield", yieldOf(id + "_yield", c, cropName(a, plan, c), land, GOT))].filter(l => l.length).map(l => [head(a, plan, c, s), ...l]); })];
+  return [...(planned ? [first] : []), [crops(key, s, GREW, HOW)], ...grown(a, key).flatMap(c => { const id = `${key}_${c}`, land = `${key}_a_${c}`;
+    return [[head(a, key, c, s), date(id + "_sown", s, c, "When did you sow?", { done }), ...(RICE.has(c) ? [date(id + "_planted", s, c, "When did you transplant?", { after: [id + "_sown"], done }), date(id + "_flower", s, c, grew, { after: [id + "_planted"], done })] : []), date(id + "_cut", s, c, "When did you harvest?", { after: [id + "_flower", id + "_sown"], done })],
+      [head(a, key, c, s), feed(id + "_food", c, land, USED)],
+      [head(a, key, c, s), yieldOf(id + "_yield", c, cropName(a, key, c), land, GOT)]]; })]; };
 
 export const REGISTRATION = Sec("reg", "Registration", registration), PRE = Sec("pre", "Pre-enrollment", preEnrollment), PROJECT = Sec("project", "Project KYC", projectKyc), FARM = Sec("farm", "Farmer and Farm KYC", farmKyc);
 export const FIVE = Sec("five", "Crops of the last 5 years", fiveYearCrops), LAST = Sec("last", "Last year", lastYearCrops), COMING = Sec("coming", "Coming year", comingYearCrops), END = Sec("end", "End of season survey", endOfSeason);
@@ -202,7 +215,7 @@ const oneReading = () => [
   [P("r_in", "NUM", "How many cm of water are in the pipe?", { hint: "Put the scale into the pipe, down to the bottom. Read the number where the water ends. Write 0 if there is no water.", max: 4, wrong: (_, v) => num(v) > PIPE_CM ? w("The pipe is only 30 cm long.") : null })],
   [P("r_photo", "PHOTO", "Photo of the scale inside the pipe")],
   [P("r_around", "PHOTO", "Photo of the field around the pipe", { hint: "You can leave this empty.", must: false }), P("r_note", "TEXT", "Do you want to add something?", { hint: "You can leave this empty.", must: false, max: 200 })],
-  [P("r_gps", "WHERE", "Save the place of this reading", { hint: "Stay next to the pipe and press the button.", odd: (a, v) => { const p = spots(a("pipe"))[0], m = p ? metres(p, spots(v)[0]) : 0; return m > 50 ? say("You are {0} m away from the pipe.", Math.round(m)) + " " + sure() : null; } })]];
+  [P("r_gps", "WHERE", "The place of this reading", { hint: "Stay next to the pipe. The place is filled in by itself.", odd: (a, v) => { const p = spots(a("pipe"))[0], m = p ? metres(p, spots(v)[0]) : 0; return m > 50 ? say("You are {0} m away from the pipe.", Math.round(m)) + " " + sure() : null; } })]];
 export const PIPE = Sec("pipe", "How to fix the AWD pipe", pipeWork), READ = Sec("read", "Take a reading", oneReading);
 /** The readings of this farmer, the newest first: { at, start, farm, out, in, level, photo, around, gps, note, pipe }. */
 export function readings(a) { try { return JSON.parse(a("readings") || "[]"); } catch { return []; } }
@@ -214,7 +227,7 @@ export const advice = r => r.in === 0 || r.level <= -14 ? w("It is time to give 
 
 /* ---------- what is asked, what is missing, what is open ---------- */
 /** Something that is only shown, not asked. */
-export const told = q => ["HEAD", "KNOWN", "NOTE", "FIND"].includes(q.kind);
+export const told = q => ["HEAD", "KNOWN", "NOTE", "FIND", "TOLD"].includes(q.kind);
 export const asked = (p, a) => p.filter(q => q.need(a));
 export const pages = (s, a) => s.all(a).filter(p => asked(p, a).length);
 /** Why an answer cannot stay as it is, or null. */

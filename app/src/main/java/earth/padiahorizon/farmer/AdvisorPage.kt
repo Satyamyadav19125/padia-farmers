@@ -37,7 +37,9 @@ private fun MainActivity.fieldNow(): JSONObject { val a = store.a
     return JSONObject().put("mapped", map).put("place", (if (map) a["region"] else a["saidplace"]).orEmpty().replace("?", "")).put("acres", a[if (map) "area" else "saidacres"]?.toDoubleOrNull() ?: "").put("variety", a["avar"].orEmpty()).put("date", a["adate"].orEmpty()).put("hindi", hindi) }
 
 private class Phone(val m: MainActivity, val v: WebView) {
-    @JavascriptInterface fun call(id: Int, what: String, body: String) { val hear = what == "hear"; val on = what == "ask" && JSONObject(body).optString("mode") == "online"; (if (hear) earWork else if (on) web else think).execute {
+    /** A question about the farmer's own answers is answered here, on the phone. It never goes online. */
+    @JavascriptInterface fun call(id: Int, what: String, body: String) { if (what != "ask") think(id, what, body) else v.post { val own = runCatching { m.ownAnswer(body) }.onFailure { android.util.Log.e("Advisor", "own", it) }.getOrNull(); if (own != null) v.evaluateJavascript("answered($id,true,${JSONObject.quote(own)})", null) else think(id, what, body) } }
+    private fun think(id: Int, what: String, body: String) { val hear = what == "hear"; val on = what == "ask" && JSONObject(body).optString("mode") == "online"; (if (hear) earWork else if (on) web else think).execute {
         val r = runCatching { if (hear) JSONObject().put("text", Ears.words(m.applicationContext, body)).toString() else if (!on) Brain.call(m.applicationContext, what, body) else online(what, body) ?: JSONObject(Brain.call(m.applicationContext, what, body)).put("online", false).toString() }.onFailure { android.util.Log.e("Advisor", what, it) }
         v.post { v.evaluateJavascript("answered($id,${r.isSuccess},${JSONObject.quote(r.getOrDefault("{}"))})", null) } } }
     @JavascriptInterface fun field() = m.fieldNow().toString()

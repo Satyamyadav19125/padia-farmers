@@ -1,0 +1,47 @@
+# Words by which the Adviser knows that a farmer asks about the own answers. Used by the website (web/mine.js) and by the Android app (Mine.kt).
+# First the groups of words: a name, then the beginnings of words in all languages. "_" at the end: the word has to end there.
+ME	i_,i m_,my_,mine_,me_,mera_,meri_,mere_,mai_,maine_,mujhe_,mene_,maine_,hamara_,मेरा_,मेरी_,मेरे_,मैं_,मैंने_,मुझे_,मुझसे_,अपना_,अपनी_,ਮੇਰਾ_,ਮੇਰੀ_,ਮੇਰੇ_,ਮੈਂ_,ਮੈਨੂੰ_,আমার_,আমি_,আমাকে_,ମୋର_,ମୁଁ_,ମୋତେ_,నా_,నేను_,నాకు_,என்_,எனது_,என்னுடைய_,நான்_,எனக்கு_,माझा_,माझी_,माझे_,माझ्या_,मी_,मला_,મારું_,મારો_,મારી_,મારા_,મારે_,મેં_,હું_,મને_,ನನ್ನ_,ನಾನು_,ನನಗೆ_,എന്റെ_,ഞാൻ_,എനിക്ക്_,মোৰ_,মই_,মোক_,میرا_,میری_,میرے_,میں نے_,مجھے_
+LAND	acre,land_,area_,ekad,ekar,zameen,jameen,zamin,jamin,एकड़,ज़मीन,ਏਕੜ,ਜ਼ਮੀਨ,একর,জমি,ଏକର,ଜମି,ఎకర,భూమి,ஏக்கர்,நில,एकर,जमीन,એકર,જમીન,ಎಕರೆ,ಜಮೀನ,ಭೂಮಿ,ഏക്കർ,ഭൂമി,একৰ,মাটি,ایکڑ,زمین
+PROJECT	project,awd_,enrol,joined,registered,प्रोजेक्ट,परियोजना,ਪ੍ਰੋਜੈਕਟ,ਪ੍ਰਾਜੈਕਟ,প্রকল্প,প্রজেক্ট,প্ৰকল্প,ପ୍ରକଳ୍ପ,ପ୍ରୋଜେକ୍ଟ,ప్రాజెక్ట్,திட்ட,प्रकल्प,પ્રોજેક્ટ,ಯೋಜನೆ,ಪ್ರಾಜೆಕ್ಟ್,പദ്ധതി,പ്രോജക്ട്,پروجیکٹ,پراجیکٹ
+PADDY	paddy,rice_,dhan_,dhaan,धान,भात,ਝੋਨਾ,ਝੋਨੇ,ধান,ଧାନ,వరి,நெல்,ડાંગર,ಭತ್ತ,നെല്ല്,دھان
+MAP	map_,boundary,polygon,drawn,नक्शे,नक्शा,ਨਕਸ਼ੇ,মানচিত্র,ମାନଚିତ୍ର,మ్యాప్,வரைபட,नकाश,નકશ,ನಕ್ಷೆ,മാപ്പ,মানচিত্ৰ,نقشے
+NAME	name_,naam_,नाम_,ਨਾਮ_,ਨਾਂ_,নাম_,ନାମ_,ନାଁ_,పేరు,பெயர்,नाव_,નામ_,ಹೆಸರ,പേര,نام_
+PHONE	phone number,mobile,contact number,फ़ोन,मोबाइल,ਫ਼ੋਨ,ਮੋਬਾਈਲ,ফোন,মোবাইল,ଫୋନ,ମୋବାଇଲ,ఫోన్,మొబైల్,தொலைபேசி,மொபைல்,கைபேசி,ફોન,મોબાઇલ,ಫೋನ್,ಮೊಬೈಲ್,ഫോൺ,മൊബൈൽ,فون,موبائل
+FARMID	farm id,khet id,खेत आईडी,खेत की आईडी,फ़ार्म आईडी,फार्म आईडी,ਖੇਤ ਆਈਡੀ,ਫਾਰਮ ਆਈਡੀ,খামার আইডি,ফার্ম আইডি,ଫାର୍ମ ଆଇଡି,ఫార్మ్ ఐడి,பண்ணை ஐடி,शेत आयडी,फार्म आयडी,ખેતર આઈડી,ફાર્મ આઈડી,ಫಾರ್ಮ್ ಐಡಿ,ഫാം ഐഡി,فارم آئی ڈی,کھیت آئی ڈی
+PLACE	village,district,address,block_,where do i live,gaon_,gaanv,zila,गाँव,गांव,ज़िला,जिला,पता_,ਪਿੰਡ,ਜ਼ਿਲ੍ਹਾ,ਪਤਾ_,গ্রাম,জেলা,ঠিকানা,ଗାଁ,ଗ୍ରାମ,ଜିଲ୍ଲା,ଠିକଣା,గ్రామ,ఊరు,జిల్లా,కిరునామా,కిరామ,கிராம,மாவட்ட,முகவரி,गाव_,जिल्हा,पत्ता,ગામ,જિલ્લ,સરનામ,ಗ್ರಾಮ,ಹಳ್ಳಿ,ಜಿಲ್ಲೆ,ವಿಳಾಸ,ഗ്രാമ,ജില്ല,വിലാസ,গাঁও,জিলা,گاؤں,ضلع
+BANK	bank,ifsc,khata_,बैंक,खाता_,खाते_,ਬੈਂਕ,ਖਾਤਾ,ব্যাংক,ব্যাঙ্ক,বেংক,ବ୍ୟାଙ୍କ,బ్యాంక్,வங்கி,बँक,બેંક,ಬ್ಯಾಂಕ್,ബാങ്ക്,بینک
+AGE	age_,how old,gender,umar,umra,उम्र,आयु_,ਉਮਰ,বয়স,ବୟସ,వయస్సు,వయసు,வயது,वय_,ઉંમર,ವಯಸ್ಸು,പ്രായ,عمر
+CARD	id card,aadhaar,aadhar,voter,identity,पहचान पत्र,आधार,आईडी कार्ड,ਆਧਾਰ,ਪਛਾਣ ਪੱਤਰ,আধার,আধাৰ,পরিচয়পত্র,ଆଧାର,ପରିଚୟ ପତ୍ର,ఆధార్,గుర్తింపు కార్డు,ஆதார்,அடையாள அட்டை,ओळखपत्र,આધાર,ઓળખપત્ર,ಆಧಾರ್,ಗುರುತಿನ ಚೀಟಿ,ആധാർ,തിരിച്ചറിയൽ,آدھار,شناختی
+PAST	last year,kitni hui,kitni thi,what was my,कितनी हुई,कितनी थी,कितना हुआ,last season,did i,i did,i used,i gave,have i,i grew,i got,i have,previous,earlier,pichle,pichhle,पिछले,पिछली,डाली थी,दी थी,हुई थी,लगाई थी,उगाई,ਪਿਛਲੇ,ਪਿਛਲੀ,গত_,ଗତ_,గత_,కిందటి,கடந்த,போன வருட,मागील,गेल्या,ગયા વર્ષ,ગત_,ಕಳೆದ,കഴിഞ്ഞ,যোৱা,پچھلے
+CROP	crop,variet,grow,grew,fasal,faslein,kism,फ़सल,किस्म,पीक_,पिके,वाण,ਫ਼ਸਲ,ਕਿਸਮ,ফসল,জাত_,শস্য,ଫସଲ,କିସମ,పంట,రకం,பயிர்,இரக,ரக_,પાક_,જાત_,ಬೆಳೆ,ತಳಿ,വിള_,വിളകൾ,ഇന,শস্য,فصل,قسم
+YIELD	yield,harvest,production,paidavar,paidawar,upaj,पैदावार,उपज,उत्पादन,ਝਾੜ,ਪੈਦਾਵਾਰ,ফলন,উৎপাদন,ଅମଳ,ଉତ୍ପାଦନ,దిగుబడి,மகசூல்,விளைச்சல்,ઉપજ,ઉત્પાદન,ಇಳುವರಿ,വിളവ്,উৎপাদন,پیداوار
+FOOD	fertili,urea,dap_,khad_,khaad,खाद_,खाद ,उर्वरक,यूरिया,खत_,ਖਾਦ,ਯੂਰੀਆ,সার_,ইউরিয়া,ସାର_,ଖତ_,ୟୁରିଆ,ఎరువు,యూరియా,உர,யூரியா,ખાતર,યુરિયા,ಗೊಬ್ಬರ,ಯೂರಿಯಾ,വള_,വളം,യൂറിയ,ইউৰিয়া,کھاد,یوریا
+READING	reading,water level,measured,measurement,pipe_,naap_,रीडिंग,नाप_,पानी का स्तर,पाइप,ਨਾਪ,ਰੀਡਿੰਗ,ਪਾਈਪ,মাপ_,রিডিং,পাইপ,ମାପ_,ରିଡିଂ,ପାଇପ,కొలత,రీడింగ్,పైపు,அளவீடு,அளவு_,குழாய்,मोजमाप,रीडिंग,માપ_,રીડિંગ,પાઇપ,ಅಳತೆ,ರೀಡಿಂಗ್,ಪೈಪ್,അളവ്,റീഡിങ്,പൈപ്പ്,জোখ,ৰিডিং,ناپ,ریڈنگ,پائپ
+LAST	last_,latest,recent,my reading,my measurement,how many,kitni,आखिरी,पिछली,कितनी,ਆਖਰੀ,ਪਿਛਲੀ,শেষ,ଶେଷ,చివరి,கடைசி,शेवट,છેલ્લ,ಕೊನೆಯ,അവസാന,শেষ,آخری
+WATER	pump,canal,irrigat,where does my water,water come,water source,सिंचाई,पंप,नहर,पानी कहाँ से,ਸਿੰਚਾਈ,ਨਹਿਰ,সেচ,জলসেচ,ଜଳସେଚନ,సాగునీ,பாசன,सिंचन,સિંચાઈ,ನೀರಾವರಿ,ജലസേചന,জলসিঞ্চন,آبپاشی
+STEP	next step,which step,steps,status,progress,left to,remaining,complete,agla kadam,अगला कदम,कौन सा चरण,चरण_,कितना पूरा,क्या बाकी,बाकी है,ਅਗਲਾ ਕਦਮ,ਬਾਕੀ,পরের ধাপ,বাকি,ପରବର୍ତ୍ତୀ,ବାକି,తదుపరి,మిగిలి,அடுத்த படி,மீதமுள்ள,पुढील पायरी,पुढची पायरी,बाकी,આગળનું પગલું,બાકી,ಮುಂದಿನ ಹಂತ,ಉಳಿದ,അടുത്ത ഘട്ടം,ബാക്കി,পৰৱৰ্তী,বাকী,اگلا قدم,باقی
+ABOUT	about me,who am i,my detail,my info,my answer,my data,my profile,my form,know about me,mere bare,mere baare,meri jankari,meri jaankari,मेरे बारे,मेरी जानकारी,मेरे जवाब,मैं कौन,मेरा विवरण,ਮੇਰੇ ਬਾਰੇ,ਮੇਰੀ ਜਾਣਕਾਰੀ,ਮੇਰੇ ਜਵਾਬ,আমার সম্পর্কে,আমার তথ্য,আমার উত্তর,ମୋ ବିଷୟରେ,ମୋର ସୂଚନା,ମୋର ଉତ୍ତର,నా గురించి,నా వివరాలు,నా సమాధాన,என்னைப் பற்றி,என் விவர,என் பதில்,माझ्याबद्दल,माझ्याविषयी,माझी माहिती,माझी उत्तरे,મારા વિશે,મારી માહિતી,મારા જવાબ,ನನ್ನ ಬಗ್ಗೆ,ನನ್ನ ಮಾಹಿತಿ,ನನ್ನ ಉತ್ತರ,എന്നെക്കുറിച്ച്,എന്റെ വിവര,എന്റെ ഉത്തര,মোৰ বিষয়ে,মোৰ তথ্য,মোৰ উত্তৰ,میرے بارے,میری معلومات,میرے جواب
+SHOULD	should,will_,होगी_,होगा_,how to,kaise,kab_,when to,when should,when do,can i,must i,do i need,चाहिए,कैसे,कब_,ਕਿਵੇਂ,ਚਾਹੀਦ,ਕਦੋਂ,উচিত,কিভাবে,কীভাবে,কখন,ଉଚିତ,କିପରି,କେବେ,చేయాలి,వేయాలి,ఎలా,ఎప్పుడు,வேண்டும்,எப்படி,எப்போது,पाहिजे,द्यावे,द्यावा,द्यायचे,कसे,कधी,જોઈએ,કેવી રીતે,ક્યારે,ಬೇಕು,ಹೇಗೆ,ಯಾವಾಗ,വേണം,എങ്ങനെ,എപ്പോൾ,লাগে,কেনেকৈ,কেতিয়া,چاہیے,کیسے,کب_
+ASK	how_,what_,which_,when_,who_,where_,tell,show,kitn,kya_,kaun,konsi,batao,bataiye,कितन,क्या_,कौन,कहाँ,बता,कब_,ਕਿੰਨ,ਕੀ_,ਕਿਹੜ,ਕੌਣ,ਦੱਸ,কত_,কী_,কি_,কোন,বলো,বলুন,କେତେ,କଣ_,କ ଣ_,କେଉଁ,କୁହ,ఎంత,ఎన్ని,ఏమి,ఏ_,ఏది,చెప్ప,என்ன,எத்தனை,எவ்வளவு,எந்த,சொல்,किती,काय_,कोणत,सांग,કેટલ,શું_,કઈ_,કયા_,કયો_,કહો,ಎಷ್ಟು,ಏನು,ಯಾವ,ಹೇಳಿ,എത്ര,എന്ത്,ഏത്,പറയ,কিমান,কওক,کتن,کیا_,کون,بتا
+TROUBLE	yellow,brown,spot,insect,worm,disease,pest,dying,dead_,dry_,drying,problem,wrong_,rot_,rotting,weed,pila_,pili_,peela,peeli,kida_,keeda,keede,dhabb,rog_,sukh,पील,भूर,धब्ब,कीड़,कीड,कीट,रोग,बीमार,सूख,खराब,समस्या,खरपतवार,ਪੀਲ,ਧੱਬ,ਕੀੜ,ਰੋਗ,ਬਿਮਾਰ,ਸੁੱਕ,হলুদ,দাগ,পোকা,রোগ,শুকি,ହଳଦିଆ,ଦାଗ,ପୋକ,ରୋଗ,ଶୁଖ,పసుపు,మచ్చ,పురుగు,తెగులు,ఎండి,மஞ்சள்,புள்ளி,பூச்சி,நோய்,காய்ந்த,पिवळ,डाग,પીળ,ડાઘ,જીવાત,રોગ,સુકા,ಹಳದಿ,ಚುಕ್ಕೆ,ಹುಳ,ರೋಗ,ಒಣ,മഞ്ഞ,പുള്ളി,കീട,പുഴു,രോഗ,ഉണങ്ങ,হালধীয়া,পোক,ৰোগ,پیل,دھبے,کیڑ,بیمار,سوکھ
+# Then what is asked: what is shown, and the groups that must all be there. The first line that fits counts. "!" before a group: it must not be there.
+=about	ABOUT
+=farm_id	FARMID
+=project_land	LAND PROJECT ME !SHOULD
+=map	LAND MAP ME !SHOULD
+=yield	YIELD PAST ASK !SHOULD !TROUBLE
+=food	FOOD PAST ASK !SHOULD !TROUBLE
+=acres	LAND PADDY ME !SHOULD !FOOD !TROUBLE
+=bank	BANK ME !SHOULD
+=phone	PHONE ME !SHOULD
+=card	CARD ME !SHOULD
+=place	PLACE ME !SHOULD
+=name	NAME ME !SHOULD
+=age	AGE ME !SHOULD
+=reading	READING LAST ME !SHOULD !TROUBLE
+=reading	READING PAST ASK !SHOULD !TROUBLE
+=water	WATER ME ASK !SHOULD !TROUBLE
+=crops	CROP PAST ASK !SHOULD !TROUBLE
+=crops	CROP ME ASK !SHOULD !FOOD !TROUBLE
+=land	LAND ME ASK !SHOULD !FOOD !TROUBLE
+=step	STEP

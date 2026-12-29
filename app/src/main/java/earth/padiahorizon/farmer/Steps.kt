@@ -32,6 +32,7 @@ private fun MainActivity.done(x: Part, a: A) = if (x.id == "awd") a("awd_seen") 
 /** The pipe is fixed before the harvest, so it comes before the survey at the end of the season. */
 private fun MainActivity.nextPart(): Part? { val a = get(); return parts().sortedBy { it.id == "end" }.firstOrNull { isOpen(it.id, a) && !done(it, a) } }
 internal fun MainActivity.nextStep() = nextPart()?.name
+internal fun MainActivity.stepsDone() = get().let { a -> parts().filter { isOpen(it.id, a) && done(it, a) }.map { it.name } }
 /** Demo only: the project enrollment was opened without the pre-enrollment. */
 private fun early(a: A) = BuildConfig.DEMO && !full(PRE, a) && a("open_reg") != ""
 /** What the home page says under "Project enrollment". */

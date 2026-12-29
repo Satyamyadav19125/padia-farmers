@@ -1,12 +1,13 @@
 /* Padia Farmers as a website. On a phone it looks like the Android app; on a computer the eight steps stand on the left and the questions beside them (style.css).
    The questions and rules are in project.js, the answers are kept in store.js. */
 import { LANGS, lang, speakIn, w, say, sentences } from "./lang.js";
-import { REGISTRATION, PRE, PROJECT, FARM, FIVE, LAST, COMING, END, PIPE, READ, BASELINE, PIPE_CM, readings, waterLevel, levelText, advice, metres, When, pages, asked, told, wrong, covered, missing, firstOpen, toggle, full, isOpen, ruledOut, farmId, note, spots, flat, acres, short, num, unitOf, varieties, food, foodKg, grown, fiveYears, comingYear, year, baseYear, dayOf } from "./project.js";
+import { REGISTRATION, PRE, PROJECT, FARM, FIVE, LAST, COMING, END, PIPE, READ, BASELINE, endSeason, readings, waterLevel, levelText, advice, metres, When, pages, asked, told, wrong, covered, missing, firstOpen, toggle, full, isOpen, ruledOut, farmId, note, spots, flat, acres, short, num, unitOf, varieties, food, foodKg, grown, fiveYears, comingYear, year, baseYear, dayOf } from "./project.js";
 import { nameIn, written, forHindiVoice } from "./names.js";
 import { around, blocksIn, spotAt } from "./places.js";
 import { FieldMap, warm } from "./map.js";
 import { store, photos } from "./store.js";
 import { topics, find as findAnswer, clean } from "./adviser.js";
+import { subjects, asksAbout, closest } from "./mine.js";
 
 const a = store.a, put = (id, v) => store.put(id, v), $ = s => document.querySelector(s), app = $("#app");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -96,13 +97,18 @@ function talk(problem, icon = "tick") { const all = problem || tip(), first = !h
   if (first) speak(all, show); }
 
 /* ---------- pages ---------- */
-let at = "HOME", group = "five", section = REGISTRATION, pageNo = 0, marks = {}, onNext = [], openYear = 0, map = null, guard = false;
+let at = "HOME", group = "five", section = REGISTRATION, pageNo = 0, marks = {}, onNext = [], openYear = 0, map = null, deep = history.state?.padia || 0, leaving = false, stepping = false;
+/** How many times "back" can be pressed until the home page comes. */
+const levels = () => ({ HOME: 0, WELCOME: 0, YEARS: 2, SEASONS: 3, REVIEW: 3, PQ: section === FIVE ? 4 : pageNo + 4, CAMERA: pageNo + 5 })[at] ?? 1;
+/** The browser gets one entry for each of these steps, always while the farmer taps: browsers skip entries that a page adds by itself, and then "back" would leave the website. */
+const fillHistory = () => { while (deep < levels() + 2) history.pushState({ padia: ++deep }, ""); };
 /** Opens a page. The back button of the phone and of the browser goes one page back. */
 function go(to) { if (to === "HOME" && update) return location.reload(); const moved = to !== at || to === "PQ"; at = to; closeSheet(); hush(); stopGps(); ear?.abort(); looking = false; walking = false; placeChanged = null; camera?.getTracks().forEach(t => t.stop()); camera = null; draw(); if (moved) scrollTo(0, 0);
-  if (!guard && to !== "HOME" && to !== "WELCOME") { history.pushState({ padia: 1 }, ""); guard = true; } }
-addEventListener("popstate", () => { guard = false; if (sheetOpen) { closeSheet(); if (at !== "HOME" && at !== "WELCOME") { history.pushState({ padia: 1 }, ""); guard = true; } } else if (at !== "HOME" && at !== "WELCOME") goBack(); });
+  if (to === "HOME" || to === "WELCOME") { if (deep > 0) { leaving = true; history.go(-deep); deep = 0; } } else if (!stepping) fillHistory(); }
+addEventListener("popstate", () => { const was = deep, home = () => at === "HOME" || at === "WELCOME"; deep = history.state?.padia || 0; if (leaving) { leaving = false; if (!home()) fillHistory(); return; } if (deep > was) return;
+  if (sheetOpen) closeSheet(); else if (!home()) { stepping = true; try { goBack(); } finally { stepping = false; } } if (!deep && !home()) fillHistory(); });
 function goBack() { if (at === "CAMERA") return go("PQ"); if (["TRAIN", "PROJ", "ADVISER", "DEMO"].includes(at)) return go("HOME"); marks = {};
-  if (at === "YEARS") { group = "five"; go("PROJ"); } else if (at === "SEASONS") go("YEARS"); else if (section === FIVE) go("SEASONS"); else if (at === "PQ" && pageNo > 0) { pageNo--; go("PQ"); } else if (at === "PQ" && full(section, a)) go("REVIEW"); else up(); }
+  if (at === "YEARS") openGroup("five"); else if (at === "SEASONS") go("YEARS"); else if (section === FIVE) go(openYear ? "SEASONS" : "YEARS"); else if (at === "PQ" && pageNo > 0) { pageNo--; go("PQ"); } else if (at === "PQ" && full(section, a)) go("REVIEW"); else { const g = groupOf(section); g ? openGroup(g) : go("HOME"); } }
 /** Draws the page again, at the same place and with the same field open. */
 function redraw() { const y = scrollY, k = document.activeElement?.dataset?.k, s = document.activeElement?.selectionStart; hush(); draw(); scrollTo(0, y); if (k) { const e = [...document.querySelectorAll("[data-k]")].find(e => e.dataset.k === k); e?.focus({ preventScroll: true }); if (s !== undefined && s !== null) e?.setSelectionRange?.(s, s); } }
 function draw() { map?.close(); map = null; onNext = []; document.documentElement.lang = lang; document.documentElement.dir = lang === "ur" ? "rtl" : "ltr"; document.body.className = "at-" + at.toLowerCase();
@@ -153,11 +159,12 @@ function seasonsPage() { const l = fiveYears(a).filter(s => s.y === openYear), n
 function openSeason(s) { marks = {}; section = FIVE; pageNo = pages(FIVE, a).findIndex(p => p[0].id === "crops_" + s.id); go("PQ"); }
 
 /* opening a section */
-function openSection(s) { section = s; marks = {}; if (s === READ) startReading(); if (s === FIVE) return go("YEARS"); if (full(s, a)) return go("REVIEW"); let fresh = false;
-  if (s === END) { const y = year(a) + "_k"; if (!a("end_" + y)) { fresh = true; put("end_" + y, grown(a, "crops_" + y).join(",")); put(`end_${y}_other`, a(`crops_${y}_other`)); for (const c of grown(a, "crops_" + y)) for (const k of ["a", "v"]) put(`end_${y}_${k}_${c}`, a(`crops_${y}_${k}_${c}`)); } }   // the plan is filled in and can be changed
-  pageNo = fresh ? 0 : firstOpen(s, a); go("PQ"); }
-/** Back to where the section was opened. When all parts of a mother section are complete, that is the home page. */
-const up = () => { const id = Object.keys(GROUPS).find(g => GROUPS[g].includes(section)); id && !GROUPS[id].every(s => full(s, a)) ? openGroup(id) : go("HOME"); };
+function openSection(s) { section = s; marks = {}; if (s === READ) startReading(); if (s === FIVE) return go("YEARS"); if (full(s, a)) return go("REVIEW"); pageNo = firstOpen(s, a); go("PQ"); }
+/** The season was different from the plan: the planned crops are filled in and can be changed. */
+function fromPlan() { const y = endSeason(a).id; if (a("end_" + y)) return; put("end_" + y, grown(a, "crops_" + y).join(",")); put(`end_${y}_other`, a(`crops_${y}_other`)); for (const c of grown(a, "crops_" + y)) for (const k of ["a", "v"]) put(`end_${y}_${k}_${c}`, a(`crops_${y}_${k}_${c}`)); }
+const groupOf = s => Object.keys(GROUPS).find(g => GROUPS[g].includes(s));
+/** After a part is submitted: the page with the next part. When all parts of a mother section are complete, that is the home page. */
+const up = () => { const id = groupOf(section); id && !GROUPS[id].every(s => full(s, a)) ? openGroup(id) : go("HOME"); };
 
 /* the answers in words */
 /** A name in the letters of the chosen language. The farmer can correct how the own name is written. */
@@ -169,8 +176,11 @@ function inWords(q) { const v = a(q.id), name = id => id === "other" && a(q.id +
     case "CROPS": return v.split(",").map(c => { const k = a(`${q.id}_v_${c}`), n = a(`${q.id}_a_${c}`); return name(c) + (k && k !== "dk" ? ` (${kindName(c, k)})` : "") + (n ? " " + say("{0} acres", n) : ""); }).join(", ");
     case "FOOD": return v === "none" ? name(v) : v.split(",").map(f => { const kg = foodKg(q.id, f, a); return name(f) + (kg === null ? "" : " " + say("{0} kg per acre", short(kg))); }).join(", ");
     case "PHOTO": case "PLACE": case "PIN": case "WHERE": return w("Saved"); case "SIGN": return w("Signed"); case "MAP": return say("{0} acres", short(acres(flat(spots(v))))); default: return ["name", "resp_name", "landowner_name"].includes(q.id) ? shownName(v, q.id) : q.id === "bank_account" ? "✕✕✕✕ " + v.slice(-4) : v; } }
-function reviewPage() { let last = ""; const rows = [], row = (k, v) => h("div", "row", words(k), words(v, "b")); if (section === REGISTRATION) rows.push(row(w("Mobile number"), a("phone")));
-  for (const p of pages(section, a)) for (const q of asked(p, a)) if (q.kind === "HEAD") { if (q.text !== last) { last = q.text; rows.push(head(q.text)); } } else if (!told(q)) rows.push(row(q.text, inWords(q)));
+const answerRow = (k, v) => h("div", "row", words(k), words(v, "b"));
+/** What was already answered in another part: only shown. */
+function toldRows(q) { let last = ""; return h("div", { class: "rows", "data-own": true }, q.list.map(x => x.kind === "HEAD" ? x.text !== last && head(last = x.text) : !told(x) && a(x.id) && answerRow(x.text, inWords(x)))); }
+function reviewPage() { let last = ""; const rows = [], row = answerRow; if (section === REGISTRATION) rows.push(row(w("Mobile number"), a("phone")));
+  for (const p of pages(section, a)) for (const q of asked(p, a)) if (q.kind === "HEAD") { if (q.text !== last) { last = q.text; rows.push(head(q.text)); } } else if (q.kind === "TOLD") rows.push(toldRows(q)); else if (!told(q)) rows.push(row(q.text, inWords(q)));
   return [bar(section.text), box("mint", head(w("Complete")), a("farm_id") && section !== REGISTRATION && section !== PRE && words(say("Farm ID: {0}", a("farm_id")), "b"), words(device(w("Your answers are saved on this phone.")))), h("div", "pair", glow(w("Go on"), "next", up), line(w("Change the answers"), "pen", () => { pageNo = 0; go("PQ"); })), h("div", { class: "rows", "data-own": true }, rows)]; }
 
 /* ---------- one page of questions ---------- */
@@ -189,8 +199,8 @@ const picture = (q, id) => ({ gender: "a_g_" + id, years: id === "none" ? "a_dun
 function question(q, quick) { const v = a(q.id), typed = ["TEXT", "PHONE", "NUM"].includes(q.kind), set = x => { put(q.id, x); redraw(); };
   if (typed) return [(q.id === "r_out" || q.id === "r_in") && pipeFigure(q.id), field(q.text, q.kind === "PHONE" ? "phone" : q.digits ? "digits" : q.kind === "NUM" ? "number" : "text", q.kind === "PHONE" ? 10 : q.max, v, x => put(q.id, x), { key: q.id, caps: q.id === "bank_ifsc" || q.id.endsWith("last4") ? "characters" : "words" }), q.hint && words(q.hint, "hint"),
     q.id === "name" && v && !written(v, lang) && field(w("Your name in this language. Correct it if it is wrong."), "text", 80, shownName(v), x => put("name_" + lang, x), { key: "name_" })];
-  const top = [h("h2", { class: ["LIST", "AMOUNT", "DATE", "FOOD"].includes(q.kind) ? "less" : "", text: q.text }), q.kind === "CROPS" && q.on && words(q.on.months, "months"), hinted(q) && words(q.hint)];
-  const body = { HEAD: () => 0, PIN: () => pipeMap(q, v), FIND: () => pipeMap(q, v), WHERE: () => pipeMap(q, v),
+  const top = [h("h2", { class: ["LIST", "AMOUNT", "DATE", "FOOD", "TOLD"].includes(q.kind) ? "less" : "", text: q.text }), q.kind === "CROPS" && q.on && words(q.on.months, "months"), hinted(q) && words(q.hint)];
+  const body = { HEAD: () => 0, TOLD: () => box("mint", toldRows(q)), PIN: () => pipeMap(q, v), FIND: () => pipeMap(q, v), WHERE: () => pipeMap(q, v),
     KNOWN: () => own(box("pale", [[w("Name"), shownName(a("name"))], [w("Mobile number"), a("phone")], [w("Village"), [...new Set([a("village"), a("block"), a("district")].filter(Boolean))].join(", ")], [w("Farm ID"), a("farm_id")]].map(([k, x]) => x && words(`${k}: ${x}`, "b")))),
     COUNT: () => { if (!v) put(q.id, "1"); const show = h("div", "fields"), fill = n => show.replaceChildren(...Array.from({ length: Math.min(9, Math.max(1, Math.ceil(n))) }, () => pic("a_farm"))); fill(num(v) || 1);
       const e = h("input", { type: "text", inputmode: "decimal", maxlength: 6, "aria-label": w("acres"), "data-k": q.id }); e.value = v || "1"; const change = () => { e.value = e.value.replace(",", ".").replace(/[^\d.]/g, ""); put(q.id, e.value); fill(num(e.value) || 1); }; e.oninput = change; const by = n => { e.value = String(Math.max(0, (num(e.value) || 0) + n)); change(); };
@@ -257,17 +267,24 @@ function stopGps() { if (watch !== null) navigator.geolocation.clearWatch(watch)
 function startGps(failed) { stopGps(); try { window.median?.android?.geoLocation?.promptLocationServices?.(); } catch {} if (!navigator.geolocation) return setTimeout(() => failed(false)); watch = navigator.geolocation.watchPosition(p => { here1 = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() }; placeChanged?.(); }, e => { if (e.code !== 3) failed(e.code === 1); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 40000 }); }
 function notAllowed(again) { sheet(box("gold", head(w("Location is not allowed")), words(w("The app needs it to save the place of your field."))), line(w("Allow location"), "loop", () => { closeSheet(); again(); })); }
 let search = 0;
-function find() { const mine = ++search, late = (ms, f) => setTimeout(() => { if (mine === search && looking) f(); }, ms), none = () => { stopGps(); looking = false; notFound = true; if (at === "PQ") redraw(); }; here1 = null; looking = true; notFound = false; redraw();
-  placeChanged = () => { const p = near(30); if (p) found(p); }; startGps(denied => { if (mine !== search || !looking) return; none(); if (denied) notAllowed(find); });
+function find() { const mine = ++search, late = (ms, f) => setTimeout(() => { if (mine === search && looking) f(); }, ms), none = () => { const p = near(Infinity); if (p) return found(p); stopGps(); looking = false; notFound = true; if (at === "PQ") redraw(); }; here1 = null; looking = true; notFound = false; redraw();
+  placeChanged = () => { const p = near(30); if (p) found(p); }; startGps(denied => { if (mine !== search || !looking) return; denied ? (stopGps(), looking = false, notFound = true, redraw(), notAllowed(find)) : none(); });
   late(4000, () => { const p = near(200); if (p) found(p); }); late(8000, () => { const p = near(3000); if (p) found(p); }); late(navigator.onLine ? 25000 : 70000, none); }   // without internet the phone needs longer to find its place
-async function found(p) { looking = false; if (navigator.onLine) warm(p.lat, p.lon); placeChanged = null; stopGps(); put("spot", `${p.lat.toFixed(6)} ${p.lon.toFixed(6)}`); redraw(); const phone = store.key, s = await spotAt(p.lat, p.lon, lines).catch(() => null); if (!s || phone !== store.key) return; for (const k of ["state", "district", "block", "village"]) put(k, s[k]); if (at === "PQ" && !sheetOpen) redraw(); }
+/** acc: how exact the place is, in metres. A computer without GPS can be wrong by kilometres: then nothing is filled in until the farmer taps the right place on the map. */
+async function found(p) { looking = false; if (navigator.onLine) warm(p.lat, p.lon); placeChanged = null; stopGps(); put("spot", `${p.lat.toFixed(6)} ${p.lon.toFixed(6)}`); put("spot_acc", Math.round(p.acc)); redraw(); if (p.acc > 3000) return; const phone = store.key, spot = a("spot"), s = await spotAt(p.lat, p.lon, lines).catch(() => null); if (!s || phone !== store.key || spot !== a("spot")) return; for (const k of ["state", "district", "block", "village"]) put(k, s[k]); if (at === "PQ" && !sheetOpen) redraw(); }
 /** The nearest villages, from the lists of the website. */
 async function lookAround(spot) { nearOf = spot; villages = []; const [lat, lon] = spot.split(" ").map(Number), l = await around(lat, lon, lines).catch(() => []); if (nearOf === spot) { villages = l; if (at === "PQ" && section === REGISTRATION && !sheetOpen && l.length) redraw(); } }
 function place(v) { if (!v && !tried && !a("state")) { tried = true; setTimeout(() => { if (at === "PQ") find(); }); }   // the first time the page opens, the location is asked at once
   const now = a("spot"); if (now && !looking && nearOf !== now) lookAround(now);
-  return [looking ? box("gold", h("h3", { text: w("Finding your place…") }), words(w("Stand under the open sky."))) : v ? box("mint", h("h3", { text: w("Your place is saved.") }), words(w("Please check the answers below. You can change them."))) : notFound && box("gold", h("h3", { text: w("Your place was not found. Fill in the answers below.") })),
+  return [looking ? box("gold", h("h3", { text: w("Finding your place…") }), words(w("Stand under the open sky."))) : v && num(a("spot_acc")) > 300 ? box("gold", h("h3", { text: w("This place is only approximate. Tap your right place on the map.") })) : v ? box("mint", h("h3", { text: w("Your place is saved.") }), words(w("Please check the answers below. You can change them."))) : notFound && box("gold", h("h3", { text: w("Your place was not found. Fill in the answers below.") })),
     !looking && line(v ? w("Find my place again") : w("Use my location"), "loop", find),
-    now && !looking && villages.length > 0 && [h("h2", { class: "less", text: w("Which of these is your village?") }), h("div", { class: "opts", "data-own": true }, villages.map(s => option(`${s.village}, ${say("{0} km", s.km.toFixed(1))}`, a("village") === s.village && a("district") === s.district, false, () => { for (const k of ["state", "district", "block", "village"]) put(k, s[k]); redraw(); }))), words(w("If it is not here, choose it below."))]]; }
+    now && !looking && placeMap(now),
+    now && !looking && villages.length > 0 && !(num(a("spot_acc")) > 3000) && [h("h2", { class: "less", text: w("Which of these is your village?") }), h("div", { class: "opts", "data-own": true }, villages.map(s => option(s.city ? say("{0} (city)", s.village) : `${s.village}, ${say("{0} km", s.km.toFixed(1))}`, a("village") === s.village && a("district") === s.district, false, () => { for (const k of ["state", "district", "block", "village"]) put(k, s[k]); redraw(); }))), words(w("If it is not here, choose it below."))]]; }
+
+/** The own place on the map. A tap on the map corrects it. */
+function placeMap(now) { const p = now.split(" ").map(Number), rough = num(a("spot_acc")) > 300, m = map = new FieldMap([], p, () => {}); m.frozen = m.closed = true; m.me = p; m.zoom = rough ? 13.5 : 16; m.draw(); m.pinned = ([lat, lon]) => found({ lat, lon, acc: 1 });
+  return [h("div", "mapbox", m.view, zoomer(m)), !rough && words(w("If the point on the map is wrong, tap your right place."))]; }
+const zoomer = m => { const by = (t, n, label) => h("button", { type: "button", class: "btn line", "aria-label": label, text: t, onclick: () => m.closer(n) }); return h("div", "zoom", by("+", 1, w("Closer")), by("−", -1, w("Farther"))); };
 
 /* ---------- the field: marked on the satellite map, or walked around ---------- */
 function fieldMap(q, v) { const spot = a("spot") ? a("spot").split(" ").map(Number) : null, size = h("h2", "size"), tools = h("div", "maptools"); let walk = false, lock = null;
@@ -287,28 +304,28 @@ function fieldMap(q, v) { const spot = a("spot") ? a("spot").split(" ").map(Numb
 function pipeFigure(show) { const b = h("div", "figure"), dim = (x, y1, y2, t, on) => `<g stroke="${on ? "#ffe9a8" : "#17231d"}" stroke-width="${on ? 3.5 : 2}" fill="none"><path d="M${x - 6} ${y1}h12M${x - 6} ${y2}h12M${x} ${y1}V${y2}"/></g><text x="${x + (x < 150 ? -12 : 12)}" y="${(y1 + y2) / 2 + 6}" text-anchor="${x < 150 ? "end" : "start"}" fill="${on ? "#e2571c" : "#17231d"}" font-size="${on ? 24 : 16}" font-weight="700" ${on ? 'stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"' : ""}>${t}</text>`;
   const holes = Array.from({ length: 15 }, (_, i) => `<circle cx="${135 + i % 3 * 15}" cy="${138 + Math.floor(i / 3) * 19}" r="3.200"/>`).join(""), water = show === "r_in" ? 158 : 0;
   b.innerHTML = `<svg viewBox="0 0 300 244" aria-hidden="true"><path fill="#cfe8d8" d="M0 0h300v124H0z"/><path fill="#a97b50" d="M0 124h300v120H0z"/><path fill="#8d643e" d="M0 124h300v7H0z"/><g fill="none" stroke="#3a8a4d" stroke-width="4" stroke-linecap="round"><path d="M28 124q-3-40-14-58M28 124q0-46 6-72M28 124q5-34 18-48M262 124q-3-40-14-58M262 124q0-46 6-72M262 124q5-34 18-48"/></g><path fill="#fff" stroke="#17231d" stroke-width="2.500" d="M122 24h56v200h-56z"/>${water ? `<path fill="#6db7dc" d="M123.500 ${water}h53V222.500h-53z"/>` : ""}<g fill="#17231d">${holes}</g>${show === "r_in" ? `<path fill="#ffe9a8" stroke="#17231d" stroke-width="1.500" d="M143 8h14v214h-14z"/><path stroke="#17231d" stroke-width="1.500" d="${Array.from({ length: 20 }, (_, i) => `M143 ${212 - i * 10}h${i % 5 === 4 ? 10 : 6}`).join("")}"/>` : ""}${show === "r_in" ? dim(212, water, 222, "? cm", true) : show === "r_out" ? dim(212, 24, 124, "? cm", true) : dim(212, 24, 124, "15 cm") + dim(212, 124, 224, "15 cm") + dim(88, 24, 224, "30 cm")}</svg>`; return b; }
-/** The map with the finished field, the pipe and the farmer. PIN: the pipe is marked. FIND: only shown. WHERE: the place of a reading is saved. */
-function pipeMap(q, v) { const field = spots(a("map")), pipe = spots(q.kind === "PIN" ? v : a("pipe"))[0] || null, home = spots(a("spot"))[0] || null, far = words("", "good"), tools = h("div", "maptools one"); let wait = null;
+/** The map with the finished field, the pipe and the farmer. PIN: the pipe is marked. FIND: only shown. WHERE: the place of a reading is filled in by itself, the farmer does not choose it. */
+function pipeMap(q, v) { const field = spots(a("map")), pipe = spots(q.kind === "PIN" ? v : a("pipe"))[0] || null, home = spots(a("spot"))[0] || null, far = words("", "good"), tools = h("div", "maptools one"); let wait = null, best = Infinity, failed = false;
   const m = map = new FieldMap(field, pipe || home, () => {}); m.frozen = m.closed = true; m.pipe = pipe; if (q.kind === "WHERE") m.me = spots(v)[0] || null; m.draw();
   const alive = () => map === m, way = () => { const p = near(3000); far.textContent = q.kind === "PIN" ? (a(q.id) ? w("The place of the pipe is marked.") : "") : p && m.pipe ? say("You are {0} m away from the pipe.", Math.round(metres(m.pipe, [p.lat, p.lon]))) : ""; };
   const keep = p => { put(q.id, p.map(x => x.toFixed(6)).join(" ")); marks = {}; if (q.kind === "PIN") m.pipe = p; else m.me = p; m.draw(); show(); };
-  if (q.kind === "PIN") m.pinned = keep; else if (q.kind === "WHERE" && store.demo) m.pinned = p => { stopGps(); keep(p); };   // a demo can be filled in at the desk
+  if (q.kind === "PIN") m.pinned = keep;
   const end = p => { clearTimeout(wait.late); clearTimeout(wait.none); wait = null; if (p) { m.goTo([p.lat, p.lon]); keep([p.lat, p.lon]); } else { show(); brief(w("Your place was not found. Fill in the answers below.").split(/[.।۔]/)[0] + "."); } };
-  const watchMe = () => { placeChanged = () => { if (!alive()) return; m.me = [here1.lat, here1.lon]; m.draw(); way(); if (wait && here1.acc <= 20) end(here1); }; };
-  const start = asked => { watchMe(); startGps(denied => { if (!alive()) return; if (wait) { clearTimeout(wait.late); clearTimeout(wait.none); wait = null; show(); } if (asked) denied ? notAllowed(take) : brief(w("Your place was not found. Fill in the answers below.").split(/[.।۔]/)[0] + "."); }); };
+  const watchMe = () => { placeChanged = () => { if (!alive()) return; m.me = [here1.lat, here1.lon]; if (q.kind === "WHERE" && here1.acc < best - 1) { if (best === Infinity) m.goTo(m.me); best = here1.acc; put("r_acc", Math.round(best)); failed = false; keep(m.me); } else m.draw(); way(); if (wait && here1.acc <= 20) end(here1); }; };
+  const start = asked => { watchMe(); startGps(denied => { if (!alive()) return; if (wait) { clearTimeout(wait.late); clearTimeout(wait.none); wait = null; show(); } if (q.kind === "WHERE" && best === Infinity) { failed = true; show(); if (denied) notAllowed(() => { failed = false; show(); start(false); }); return; } if (asked) denied ? notAllowed(take) : brief(w("Your place was not found. Fill in the answers below.").split(/[.।۔]/)[0] + "."); }); };
   /** A good place at once; after 6 seconds a place that is good enough. */
   const take = () => { if (wait) return; wait = { late: setTimeout(() => { const p = near(100); if (alive() && wait && p) end(p); }, 6000), none: setTimeout(() => { if (alive() && wait) end(near(store.demo ? 100000 : 200)); }, 25000) }; show(); const p = near(20); p && Date.now() - p.t < 15000 ? end(p) : start(true); };
-  const show = () => { way(); tools.replaceChildren(...(q.kind === "FIND" ? [] : [wait ? box("gold", h("h3", { text: w("Finding your place…") }), words(w("Stand under the open sky."))) : (a(q.id) ? line : btn.bind(null, "blue"))(q.kind === "PIN" ? w("The pipe is here, where I stand") : w("Save the place of this reading"), "pin", take)])); };
+  const show = () => { way(); tools.replaceChildren(...(q.kind === "FIND" ? [] : q.kind === "WHERE" ? [a(q.id) ? box("mint", h("h3", { text: w("Your place is saved.") }), h("p", { "data-own": true, text: a(q.id).replace(" ", ", ") }), a("r_acc") && words(say("Accurate to {0} m", a("r_acc")))) : failed ? line(w("Use my location"), "loop", () => { failed = false; show(); start(false); }) : box("gold", h("h3", { text: w("Finding your place…") }), words(w("Stand under the open sky.")))] : [wait ? box("gold", h("h3", { text: w("Finding your place…") }), words(w("Stand under the open sky."))) : (a(q.id) ? line : btn.bind(null, "blue"))(w("The pipe is here, where I stand"), "pin", take)])); };
   show(); setTimeout(() => { if (alive()) start(false); }); const by = (t, n, label) => h("button", { type: "button", class: "btn line", "aria-label": label, text: t, onclick: () => m.closer(n) });
   return [q.kind === "FIND" && a("farm_id") && box("pale", words(w("Farm ID"), "less"), h("p", { class: "b", "data-own": true, text: a("farm_id") }), a("village") && h("p", { "data-own": true, text: w("Village") + ": " + a("village") })), field.length < 3 && box("gold", words(w("Your field is not marked on the map yet."))),
     h("div", "mapbox", m.view, h("div", "zoom", by("+", 1, w("Closer")), by("−", -1, w("Farther")))), h("div", "legend", [["f", "Your field"], ["p", "Your pipe"], ["m", "Your place"]].map(([c, t]) => h("span", {}, h("i", { class: c, "aria-hidden": true }), w(t)))), far, tools]; }
 
 const dayNow = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-const DRAFT = ["r_day", "r_start", "r_mud", "r_out", "r_in", "r_photo", "r_around", "r_note", "r_gps"];
+const DRAFT = ["r_day", "r_start", "r_mud", "r_out", "r_in", "r_photo", "r_around", "r_note", "r_gps", "r_acc"];
 const clearReading = () => DRAFT.forEach(k => { put(k, ""); put(k + "_ok", ""); put(k + "_cover", ""); });
 /** A reading that was started on another day is not continued. */
 function startReading() { if (a("r_day") !== dayNow()) { photos.drop(a("r_photo")); photos.drop(a("r_around")); clearReading(); put("r_day", dayNow()); put("r_start", new Date().toISOString()); } }
-function keepReading() { const out = num(a("r_out")), inner = num(a("r_in")), r = { at: new Date().toISOString(), start: a("r_start"), farm: a("farm_id"), out, in: inner, level: waterLevel(out, inner), photo: a("r_photo"), around: a("r_around"), gps: a("r_gps"), note: a("r_note"), pipe: a("pipe") }; put("readings", JSON.stringify([r, ...readings(a)])); clearReading(); openGroup("measure");
+function keepReading() { const out = num(a("r_out")), inner = num(a("r_in")), r = { at: new Date().toISOString(), start: a("r_start"), farm: a("farm_id"), out, in: inner, level: waterLevel(out, inner), photo: a("r_photo"), around: a("r_around"), gps: a("r_gps"), acc: num(a("r_acc")), note: a("r_note"), pipe: a("pipe") }; put("readings", JSON.stringify([r, ...readings(a)])); clearReading(); openGroup("measure");
   sheet(h("h2", { text: w("Your reading is saved.") }), box(advice(r) === w("It is time to give water.") ? "gold" : "mint", h("h3", { text: levelText(r) }), words(advice(r))), btn("blue", w("Listen"), "speak", () => speak(levelText(r) + " " + advice(r))), glow(w("OK"), "tick", closeSheet)); }
 /** The measurement: first the pipe is fixed, then readings can be taken again and again. */
 function measurePage() { const fixed = full(PIPE, a), all = readings(a), when = t => new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang + "-IN", { day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit", numberingSystem: "latn" }).format(new Date(t));
@@ -326,16 +343,29 @@ function demoPage() { const all = store.demos(), add = () => { const n = Array.f
   return [bar(w("Demo forms")), words(demoText()), h("div", "tiles", all.map(n => { const o = store.peek(n), count = readings(id => o[id] || "").length; return h("div", "demorow", tile({ pic: "a_t_form", name: say("Demo {0}", n) + (o.name ? ": " + shownName(o.name, "") : ""), state: count ? say("Readings: {0}", count) : w("Open"), live: n === store.demo, tap: () => openDemo(n) }), h("button", { class: "x", type: "button", "aria-label": w("Remove this demo form?"), onclick: () => drop(n) }, ico("cross", 24))); })),
     all.length < 10 && glow(w("Add a demo form"), "demo", add), store.demo > 0 && line(w("Close the demo"), "home", closeDemo)]; }
 
-/* ---------- the adviser: answers questions about paddy and AWD ---------- */
+/* ---------- the adviser: answers questions about paddy and AWD, and about the farmer's own answers ---------- */
+let words1 = null;
+/** The answered questions of these sections, each with its answer in words. */
+const answered = (...l) => l.flatMap(s => pages(s, a).flatMap(p => { let of = ""; return asked(p, a).flatMap(q => { if (q.kind === "HEAD") of = q.text + ": "; return told(q) || !a(q.id) ? [] : [{ id: q.id, text: of + q.text, a: ["project_land", "parcel_acres"].includes(q.id) ? say("{0} acres", a(q.id)) : inWords(q) }]; }); }));
+/** What the farmer has told about this subject: lines, or null when the question is about something else. */
+function fromAnswers(text) { if (!words1) return null; const what = asksAbout(text, words1); if (!what) return null; const all = answered(REGISTRATION, PRE, PROJECT, FARM, FIVE, LAST, COMING, END, PIPE), row = (k, v) => v ? [`${k.replace(/[?？؟]\s*$/, "")}: ${v}`] : [], of = f => all.filter(x => f(x.id)).flatMap(x => row(x.text, x.a)), ids = (...l) => l.flatMap(id => of(x => x === id));
+  const phone = () => row(w("Mobile number"), a("phone")), place = () => row(w("Village"), [...new Set([a("village"), a("block"), a("district"), a("state") && w(places.find(s => s[0] === a("state"))?.[1] || a("state"))].filter(Boolean))].join(", ")), id = () => row(w("Farm ID"), a("farm_id")), name = () => row(w("Name"), a("name") && shownName(a("name"))), n = nextPart();
+  const map = () => spots(a("map")).length > 2 ? [say("Your field: {0} acres", short(acres(flat(spots(a("map"))))))] : [], last = readings(a)[0], done = steps().filter(x => x.ok).map(x => x.name), step = () => [...row(w("Complete"), done.join(", ")), ...(n ? [say("Your next step is: {0}.", n.name)] : [])], reading = () => last ? [say("Readings: {0}", readings(a).length), levelText(last), say("Outside: {0} cm. Water inside: {1} cm.", short(last.out), short(last.in)), advice(last)] : [];
+  const l = { about: () => [...name(), ...phone(), ...place(), ...id(), ...ids("gender", "age", "acres", "project_land", "parcel_acres"), ...map(), ...ids("water", "land_holder"), ...of(x => /^last_\d+_.$/.test(x)), ...reading(), ...step()], farm_id: id, project_land: () => [...ids("project_land"), ...map()], map, acres: () => ids("acres"), land: () => [...ids("acres", "project_land", "parcel_acres"), ...map()], yield: () => of(x => x.endsWith("_yield")), food: () => of(x => x.endsWith("_food")), crops: () => of(x => /^(last|crops|end)_\d+_.$/.test(x)), bank: () => ids("bank_holder", "bank_account", "bank_ifsc"), phone, card: () => ids("id_type", "id_last4"), place, name, age: () => ids("age", "gender"), reading, water: () => ids("water"), step,
+    me: () => { const x = !findAnswer(text, known20) && closest(text, all); return x ? row(x.text, x.a) : null; } }[what]();
+  return l && (l.length ? l : [w("You have not answered this yet.") + (n ? " " + say("Your next step is: {0}.", n.name) : "")]); }
+
 /* The answers of 20 questions are stored in the app and work without internet. When the server has a key for Claude (api/adviser.mjs), every question is answered. No name, number or answer of the farmer is sent. */
 let chat = [], known20 = [], online = false, ear = null, thinking = false, asking = "";
 const HEAR = { pa: "pa-Guru-IN" };
-async function loadAdviser() { const had = lang; try { const [l, k] = await Promise.all([lines("adviser/" + had), lines("adviser/words")]); if (had === lang) known20 = topics(l, k); } catch { known20 = []; loadedFor = ""; return; }
+async function loadAdviser() { const had = lang; try { const [l, k] = await Promise.all([lines("adviser/" + had), lines("adviser/words")]); words1 ||= subjects(await lines("adviser/mine")); if (had === lang) known20 = topics(l, k); } catch { known20 = []; loadedFor = ""; return; }
   try { const r = navigator.onLine && await fetch("api/adviser"); online = !!r && r.ok && (await r.json()).on === true; } catch { online = false; } if (at === "ADVISER") redraw(); }
 let loadedFor = "";
-async function askAdviser(text, spoken) { text = text.trim(); if (!text || thinking) return; hush(); ear?.abort(); asking = ""; thinking = true; const mine = { q: text, a: "", ai: false }; chat.push(mine); redraw(); toEnd(); const who = store.key;
+async function askAdviser(text, spoken) { text = text.trim(); if (!text || thinking) return; hush(); ear?.abort(); asking = ""; const about = fromAnswers(text); if (about) { chat.push({ q: text, a: about.join("\n"), own: true }); redraw(); toEnd(); if (spoken) speakOwn(about.join("\n")); return; } thinking = true; const mine = { q: text, a: "", ai: false }; chat.push(mine); redraw(); toEnd(); const who = store.key;
   if (online && navigator.onLine) try { const r = await fetch("api/adviser", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: clean(text), lang, before: chat.slice(-4, -1).filter(x => x.a && x.ok).map(x => ({ q: clean(x.q), a: x.a })) }), signal: AbortSignal.timeout(40000) }); if (r.ok) { mine.a = (await r.json()).answer || ""; mine.ai = mine.a !== ""; } } catch {}
   if (!mine.a) mine.a = findAnswer(text, known20)?.a || ""; mine.ok = mine.a !== ""; mine.a ||= w("I did not understand the question. Ask it in other words, or choose one below."); thinking = false; if (who !== store.key || at !== "ADVISER") return; redraw(); toEnd(); if (spoken) speak(mine.a); }
+/** Own answers are spoken only by a voice of this device, never by a voice from the internet. */
+async function speakOwn(text) { hush(); const mine = turn, s = await speaker(true); if (mine !== turn) return; if (!s || !s.v.localService) return brief(noVoice()); queue(text.split("\n").map(x => ({ text: x })), s, mine); }
 const toEnd = () => [...document.querySelectorAll(".say.mine")].at(-1)?.scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" });
 /** Listens in the chosen language. The browser does this; not every browser and not every language is possible. */
 function listen() { const Ear = window.SpeechRecognition || window.webkitSpeechRecognition, not = () => talk(w("Listening does not work here. Write your question, or use the microphone of your keyboard."), "mic"); if (ear) return ear.stop(); if (!Ear) return not(); hush();
@@ -344,10 +374,10 @@ function listen() { const Ear = window.SpeechRecognition || window.webkitSpeechR
   try { e.start(); redraw(); } catch { ear = null; not(); } }
 function adviserPage() { if (loadedFor !== lang) { loadedFor = lang; known20 = []; loadAdviser(); }
   const f = field(w("Write your question"), "text", 300, asking, x => { asking = x; }, { key: "ask", caps: "sentences", enter: () => askAdviser(asking) }); f.firstChild.classList.add("away"); f.lastChild.placeholder = w("Write your question");
-  return [bar(w("Adviser")), h("div", "says", pic("pipe", "bob"), words(w("Ask me about paddy and AWD, in your own language."))),
-    h("div", "chat", chat.map(x => [h("div", "say mine", h("p", { "data-own": true, text: x.q })), x.a ? h("div", "say", h("p", { class: "answer", text: x.a }), x.ai && words(w("This answer comes from an AI. It can make mistakes."), "less"), h("button", { class: "hear", type: "button", onclick: () => speak(x.a) }, ico("speak", 20), h("span", { text: w("Listen") }))) : h("div", "say", h("i", "dots"))])),
+  return [bar(w("Adviser")), h("div", "says", pic("pipe", "bob"), words(w("Ask me about paddy and AWD, in your own language.") + " " + w("I also know the answers you have given, for example your acres and your farm ID."))),
+    h("div", "chat", chat.map(x => [h("div", "say mine", h("p", { "data-own": true, text: x.q })), x.a ? h("div", "say", h("p", { class: "answer", "data-own": x.own, text: x.a }), x.ai && words(w("This answer comes from an AI. It can make mistakes."), "less"), h("button", { class: "hear", type: "button", onclick: () => x.own ? speakOwn(x.a) : speak(x.a) }, ico("speak", 20), h("span", { text: w("Listen") }))) : h("div", "say", h("i", "dots"))])),
     h("div", "ask", ear && box("gold", h("h3", { role: "status", text: w("Listening. Please speak now.") })), f, h("div", "pair", btn("blue" + (ear ? " hearing" : ""), w("Speak"), "mic", listen), glow(w("Ask"), "send", () => askAdviser(asking))), online && words(w("Your question goes over the internet to an AI. Do not write your name, phone number, Aadhaar number or bank account."), "less")),
-    known20.length > 0 && [h("h2", { class: "past", text: w("Questions that farmers ask") }), h("div", "opts", known20.map(x => option(x.q, false, false, () => { chat.push({ q: x.q, a: x.a, ok: true }); redraw(); toEnd(); })))]]; }
+    known20.length > 0 && [h("h2", { class: "past", text: w("Questions that farmers ask") }), h("div", "opts", option(w("What have I answered so far?"), false, false, () => { const l = fromAnswers("about me"); if (l) { chat.push({ q: w("What have I answered so far?"), a: l.join("\n"), own: true }); redraw(); toEnd(); } }), known20.map(x => option(x.q, false, false, () => { chat.push({ q: x.q, a: x.a, ok: true }); redraw(); toEnd(); })))]]; }
 
 /* ---------- photographs and signatures: they stay on this device ---------- */
 let camera = null, shootFor = null;
@@ -390,6 +420,7 @@ async function forward() { if (busy) return; busy = true; try { closeSheet(); if
   marks = Object.fromEntries(qs.map(q => [q.id, wrong(q, a)]).filter(x => x[1] !== null)); const bad = Object.values(marks); if (bad.length) { redraw(); $(".bad")?.closest(".q").scrollIntoView({ block: "center" }); return talk(bad.length === 1 ? bad[0] : w("Please look at the red lines."), "pen"); }
   for (const q of qs) { const v = a(q.id), why = v && !told(q) ? q.odd(a, v) : null; if (why && a(q.id + "_ok") !== v + why) return void sheet(h("h2", { text: q.text }), box("gold", words(why)), btn("dark", w("Change the answer"), "pen", () => { closeSheet(); redraw(); }), line(w("Yes, it is right"), "tick", () => { put(q.id + "_ok", v + why); forward(); })); }
   if (section === REGISTRATION && !store.demo && qs.some(q => q.id === "phone") && store.key !== a("phone")) { if (store.known(a("phone"))) { store.enter(a("phone")); go("HOME"); return brief(say("Welcome back, {0}. All your answers are here.", shownName(a("name")))); } store.move(a("phone")); }
+  if (section === END && a(`end_${endSeason(a).id}_same`) === "no") fromPlan();
   if (section === FIVE) { if (!missing(FIVE, a)) return submit(); const s = fiveYears(a).find(s => s.y === openYear && !seasonDone(s)); return s ? openSeason(s) : go("YEARS"); }   // the next season of this year opens by itself
   const all = pages(section, a), key = p => p.map(q => q.id).join(), i = all.findIndex(p => key(p) === key(now)); if (i < all.length - 1) { pageNo = i + 1; go("PQ"); } else submit(); } finally { busy = false; } }
 function submit() { if (missing(section, a)) { pageNo = firstOpen(section, a); go("PQ"); return talk(w("Some answers are missing. Please fill them in."), "pen"); }

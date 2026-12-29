@@ -48,10 +48,11 @@ internal fun MainActivity.groupPage(p: LinearLayout) { if (group == "measure") r
 /* ---------- opening a section, and its answers ---------- */
 internal fun MainActivity.openSection(s: Sec) { section = s; marks = emptyMap(); if (s === READ) startReading(); val a = get(); if (s === FIVE) return go(Screen.YEARS); if (full(s, a)) return go(Screen.PDONE)
     var fresh = false
-    if (s === END) { val y = "${year(a)}_k"; if (a("end_$y").isEmpty()) { fresh = true; val plan = grown(a, "crops_$y"); put("end_$y", plan.joinToString(",")); put("end_${y}_other", a("crops_${y}_other")); plan.forEach { c -> put("end_${y}_a_$c", a("crops_${y}_a_$c")); put("end_${y}_v_$c", a("crops_${y}_v_$c")) } } }   // the plan is filled in and can be changed
     if (s === LAST) lastYear(a).forEach { x -> val from = "crops_${x.id}"; val to = "last_${x.id}"; if (a(to).isEmpty() && a(from).isNotEmpty()) { fresh = true; put(to, a(from)); put("${to}_other", a("${from}_other")); grown(a, from).forEach { c -> put("${to}_a_$c", a("${from}_a_$c")); put("${to}_v_$c", a("${from}_v_$c")) } } }   // told a moment ago, in the five years
     pageNo = if (fresh) 0 else firstOpen(s, get()); go(Screen.PQ) }
-/** Back to where the section was opened. When all parts of a mother section are complete, that is the page with the six steps. */
+/** The season was different from the plan: the planned crops are filled in and can be changed. */
+private fun MainActivity.fromPlan() { val a = get(); val y = endSeason(a).id; if (a("end_$y").isNotEmpty()) return; val plan = grown(a, "crops_$y"); put("end_$y", plan.joinToString(",")); put("end_${y}_other", a("crops_${y}_other")); plan.forEach { c -> put("end_${y}_a_$c", a("crops_${y}_a_$c")); put("end_${y}_v_$c", a("crops_${y}_v_$c")) } }
+/** After a part is submitted: the page with the next part. When all parts of a mother section are complete, that is the page with the six steps. */
 private fun MainActivity.up() { val g = GROUPS.entries.firstOrNull { section in it.value }; if (g != null && !g.value.all { full(it, get()) }) openGroup(g.key) else go(Screen.JOIN) }
 
 /* ---------- the crops of five years: first the year, then its season, then the crops ---------- */
@@ -67,19 +68,21 @@ internal fun MainActivity.seasonsPage(p: LinearLayout) { val a = get(); farmBar(
     p.space(6); if (next == null) glow(p, w("Go on", "आगे बढ़िए"), "next") { go(Screen.YEARS) } }
 private fun MainActivity.openSeason(s: When) { marks = emptyMap(); pageNo = pages(FIVE, get()).indexOfFirst { it.qs[0].id == "crops_${s.id}" }; go(Screen.PQ) }
 
-internal fun MainActivity.sectionBack() { marks = emptyMap(); if (at() == Screen.YEARS) openGroup("five") else if (at() == Screen.SEASONS) go(Screen.YEARS) else if (section === FIVE) go(Screen.SEASONS) else if (at() == Screen.PQ && pageNo > 0) { pageNo--; go(Screen.PQ) } else if (at() == Screen.PQ && full(section, get())) go(Screen.PDONE) else up() }
+internal fun MainActivity.sectionBack() { marks = emptyMap(); if (at() == Screen.YEARS) openGroup("five") else if (at() == Screen.SEASONS) go(Screen.YEARS) else if (section === FIVE) go(if (openYear > 0) Screen.SEASONS else Screen.YEARS) else if (at() == Screen.PQ && pageNo > 0) { pageNo--; go(Screen.PQ) } else if (at() == Screen.PQ && full(section, get())) go(Screen.PDONE) else GROUPS.entries.firstOrNull { section in it.value }.let { if (it != null) openGroup(it.key) else go(Screen.JOIN) } }
 /** A name in the letters of the chosen language. The farmer can correct how the own name is written. */
 internal fun shownName(v: String, a: A, id: String = "name") = (if (id == "name" && !written(v, lang)) a("name_$lang") else "").ifEmpty { nameIn(v, lang) }
 private fun kindName(crop: String, v: String) = varieties(crop).firstOrNull { it.id == v }?.text ?: v
 /** One answer in words. */
-private fun MainActivity.told(q: P, a: A): String { val v = a(q.id); fun name(id: String) = if (id == "other" && a(q.id + "_other") != "") a(q.id + "_other") else (choices(q, a)?.firstOrNull { it.first == id }?.second ?: q.opts.firstOrNull { it.id == id }?.text ?: id)
+internal fun MainActivity.told(q: P, a: A): String { val v = a(q.id); fun name(id: String) = if (id == "other" && a(q.id + "_other") != "") a(q.id + "_other") else (choices(q, a)?.firstOrNull { it.first == id }?.second ?: q.opts.firstOrNull { it.id == id }?.text ?: id)
     return if (v.isEmpty()) w("Not answered", "जवाब नहीं दिया") else when (q.kind) { K.YES -> if (v == "yes") w("Yes", "हाँ") else w("No", "नहीं"); K.PICK, K.LIST, K.MANY -> v.split(",").joinToString(", ") { name(it) }; K.COUNT -> say("{0} acres", "{0} एकड़", v); K.DATE -> shown(v); K.AMOUNT -> v + " " + (q.units.firstOrNull { it.id == a(q.id + "_unit") } ?: q.units.first()).text
         K.CROPS -> v.split(",").joinToString(", ") { c -> name(c) + a("${q.id}_v_$c").let { if (it.isEmpty() || it == "dk") "" else " (" + kindName(c, it) + ")" } + a("${q.id}_a_$c").let { if (it.isEmpty()) "" else " " + say("{0} acres", "{0} एकड़", it) } }
         K.FOOD -> if (v == "none") name(v) else v.split(",").joinToString(", ") { f -> name(f) + (foodKg(q.id, f, a)?.let { " " + say("{0} kg per acre", "{0} किलो प्रति एकड़", short(it)) } ?: "") }; K.PHOTO, K.PLACE, K.PIN, K.WHERE -> w("Saved", "जमा है"); K.SIGN -> w("Signed", "साइन हो गया"); K.MAP -> say("{0} acres", "{0} एकड़", short(acres(flat(spots(v))))); else -> if (q.id in setOf("name", "resp_name", "landowner_name")) shownName(v, a, q.id) else if (q.id == "bank_account") "✕✕✕✕ " + v.takeLast(4) else v } }
+/** What was already answered in another part: only shown. */
+private fun MainActivity.toldRows(p: LinearLayout, q: P, a: A) { var last = ""; q.list.forEach { x -> if (x.kind == K.HEAD) { if (x.text != last) { last = x.text; p.space(8); p.head(x.text) } } else if (!told(x) && a(x.id) != "") p.row(x.text, told(x, a), "", true, null) } }
 internal fun MainActivity.answersPage(p: LinearLayout) { val a = get(); p.bar(section.text); p.addView(row(this) { addView(View(context), LinearLayout.LayoutParams(0, 1, 1f)); pills(this) }, wide(4)); p.box(mint) { head(w("Complete", "पूरा हुआ")); if (a("farm_id") != "" && section !== REGISTRATION && section !== PRE) words(say("Farm ID: {0}", "खेत आईडी: {0}", a("farm_id")), bold = true); words(w("Your answers are saved on this phone.", "आपके जवाब इस फ़ोन में जमा हैं।")) }
     glow(p, w("Go on", "आगे बढ़िए"), "next") { up() }; line(p, w("Change the answers", "जवाब बदलिए"), "pen") { pageNo = 0; go(Screen.PQ) }; p.space(8); var last = ""
     if (section === REGISTRATION) p.row(w("Mobile number", "मोबाइल नंबर"), a("phone"), "", true, null)
-    pages(section, a).forEach { g -> asked(g, a).forEach { q -> if (q.kind == K.HEAD) { if (q.text != last) { last = q.text; p.space(12); p.head(q.text) } } else if (!told(q)) p.row(q.text, told(q, a), "", true, null) } } }
+    pages(section, a).forEach { g -> asked(g, a).forEach { q -> if (q.kind == K.HEAD) { if (q.text != last) { last = q.text; p.space(12); p.head(q.text) } } else if (q.kind == K.TOLD) toldRows(p, q, a) else if (!told(q)) p.row(q.text, told(q, a), "", true, null) } } }
 
 /* ---------- one page of questions ---------- */
 internal fun MainActivity.questionsPage(p: LinearLayout) { val a = get(); val all = pages(section, a); pageNo = pageNo.coerceIn(0, all.lastIndex); val qs = asked(all[pageNo], a); before.clear()
@@ -96,12 +99,13 @@ internal fun MainActivity.questionsPage(p: LinearLayout) { val a = get(); val al
     skipPage(p)
 }
 private fun MainActivity.question(p: LinearLayout, q: P, a: A, quick: Boolean) { val v = a(q.id); val typed = q.kind in setOf(K.TEXT, K.PHONE, K.NUM)
-    if (!typed) { p.space(10); p.words(q.text, if (q.kind in setOf(K.LIST, K.AMOUNT, K.DATE, K.FOOD)) 17f else 20f, true) }
+    if (!typed) { p.space(10); p.words(q.text, if (q.kind in setOf(K.LIST, K.AMOUNT, K.DATE, K.FOOD, K.TOLD)) 17f else 20f, true) }
     if (q.kind == K.CROPS) q.on?.let { p.words(it.months, 15f, true, good) }
     if (!typed && hinted(q) != "") p.words(q.hint, 15f)
     if (q.id == "r_out" || q.id == "r_in") p.pipeFigure(q.id)
     when (q.kind) {
         K.HEAD -> {}
+        K.TOLD -> p.box(mint) { toldRows(this, q, a) }
         K.PIN, K.FIND, K.WHERE -> pipeMap(p, q, v)
         K.KNOWN -> p.box(pale) { listOf(w("Name", "नाम") to shownName(a("name"), a), w("Mobile number", "मोबाइल नंबर") to a("phone"), w("Village", "गाँव") to listOf(a("village"), a("block"), a("district")).filter { it.isNotEmpty() }.distinct().joinToString(", "), w("Farm ID", "खेत आईडी") to a("farm_id")).forEach { (k, x) -> if (x.isNotEmpty()) words("$k: $x", 16f, true) } }
         K.TEXT -> p.field(q.text, if (q.digits) InputType.TYPE_CLASS_NUMBER else InputType.TYPE_CLASS_TEXT or if (q.id == "bank_ifsc" || q.id.endsWith("last4")) InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS else InputType.TYPE_TEXT_FLAG_CAP_WORDS, q.max, v) { put(q.id, it) }
@@ -183,10 +187,14 @@ private fun MainActivity.list(p: LinearLayout, q: P, a: A) { val v = a(q.id); va
 /* ---------- where the farmer is ---------- */
 private var looking = false; private var notFound = false; internal var tried = false
 private fun MainActivity.place(p: LinearLayout, v: String) { val a = get(); if (v.isEmpty() && !tried && a("state") == "") { tried = true; root.post { if (at() == Screen.PQ) find() } }   // the first time the page opens, the phone asks at once
-    if (v.isNotEmpty()) p.box(mint) { words(w("Your place is saved.", "आपकी जगह जमा हो गई।"), 16f, true); words(w("Please check the answers below. You can change them.", "नीचे के जवाब देखिए। आप इन्हें बदल सकते हैं।"), 15f) } else if (looking) p.box(GOLD) { words(w("Finding your place…", "आपकी जगह ढूँढ रहे हैं…"), 19f, true); words(w("Stand under the open sky.", "खुले आसमान के नीचे खड़े रहिए।")) } else if (notFound) p.box(GOLD) { words(w("Your place was not found. Fill in the answers below.", "आपकी जगह नहीं मिली। नीचे के जवाब खुद भरिए।"), 18f, true) }
+    val off = a("spot_acc").toIntOrNull() ?: 0   // how exact the place is, in metres
+    if (v.isNotEmpty() && !looking && off > 300) p.box(GOLD) { words(w("This place is only approximate. Tap your right place on the map.", "यह जगह सिर्फ़ अंदाज़े से है। नक्शे पर अपनी सही जगह दबाइए।"), 18f, true) } else if (v.isNotEmpty() && !looking) p.box(mint) { words(w("Your place is saved.", "आपकी जगह जमा हो गई।"), 16f, true); words(w("Please check the answers below. You can change them.", "नीचे के जवाब देखिए। आप इन्हें बदल सकते हैं।"), 15f) } else if (looking) p.box(GOLD) { words(w("Finding your place…", "आपकी जगह ढूँढ रहे हैं…"), 19f, true); words(w("Stand under the open sky.", "खुले आसमान के नीचे खड़े रहिए।")) } else if (notFound) p.box(GOLD) { words(w("Your place was not found. Fill in the answers below.", "आपकी जगह नहीं मिली। नीचे के जवाब खुद भरिए।"), 18f, true) }
     if (!looking) line(p, if (v.isEmpty()) w("Use my location", "मेरी जगह भरिए") else w("Find my place again", "मेरी जगह फिर से ढूँढिए"), "loop") { find() }
-    val now = a("spot"); if (now.isNotEmpty() && !looking) { if (nearOf != now) lookAround(now) else if (villages.isNotEmpty()) { p.words(w("Which of these is your village?", "इनमें से आपका गाँव कौन सा है?"), 17f, true); villages.forEach { (s, km) -> option(p, s.village + ", " + say("{0} km", "{0} किमी", "%.1f".format(Locale.ENGLISH, km)), a("village") == s.village && a("district") == s.district, false) { put("state", s.state); put("district", s.district); put("block", s.block); put("village", s.village); redraw() } }; p.words(w("If it is not here, choose it below.", "यहाँ न हो, तो नीचे से चुनिए।"), 15f) } }
+    val now = a("spot"); if (now.isNotEmpty() && !looking) { placeMap(p, now, off > 300); if (nearOf != now) lookAround(now) else if (villages.isNotEmpty() && off <= 3000) { p.words(w("Which of these is your village?", "इनमें से आपका गाँव कौन सा है?"), 17f, true); villages.forEach { (s, km) -> option(p, if (s.city) say("{0} (city)", "{0} (शहर)", s.village) else s.village + ", " + say("{0} km", "{0} किमी", "%.1f".format(Locale.ENGLISH, km)), a("village") == s.village && a("district") == s.district, false) { put("state", s.state); put("district", s.district); put("block", s.block); put("village", s.village); redraw() } }; p.words(w("If it is not here, choose it below.", "यहाँ न हो, तो नीचे से चुनिए।"), 15f) } }
     if (looking) placeChanged = { near(30f)?.let { found(it) } } }
+/** The own place on the map. A tap on the map corrects it. */
+private fun MainActivity.placeMap(p: LinearLayout, now: String, rough: Boolean) { val here = spots(now).firstOrNull() ?: return; val m = MapView(this, mutableListOf(), here); m.frozen = true; m.closed = true; m.me = here; m.closer(if (rough) -4.0 else -1.5); m.pinned = { found(it.first, it.second, 1f) }; mapBox(p, m, 280)
+    if (!rough) p.words(w("If the point on the map is wrong, tap your right place.", "नक्शे पर निशान गलत हो, तो अपनी सही जगह दबाइए।"), 15f) }
 private var villages = emptyList<Pair<Spot, Double>>(); private var nearOf = ""
 /** The nearest villages, from the lists in the app. */
 private fun MainActivity.lookAround(spot: String) { val (lat, lon) = spot.split(" ").mapNotNull { it.toDoubleOrNull() }.takeIf { it.size == 2 } ?: return; nearOf = spot; villages = emptyList(); if (net.isShutdown) return
@@ -197,12 +205,14 @@ private fun age(l: Location) = (android.os.SystemClock.elapsedRealtimeNanos() - 
 private var denied = false   // the phone has asked once already
 /** Asks for the permission and for the location to be switched on. Then f. */
 internal fun MainActivity.located(f: () -> Unit) { val ok = has(android.Manifest.permission.ACCESS_FINE_LOCATION); if (!ok) { wantWalk = true; walkNow = { located(f) } }; if (!ok && !denied) { denied = true; return permit.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)) }; if (!ok || !LocationManagerCompat.isLocationEnabled(getSystemService(LocationManager::class.java))) return sheet { b -> b.space(6); b.gpsProblem(ok) }; startGps(); f() }
-private fun MainActivity.find() = located { looking = true; notFound = false; val here = pageNo; place = null; run { redraw(); startGps(); root.postDelayed({ if (looking) near(150f)?.let { found(it) } }, 5_000); root.postDelayed({ if (looking) near(3000f)?.let { found(it) } }, 12_000); root.postDelayed({ if (looking) { looking = false; notFound = true; if (at() == Screen.PQ && pageNo == here) { stopGps(); redraw() } } }, 45_000) } }
-private fun MainActivity.found(l: Location) { looking = false; placeChanged = null; stopGps(); put("spot", String.format(Locale.ENGLISH, "%.6f %.6f", l.latitude, l.longitude)); redraw(); address(l.latitude, l.longitude) }
+private fun MainActivity.find() = located { looking = true; notFound = false; val here = pageNo; place = null; run { redraw(); startGps(); root.postDelayed({ if (looking) near(150f)?.let { found(it) } }, 5_000); root.postDelayed({ if (looking) near(3000f)?.let { found(it) } }, 12_000); root.postDelayed({ if (looking) near(Float.MAX_VALUE)?.let { found(it) } }, 44_000); root.postDelayed({ if (looking) { looking = false; notFound = true; if (at() == Screen.PQ && pageNo == here) { stopGps(); redraw() } } }, 45_000) } }
+private fun MainActivity.found(l: Location) = found(l.latitude, l.longitude, l.accuracy)
+/** acc: how exact the place is, in metres. When it can be wrong by kilometres, nothing is filled in until the farmer taps the right place on the map. */
+private fun MainActivity.found(lat: Double, lon: Double, acc: Float) { looking = false; placeChanged = null; stopGps(); put("spot", String.format(Locale.ENGLISH, "%.6f %.6f", lat, lon)); put("spot_acc", "${Math.round(acc)}"); redraw(); if (acc <= 3000) address(lat, lon) }
 /** State, district, block and village, from the lists in the app. No internet is needed. In a big city the phone's own address service helps, if there is one. */
-private fun MainActivity.address(lat: Double, lon: Double) { if (net.isShutdown) return
+private fun MainActivity.address(lat: Double, lon: Double) { if (net.isShutdown) return; val spot = get()("spot"); val who = store.a["phone"]
     net.execute { val s = spotAt(lat, lon) { villageFile(it) } ?: return@execute; val city = if (s.village.isEmpty()) street(lat, lon) else null
-        runOnUiThread { if (isDestroyed) return@runOnUiThread; put("state", s.state); put("district", s.district); put("block", s.block.ifEmpty { city.orEmpty() }); put("village", s.village.ifEmpty { city.orEmpty() }); if (at() == Screen.PQ && sheet == null) redraw() } } }
+        runOnUiThread { if (isDestroyed || get()("spot") != spot || store.a["phone"] != who) return@runOnUiThread; put("state", s.state); put("district", s.district); put("block", s.block.ifEmpty { city.orEmpty() }); put("village", s.village.ifEmpty { city.orEmpty() }); if (at() == Screen.PQ && sheet == null) redraw() } } }
 @Suppress("DEPRECATION") private fun MainActivity.street(lat: Double, lon: Double): String? = if (!Geocoder.isPresent()) null else runCatching { Geocoder(this, Locale.ENGLISH).getFromLocation(lat, lon, 1)?.firstOrNull()?.let { it.subLocality ?: it.locality } }.getOrNull()
 private fun MainActivity.at() = at
 
@@ -246,6 +256,7 @@ private fun MainActivity.forward() { closeHelp(); if (walking) return talk(w("Fi
     if (marks.isNotEmpty()) { redraw(); return talk(if (marks.size == 1) marks.values.first() else w("Please look at the red lines.", "कृपया लाल लाइनें देखिए।"), "pen") }
     val odd = qs.firstOrNull { q -> val v = a(q.id); v.isNotEmpty() && !told(q) && q.odd(a, v) != null && a(q.id + "_ok") != v + q.odd(a, v) }
     if (odd != null) return sheet { b -> val why = odd.odd(a, a(odd.id))!!; b.space(6); b.head(odd.text); b.box(GOLD) { words(why) }; b.big(w("Change the answer", "जवाब बदलिए")) { closeHelp(); redraw() }; b.second(w("Yes, it is right", "हाँ, सही है")) { put(odd.id + "_ok", a(odd.id) + why); forward() } }
+    if (section === END && a("end_${endSeason(a).id}_same") == "no") fromPlan()
     if (section === FIVE) return if (missing(FIVE, a) == 0) submit() else fiveYears(a).firstOrNull { it.y == openYear && !seasonDone(it, a) }?.let { openSeason(it) } ?: go(Screen.YEARS)   // the next season of this year opens by itself
     val all = pages(section, a); val i = all.indexOfFirst { it.qs.map { q -> q.id } == now.qs.map { q -> q.id } }
     if (now.qs.any { it.id == "map" }) share()   // the advisor knows the field at once

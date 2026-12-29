@@ -1,45 +1,45 @@
-#Gangtok	88.45	27.24	0.37	0.16
-	Burtuk|Chandmari|Deorali|Gangtok|Namphong|Navey|Penlong|Samdur|Sichey|Tadong|Upper Tadong|Upper Tathangchen|Beng Khamdong|Lingdok|Pioneer Reserve|Shotak|Upper Burtuk|Upper Sichey	dnyVeWnRbTfqcFjPTh5eaU6SbSxsYwW5bvowZwdWaReDilq7
-Kabi Tingda	Namphong|Navey|Penlong|Lingdok|Shotak	Th5eaU6SbSxs
-Khamdong	Aritar|Beng|Chadey|Dung Dung|Namgeythang|Sakyong|Sirwani|Chisopani|Khamdong|Lingzey|Rabdang|Simik|Thangsing	DyS9F_GUGqcRC9M_IlD1HADFFlCi
-Martam	Marchak|Namli|Nazitam|Tirkutam|Tumlabong|Byang Sang|Chuba|Martam|Namin|Phengyong|Ranipool Forest Block|Tshalumthang	W4S5YvR_OMQxKjQYXBPC
-Nandok	Gnathang|Nandok|Tathangchen|Bhusuk|Kyongnosla Forest Block|Naitam|Namong|Rongyek|Syari	_YXccHXldQjY
-Rakdong Tintek	Samdong|Singbel|Tintek|Kambal|Patuk|Rakdong|Raleyhesey|Tumin|Tumin Forest Block	HXv6AMXjM4_m
-Ranka	Barbing|Chinzey|Luing|Rawtey Rumtek|Lingdum|Parbing|Ranka|Rey-Brock|Rey-Mindu|Sajong Rumtek|Sangtong	X_f6U1WUYOsNWJae
-#Mangan	88.46	27.38	0.19	0.36
-Chungthang	Chungthang|Lachen|Lachung|Shipgyer Forest Block|Shipyer	-_nxeG-Q
-Kabi Tingda	Chawang|Kabi|Labi|Men-Rongong|Phamtam|Tingda|Tumlong|Kabi Forest Block|Pani Phensong|Phodong|Rongong	s-Jmz_Eo5aIZ1MLIxWKz5OCZqjF5
-Mangan	Kazor|Meyong|Nampatam|Pakshep|Ringhim|Sentam|Singchit|Singhik|Lower Mangshila|Naga-Namgor|Namok|Ramthang|Swayam|Tanek|Tingchim|Toong|Upper Mangshila|Zimchung	bMXrs6aqdKR2gHXGdxUSkcZCnOY8gUZJ
-Passingdang	Lingdem|Lingdong|Lingthem|Lum|Salim Pakyal|Barfok|Gnon Sandong|Gor Taryang|Hee Gyathang|Lingzya|Lower Dzongu Forest Block|Pentong|Salimpakyel|Sangtok Sagyong|Tingbong	BNcCT8WmNFZeLIBJilcL
-#Namchi	88.28	27.09	0.22	0.29
+#Gangtok	88.45	27.23	0.4	0.18
+	Burtuk|Chandmari|Deorali|Gangtok|Namphong|Navey|Penlong|Samdur|Sichey|Tadong|Upper Tadong|Upper Tathangchen|Chumikteng|monastere de Rumteck|Beng Khamdong|Lingdok|Pioneer Reserve|Shotak|Upper Burtuk|Upper Sichey	bZwTcEmdZQfsZ-i4SD2pYW3XZPvuW5X6ZqnyX0dpYTeRf_ptqBwZYTkO
+Kabi Tingda	Namphong|Navey|Penlong|Lingdok|Shotak	SD2pYW3XZPvu
+Khamdong	Aritar|Beng|Chadey|Dung Dung|Namgeythang|Sakyong|Sirwani|Singtam|Burung|Lingtse|Sumin|Chisopani|Khamdong|Lingzey|Rabdang|Simik|Thangsing	DgUaFiJLGKcrCvPGH8G9GeGTFKFzIRBqL4GDLZAxNxDu
+Martam	Marchak|Namli|Nazitam|Tirkutam|Tumlabong|Byang Sang|Chuba|Martam|Namin|Phengyong|Ranipool Forest Block|Tshalumthang	VKUWW4TjNISdJwSHVTQ7
+Nandok	Gnathang|Nandok|Tathangchen|Chhanggu|Tekhug|Chho Thuibe|Thegu|Kupup|Bhusuk|Kyongnosla Forest Block|Naitam|Namong|Rongyek|Syari	6oYZaAYhbEjAzl0M4lzW7f3K2fy__An-
+Rakdong Tintek	Samdong|Singbel|Tintek|Dikchu|Kambal|Patuk|Rakdong|Raleyhesey|Tumin|Tumin Forest Block	G0uJALYfL68FIB9p
+Ranka	Barbing|Chinzey|Luing|Rawtey Rumtek|Lingdum|Parbing|Ranka|Rey-Brock|Rey-Mindu|Sajong Rumtek|Sangtong	WMf7TRXZWaq2UfbF
+#Mangan	88.4	27.38	0.33	0.41
+Chungthang	Chungthang|Lachen|Lema|Jakthang|Zema|Lachung|Shipgyer Forest Block|Shipyer	v5i7c92q-zq6M7-8bD7N
+Kabi Tingda	Chawang|Kabi|Labi|Men-Rongong|Phamtam|Tingda|Tumlong|Phensang|Kabi Forest Block|Pani Phensong|Phodong|Rongong	liIbpkEEssHYqQJxoDJfslCGkIFLoXGY
+Mangan	Kazor|Meyong|Nampatam|Pakshep|Ringhim|Sentam|Singchit|Singhik|Nagg Tel|Lower Mangshila|Naga-Namgor|Namok|Ramthang|Swayam|Tanek|Tingchim|Toong|Upper Mangshila|Zimchung	bSUylfXacbPreIUScxR0gnV_iOV5ePWFqZYo
+Passingdang	Lingdem|Lingdong|Lingthem|Lum|Salim Pakyal|Mangan|Sakyong|Barfok|Gnon Sandong|Gor Taryang|Hee Gyathang|Lingzya|Lower Dzongu Forest Block|Pentong|Salimpakyel|Sangtok Sagyong|Tingbong	MVYnXHT2TKWXSCBAfjYvXrUPAAdI
+#Namchi	88.26	27.03	0.32	0.35
 	Gumpa Ghurpisey|Jorethang Bazar|Malli Bazar|Namchi Bazar|New Sada|Pabung|Sanghanath	
-Jorethang	Chisopani|Denchung|Dhargaon|Tinik|Dorop|Jorethang Forest Block|Poklok|Salghari	HwNDSiQYmyDfJWOu
-Namchi	Boomtar|Bul|Jaubari|Kamrang|Kitam|Kopchey|Maniram|Manpur|Mikkhola|Pabong|Pakjer|Palum|Rong|Shyampani|Singtam|Tinzir|Assangthan|Chemchey|Damthang|Goom|Mamley|Phalidara|Salleybong|Sangbung|Singthang|Sorok|Tingrithang	ajOmiUOohBaLUCViUpG2XQOQl6NkT_IEUqLAWwYjRTYhZtMejgOUQEKFb5MdWWRT
-Namthang	Bikmat|Burul|Karek|Nagi|Paleytam|Phong|Rabikhola|Turung|Chuba|Donok|Kabrey|Kateng Bokrong|Khanamtek|Majhitar Forest Block|Mamring|Maneydara|Nalam-Kolpong|Namthang Forest Block|Nijarmeng|Pamphok|Passi|Perbing|Ramang|Rateypani|Tangzi	w-Nt0OYK36WQ1aSY3qP-y3UJqfOS_dNK
-Ravangla	Bakhim|Dalep|Jarrong|Kewzing|Legship|Lingding|Rayong|Tinkitam|Barfung|Borong|Deythang|Kewzing Forest Block|Lingzo|Namlung|Phamtam|Polok|Rabong|Rabong Bazar|Rabong Forest Block|Ralang Forest Block|Ralong|Sada|Sangmo	TArwMjtNLOwEKlp0ANqxM8yxJnicOng7
-Sumbuk	Kamaray|Melli|Mellidara|Panchgharey|Rabitar|Sumbuk|Kartikey|Kerbari|Lungchuk|Paiyong|Ramabung|Sadam|Sukrabarey|Suntaley|Turuk	jJC4z3ARryCmjICIp6LscyFd
-Temi	Aifaltar|Bermiok|Gangchung|Namphing|Rashep|Tanak|Temi|Tokal|Tokdey|Tshalamthang|Ben|Deu|Doring|Namprik|Pabung (Gangchung)|Tarku|Thangsing	sfgM29eDxQe_6yer2thZwkhprehK2tfZ12ef5Jbp
-Wok	Omchu|Wak|Chumlok|Hingdam|Lamaten|Mangbrue|Sanghanath|Tingmo	RfcKUWao
-Yangang	Kau|Lingi|Lower Paiyong|Namphok|Pepthang|Satam|Tokday|Upper Paiyong|Yangang|Gagyong|Kolthang|Lingmo|Lingmo Forest Block|Mangzing|Niyabrum|Rangang|Sokpay|Sripatam|Yanggang Forest Block	xc6t44950UFCuVra4Z4hkwqH12efxwDGoJsu
-#Gyalshing	88.11	27.24	0.22	0.16
-Arithang Chongrang	Arithang|Dhupidara|Labdang|Labing|Lasso|Mangnam|Narkhola|Tashiding|Chongrang|Gangyap|Gerethang|Kongri	3SrF50-r4V8qhjszyGjq-Q2i7U7jzqhF
-Dentam	Dentam|Karmatar|Liching|Lungzik|Sangkhu|Sardong|Srinagi|Begha|Bongten|Gyaten|Hee|Maneybong|Mangmo|Radukhandu|Sapong|Sopakha	JZGwARP2ZbQfX7L1HMBjYbRfNBMg
-Gyalshing	Bhaluthang|Darap|Gyalsing|Kyongsa|Lingchom|Nambu|Singyang|Yangthang|Chumbong|Naku|Omchung|Pelling Forest Block|Sindrang|Sindrangbong|Tikjya|Unglok|Yangtey	n2eLWNbZq6UIowVMb2NRO1d6qPg9ldRd
-Hee Martam	Chingthang|Hee Patal|Martam|Megyong|Meyong|Pechrek|Barphok|Bermiok|Berthang	w2IuZjDSg_FmzQGp1yENZrIW
-Yuksom	Dubdi|Melli|Timbrong|Topung|Tsozo|Yuksom|Khechepery Forest Block|Khechodpalri|Melli-Aching|Melli-Singlitam|Thingling-I|Thingling-II	i7ymdeh-StgNUxg6bNtwgpzq
-#Pakyong	88.55	27.17	0.23	0.11
+Jorethang	Chisopani|Denchung|Dhargaon|Tinik|Salghari|Nayabazar|Chautare|Dhaphgaon|Asangthang|Namrek|Jorthang|Baisalu|Samdong|Karmatar|Dorop|Jorethang Forest Block|Poklok	JVVyQvYieqN3KbXLJ9UeD9VVJ0ZsNOY7OUWlBXUAFXSHHgTZMnVsAhQ4
+Namchi	Boomtar|Bul|Jaubari|Kamrang|Kitam|Kopchey|Maniram|Manpur|Mikkhola|Pabong|Pakjer|Palum|Rong|Shyampani|Singtam|Tinzir|Damthang|Salleybong|Namchi|Jorethang|Takdah|Manjhitar|Dawaipani|Manadanda|Gom|Lungchauk|Phalidanda|Khanigaon|Dumra|Ranguthang|Manedanda|Chimche|Simkharka|Khop|Parbing|Shupa|Mungram|Assangthan|Chemchey|Goom|Mamley|Phalidara|Sangbung|Singthang|Sorok|Tingrithang	WQXEbmXGatgqRxc0SMQpT_WyeEWNRvRqSNUFTpfUP5fSVrVTcaW1PDTUXLVSTXZTadkzX0W2UwYrMqOEOQE3NjQSLxDLNCGoQBQXZPSdZ-ZkWXcgPcdMVneRXufWWtigcgnUeceddpbdg0Z9bxTG
+Namthang	Bikmat|Burul|Karek|Nagi|Paleytam|Phong|Rabikhola|Turung|Rateypani|Tangzi|Rangpo|Rambeng|Tingling|Lingang|Ramaram|Pusi|Lingthing|Kateng|Ramphuk|Nalam|Tekgairi|Suiram|Kopre|Kumlate|Khanigaon|Majhitar|Jitlang|Mangreng|Kasur|Barmek|Sangsar|Payong|Santuk|Chuba|Donok|Kabrey|Kateng Bokrong|Khanamtek|Majhitar Forest Block|Mamring|Maneydara|Nalam-Kolpong|Namthang Forest Block|Nijarmeng|Pamphok|Passi|Perbing|Ramang	lrWVn6e_qcdaouaMqRYNm-bqhNWzvoV4kPUGm8YW2ta8i9faloejidb3kFXjlPSkq0SyqZVLspU8sTW_uQXnllaCrPbbt0aj0zeEw9cU2Acj0HaTyzXg8jSu2CQ2-_N5_bKI
+Ravangla	Bakhim|Dalep|Jarrong|Kewzing|Legship|Lingding|Rayong|Tinkitam|Sosing|Subuk|Namgaon|Ravangla|Barfung|Borong|Deythang|Kewzing Forest Block|Lingzo|Namlung|Phamtam|Polok|Rabong|Rabong Bazar|Rabong Forest Block|Ralang Forest Block|Ralong|Sada|Sangmo	REvOMowbLuyzLRtnEJuaM51CKnngODmQSstsMKkTQ3ngUtyc
+Sumbuk	Kamaray|Melli|Mellidara|Panchgharey|Rabitar|Sumbuk|Paiyong|Bara Mangwa|Chidam|Lingling|Chhota Mangwa|Lamahata|Rambabong|Kerabari|Mangwa Jhora|Takling|Bhutan Darbar|Bhalukhop|Kubnegaon|Sindibung|Kartikey|Kerbari|Lungchuk|Ramabung|Sadam|Sukrabarey|Suntaley|Turuk	cKNWnqLMiGNIcJMvg0UqXyPflyORfpGmgWRFWKAvZ_ECSHE9gHPIiBLPhzGwehDyu_I6uXK3kvMSyCHb
+Temi	Aifaltar|Bermiok|Gangchung|Namphing|Rashep|Tanak|Temi|Tokal|Tokdey|Tshalamthang|Raigaon|Daring|Silingi|Burdang|Dintam|Ralong|Pendam|Duga|San Khu|Ben|Deu|Doring|Namprik|Pabung (Gangchung)|Tarku|Thangsing	illppyj3l3kpsakYpnmplZm2h5mcpnk_pBkPrSh4hgj9njmDvSgtudiWf8oByPiD0che2oe9zJfD
+Wok	Omchu|Wak|Chumlok|Hingdam|Lamaten|Mangbrue|Sanghanath|Tingmo	QBiTR_hC
+Yangang	Kau|Lingi|Lower Paiyong|Namphok|Pepthang|Satam|Tokday|Upper Paiyong|Yangang|Sangse|Dalapchand|Lole|Ichha|Gagyong|Kolthang|Lingmo|Lingmo Forest Block|Mangzing|Niyabrum|Rangang|Sokpay|Sripatam|Yanggang Forest Block	l_7nrG-Qn-PJj2u8qx5zdRt3pBkPmNNifmwBuPOK80LL8uHh2bIk
+#Gyalshing	88.08	27.21	0.25	0.19
+Arithang Chongrang	Arithang|Dhupidara|Labdang|Labing|Lasso|Mangnam|Narkhola|Tashiding|Chongrang|Gangyap|Gerethang|Kongri	4VuY6j-45Q9MlNv1zxoI-d4C748Q1Jl9
+Dentam	Dentam|Karmatar|Liching|Lungzik|Sangkhu|Sardong|Srinagi|Singtam|Bhalukhop|Begha|Bongten|Gyaten|Hee|Maneybong|Mangmo|Radukhandu|Sapong|Sopakha	P8PyH6XceDX_cvUEOALadLY1TIUoABWEYeLN
+Gyalshing	Bhaluthang|Darap|Gyalsing|Kyongsa|Lingchom|Nambu|Singyang|Yangthang|Pelling|Chumbong|Naku|Omchung|Pelling Forest Block|Sindrang|Sindrangbong|Tikjya|Unglok|Yangtey	qvjhbOhLtcbDrib8gMVSUvjSs2l3opYznFe2
+Hee Martam	Chingthang|Hee Patal|Martam|Megyong|Meyong|Pechrek|Barmiak|Sirbatam|Namgaon|Barphok|Bermiok|Berthang	yqRceKM3ktO00yPs3ANpeRRIoGNEhXBhzTJu
+Yuksom	Dubdi|Melli|Timbrong|Topung|Tsozo|Yuksom|Khechepery Forest Block|Khechodpalri|Melli-Aching|Melli-Singlitam|Thingling-I|Thingling-II	ma0thnmtYJlOZ9l0fnwoka1n
+#Pakyong	88.54	27.08	0.26	0.2
 	Arithang|Nagar Panchayat|Rangpo|Singtam	
-Duga	Pachak|Central Pandam|Kamarey Bhasmey|Sajong|West Pandam	Esbz
-Namcheybong	Lingzey|Mangthang|Aho|Assam|Changey-Santi|Chota Singtam|Lingchey|Namcheybong|Sumin|Yangtam	PF_DBGwV
+Duga	Pachak|Central Pandam|Kamarey Bhasmey|Sajong|West Pandam	GnsF
+Namcheybong	Lingzey|Mangthang|Aho|Assam|Changey-Santi|Chota Singtam|Lingchey|Namcheybong|Sumin|Yangtam	Pz_eDb3Y
 Nandok	Assam Lingzey Forest Block	
-Pakyong	Amba|Dikling|Kartok|Lossing|Pacheykhani|Pakyong Bazar|Taza|Bering|Chalamthang|Dikling-Pacheykhani|East Pendam|Pachey|Pakyong Forest Block|Tarethang	VNXWLakoLMlbNuZCQCZHNSqqTHYH
-Parkha	Latuk|Machong|Parakha|Thekabong|Chuchenpheri|Linkey|Pathing Forest Block|Riwa	sm9Nhyiyg5qZfvtS
-Reghu	Changeylakha|Chujachen|Lamaten|Lingtam|Phadamchen|Premlakha|Rolep|Rongli Bazar|Singaneybas|Subaneydara|Dalapchand|North Regu|Phademchen Forest Block|Rongli Forest Block|South Regu	osPeocXhvqjV0yhe8mnb_-gutz5KptTE4AbY1zd3
-Rhenock	Aritar|Rhenock|Mulukey|Rhenock Bazar|Rhenock Forest Block|Sudunglakha|Tarpin	gFI1a7Ey
-#Soreng	88.08	27.14	0.24	0.11
-Baiguney	Gelling|Mabong|Samsing|Segeng|Zoom	zsL06Oa1
-Chumbong Chakung	Chakung|Arubotey|Chota Samdong|Chumbong|Mendo-Gaon	ruGJ
-Daramdin	Bhareng|Burikhop|Burikhop (Rumbuk)|Lower Fambong|Ribdi|Dhallan (Daramdin)|Dodak|Lungchok|Okhrey|Rumbuk|Salandang|Siktam|Tikpur|Upper Fambong	CrTxYFW4YFW4P_BEHTRG
-Kaluk	Boom|Rinchenpong|Bara Samdong|Deythang|Hathidung|Jeel|Reshi|Sangadorji|Sribadam|Sribadam Forest Block|Tadong	q_vUy58F
-Mangalbarey	Chuchen|Kamling|Pareng-Gaon|Suldung|Khanisherbong|Suntaley|Takothang|Tinzerbung	7Gl_-ze1xmke-wm_
-Soreng	Karthok|Malbasey|Singling|Soreng|Tharpu|Nayabazar Forest Block|Timburbong	v2-clZNIfLVagsQ4eBBR
+Pakyong	Amba|Dikling|Kartok|Lossing|Pacheykhani|Pakyong Bazar|Taza|Pedong|Budang|Damiakha|Gangate|Sajong|Komer|Mansong|Sakyang|Dolep|Kashyem|Bhasme|Takchhong|Padamche|Mamje|Dugalakha|Mamring|Pache|Pirik|Bintar|Bering|Chalamthang|Dikling-Pacheykhani|East Pendam|Pachey|Pakyong Forest Block|Tarethang	VOpoMjw8MXxYOmqkQpqnON0QTXqDSVXqB6r5InvyBjkyCen3F1nmGbafPBPpVsdzQGfFLjl2aJqcJtoTLtsfQlxPV7vnSF0wKX0tMTYR
+Parkha	Latuk|Machong|Parakha|Thekabong|Bara Pathing|Lingtse|Dangrang|Chuchenpheri|Linkey|Pathing Forest Block|Riwa	p6-dgWv7fk0Hei1tmJ03b_zEdEr3
+Reghu	Changeylakha|Chujachen|Lamaten|Lingtam|Phadamchen|Premlakha|Rolep|Rongli Bazar|Singaneybas|Subaneydara|Lungthu|Chhota Pathing|Dolepchand|Taksing|Lingsekha|Change|Kolbung|Lingse|Samphung|Songllaka|Rigu|Chentang|Zeluk|Dalapchand|North Regu|Phademchen Forest Block|Rongli Forest Block|South Regu	mdlTmPpvsowOxKvN4Eye7Duyq-8PnXnS0Ar2yDtO_x9SlIwKhakwmLZIgsWZjVQmiDKegkOueLJDr8m6vgo7sU1E7t21
+Rhenock	Aritar|Rhenock|Lava|Lingsey|Mirik|Menjong|Algara|Suntalitar|Kyongsa|Ladam|Gandok|Kagye|Mariya|Mulukey|Rhenock Bazar|Rhenock Forest Block|Sudunglakha|Tarpin	e2hqaSfbd9B6hFaWQKELMOFlLaLnbvlsdXdIdsW1bYZYbxTlZ-Ox
+#Soreng	88.06	27.12	0.26	0.13
+Baiguney	Gelling|Mabong|Samsing|Segeng|Zoom	0pT26qgj
+Chumbong Chakung	Chakung|Arubotey|Chota Samdong|Chumbong|Mendo-Gaon	tSPD
+Daramdin	Bhareng|Burikhop|Burikhop (Rumbuk)|Lower Fambong|Ribdi|Sombari|Ramman|Dandagaon|Phedigaon|Shepi|Akhria|Rambuk|Haltu|Tarebhir|Thungling|Karthuk|Dhallan (Daramdin)|Dodak|Lungchok|Okhrey|Rumbuk|Salandang|Siktam|Tikpur|Upper Fambong	HZakbJdNbJdNTrKwLqYUWRJ-FkRRF5KaBvFlGLDpLoJ_XmPaFddlXAbebLV1bZQc
+Kaluk	Boom|Rinchenpong|Tadung|Kaluk|Bara Samdong|Deythang|Hathidung|Jeel|Reshi|Sangadorji|Sribadam|Sribadam Forest Block|Tadong	smx4z58rtK4Svt2y
+Mangalbarey	Chuchen|Kamling|Pareng-Gaon|Suldung|Suntaley|Tamthuk|Arubote|Hathidhunga|Rishi|Mangbir|Ungku|Siging|Shribong|Khanisherbong|Takothang|Tinzerbung	7ep_-5j7ytot-2q10XbLtlgftXae0xvH85v84snw3ih-2vdUvTWg
+Soreng	Karthok|Malbasey|Singling|Soreng|Tharpu|Naya Bazar|Dethang|Phunsebong|Samdong|Parvatia|Timorbong|Pagigaon|Mangorjang|Baijak|Malidang|Singrep|Nayabazar Forest Block|Timburbong	xF-rncU9htb9jGYIgoK7sPFVo3p-mil6pkfUnma-eWSrpMPGi-Nuc7LVn5K_qKIu

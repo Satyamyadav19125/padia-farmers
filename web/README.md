@@ -32,6 +32,7 @@ and start with `ADVISER=on`. `npm run dev` works without all this.
 | `app.js`, `style.css` | the pages and the look |
 | `project.js` | questions, rules, farm ID |
 | `lang.js`, `names.js`, `words.json` | languages, names in every script, sentences only of the website |
-| `places.js`, `map.js` | villages near the farmer, satellite map |
+| `places.js`, `map.js` | towns and villages near the farmer (Local Government Directory, and GeoNames, CC BY 4.0), satellite map |
 | `adviser.js`, `../api/adviser.mjs` | search in the stored answers; answers of the AI |
+| `mine.js`, `../app/src/main/assets/mine.txt` | questions about the farmer's own answers. They are answered in the browser and never sent anywhere |
 | `store.js`, `sw.js` | answers and photos in the browser, opening without internet |

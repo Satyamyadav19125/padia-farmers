@@ -5,8 +5,8 @@ import java.util.TimeZone
 
 /* All questions of Padia Farmers, in order, as data. The farmer answers them alone, so the words are short and simple.
    The pages are in ProjectPages.kt. In the store every answer has "p." in front of its name. */
-/** HEAD: a heading. KNOWN: what is already known about the farmer. COUNT: a number with plus and minus. CROPS: the crops of one season, each with its acres and its variety. FOOD: the fertilisers of a crop, each with the bags and the weight of a bag. PIN: the place of the pipe on the map. FIND: the way to the pipe. WHERE: the place of a reading. */
-enum class K { HEAD, KNOWN, NOTE, PICK, MANY, YES, TEXT, PHONE, NUM, COUNT, AMOUNT, FOOD, DATE, LIST, CROPS, PLACE, MAP, PHOTO, SIGN, PIN, FIND, WHERE }
+/** HEAD: a heading. KNOWN: what is already known about the farmer. COUNT: a number with plus and minus. CROPS: the crops of one season, each with its acres and its variety. FOOD: the fertilisers of a crop, each with the bags and the weight of a bag. PIN: the place of the pipe on the map. FIND: the way to the pipe. WHERE: the place of a reading, filled in by itself. TOLD: what was already answered in another part. */
+enum class K { HEAD, KNOWN, NOTE, PICK, MANY, YES, TEXT, PHONE, NUM, COUNT, AMOUNT, FOOD, DATE, LIST, CROPS, PLACE, MAP, PHOTO, SIGN, PIN, FIND, WHERE, TOLD }
 
 /** The answers. An answer that is not given is "". */
 typealias A = (String) -> String
@@ -16,7 +16,7 @@ private val FINE: (A, String) -> String? = { _, _ -> null }
 
 /** One question. of: what stands in {0}, {1}. land: the answer with the acres of this crop. need: when it is asked. wrong: the answer is not possible. odd: the answer is unusual and has to be confirmed. */
 class P(val id: String, val kind: K, private val en: String, private val hi: String, private val hintEn: String = "", private val hintHi: String = "",
-        val opts: List<O> = emptyList(), val units: List<Unit1> = emptyList(), val max: Int = 80, val digits: Boolean = false, val must: Boolean = true, private val of: List<Any> = emptyList(), private val hintOf: List<Any> = emptyList(), val on: When? = null, val land: String = "",
+        val opts: List<O> = emptyList(), val units: List<Unit1> = emptyList(), val max: Int = 80, val digits: Boolean = false, val must: Boolean = true, private val of: List<Any> = emptyList(), private val hintOf: List<Any> = emptyList(), val on: When? = null, val land: String = "", val list: List<P> = emptyList(),
         val need: (A) -> Boolean = ALWAYS, val wrong: (A, String) -> String? = FINE, val odd: (A, String) -> String? = FINE) {
     val text get() = say(en, hi, *of.toTypedArray()); val hint get() = if (hintOf.any { it == "" }) "" else say(hintEn, hintHi, *hintOf.toTypedArray())
 }
@@ -194,15 +194,31 @@ private fun farmKyc(a: A) = listOf(
 /* ---------- 5 and 7: baseline survey and the survey at the end of the season ---------- */
 private fun fiveYearCrops(a: A) = fiveYears(a).map { s -> Page(crops("crops_${s.id}", s, "{0}: which crops did you grow?", "{0}: आपने कौन सी फ़सलें लगाईं?", "Choose the crop, then its acres and its variety. You can add more than one crop.", "फ़सल चुनिए, फिर उसके एकड़ और किस्म। एक से ज़्यादा फ़सल जोड़ सकते हैं।")) }
 /** Every season of the last year is asked by itself. Nothing is taken over from the five years. */
-private fun lastYearCrops(a: A): List<Page> = lastYear(a).flatMap { s -> val key = "last_${s.id}"; listOf(Page(crops(key, s, "{0}: which crops did you grow?", "{0}: आपने कौन सी फ़सलें लगाईं?", "Choose the crop, then its acres and its variety. You can add more than one crop.", "फ़सल चुनिए, फिर उसके एकड़ और किस्म। एक से ज़्यादा फ़सल जोड़ सकते हैं।"))) + grown(a, key).flatMap { c -> val id = "last_${s.id}_$c"; val rice = c in RICE; val before = listOf("${id}_sown"); val land = "${key}_a_$c"
+private fun lastYearCrops(a: A): List<Page> = lastYear(a).flatMap { lastSeason(a, it) }
+private fun lastSeason(a: A, s: When): List<Page> { val key = "last_${s.id}"; return listOf(Page(crops(key, s, "{0}: which crops did you grow?", "{0}: आपने कौन सी फ़सलें लगाईं?", "Choose the crop, then its acres and its variety. You can add more than one crop.", "फ़सल चुनिए, फिर उसके एकड़ और किस्म। एक से ज़्यादा फ़सल जोड़ सकते हैं।"))) + grown(a, key).flatMap { c -> val id = "last_${s.id}_$c"; val rice = c in RICE; val before = listOf("${id}_sown"); val land = "${key}_a_$c"
         listOf(Page(listOf(head(a, key, c, s), date("${id}_sown", s, c, "When did you sow?", "बुवाई कब की?", past = true)) + (if (rice) listOf(date("${id}_planted", s, c, "When did you transplant?", "रोपाई कब की?", before, true)) else emptyList()) + date("${id}_cut", s, c, "When did you harvest?", "कटाई कब की?", listOf("${id}_planted") + before, true) + yieldOf("${id}_yield", c, cropName(a, key, c), land, "What was the yield of {0} from one acre?", "एक एकड़ से {0} की पैदावार कितनी हुई?")),
             Page(head(a, key, c, s), feed("${id}_food", c, land, "Which fertilisers did you use?", "कौन सी खाद डाली?"))) } }
 /** The season has not started yet, so no answer is compulsory. */
-private fun comingYearCrops(a: A) = comingYear(a).flatMap { s -> val key = "crops_${s.id}"; listOf(Page(crops(key, s, "{0}: which crops will you grow?", "{0}: आप कौन सी फ़सलें लगाएँगे?", "Fill in only what you know today. You can leave everything empty.", "आज जो पता हो, वही भरिए। सब कुछ खाली भी छोड़ सकते हैं।", must = false))) + grown(a, key).flatMap { c -> val id = "plan_${s.id}_$c"; val rice = c in RICE; val land = "${key}_a_$c"
+private fun comingYearCrops(a: A) = comingYear(a).flatMap { planSeason(a, it) }
+private fun planSeason(a: A, s: When): List<Page> { val key = "crops_${s.id}"; return listOf(Page(crops(key, s, "{0}: which crops will you grow?", "{0}: आप कौन सी फ़सलें लगाएँगे?", "Fill in only what you know today. You can leave everything empty.", "आज जो पता हो, वही भरिए। सब कुछ खाली भी छोड़ सकते हैं।", must = false))) + grown(a, key).flatMap { c -> val id = "plan_${s.id}_$c"; val rice = c in RICE; val land = "${key}_a_$c"
     listOf(Page(head(a, key, c, s), if (rice) date("${id}_planted", s, c, "When will you transplant?", "रोपाई कब करेंगे?", must = false) else date("${id}_planted", s, c, "When will you sow?", "बुवाई कब करेंगे?", must = false), feed("${id}_food", c, land, "Which fertilisers will you use?", "कौन सी खाद डालेंगे?", must = false)),
         Page(listOf(head(a, key, c, s)) + (if (rice) listOf(date("${id}_flower", s, c, "When will it flower?", "फूल कब आएँगे?", listOf("${id}_planted"), must = false)) else emptyList()) + date("${id}_cut", s, c, "When will you harvest?", "कटाई कब करेंगे?", listOf("${id}_flower", "${id}_planted"), must = false) + yieldOf("${id}_yield", c, cropName(a, key, c), land, "What yield of {0} do you expect from one acre?", "एक एकड़ से {0} की कितनी पैदावार की उम्मीद है?", false))) } }
-/** The paddy season of the project year. The farmer fills it in when the harvest is over; the plan is already there and can be changed. */
-private fun endOfSeason(a: A): List<Page> { val s = When(year(a), 'k'); val key = "end_${s.id}"; return listOf(Page(crops(key, s, "{0}: which crops did you grow?", "{0}: आपने कौन सी फ़सलें लगाईं?", "Fill this in after the harvest. What you planned is already here. Change it if it was different.", "इसे कटाई के बाद भरिए। आपकी योजना पहले से भरी है। कुछ अलग हुआ, तो बदलिए।"))) + grown(a, key).flatMap { c -> val id = "${key}_$c"; val rice = c in RICE; val land = "${key}_a_$c"
+/** The survey at the end of the season is about the paddy season of this year, never about one that comes later. */
+fun endSeason(a: A) = When(minOf(year(a), Calendar.getInstance().get(Calendar.YEAR)), 'k')
+/** Nothing is asked twice: what the baseline survey already has is only shown. A plan counts when the farmer says that the season went like it. */
+private fun endOfSeason(a: A): List<Page> { val s = endSeason(a); val key = "end_${s.id}"; val was = "last_${s.id}"; val plan = "crops_${s.id}"
+    fun shown(l: List<Page>, nothing: Boolean = false) = P("", K.TOLD, "You have already told us this", "यह आप पहले बता चुके हैं", if (nothing) "There is nothing more to ask for this season." else "", if (nothing) "इस सीज़न के लिए और कोई सवाल नहीं है।" else "", list = l.flatMap { it.qs })
+    fun bloom(c: String, vararg after: String) = date("${key}_${c}_flower", s, c, "When did it flower?", "फूल कब आए?", after.toList(), done = true)
+    if (s.y < year(a) && a(was) != "") { val more = grown(a, was).filter { it in RICE }.map { c -> Page(head(a, was, c, s), bloom(c, "${was}_${c}_planted", "${was}_${c}_sown")) }; return listOf(Page(shown(lastSeason(a, s), more.isEmpty()))) + more }
+    val planned = s.y == year(a) && grown(a, plan).isNotEmpty(); val same = a("${key}_same")
+    val first = Page(shown(planSeason(a, s)), P("${key}_same", K.YES, "Did the season go as you planned?", "क्या सीज़न आपकी योजना के अनुसार रहा?", "If you tap Yes, we do not ask these things again.", "हाँ दबाने पर ये बातें फिर नहीं पूछी जाएँगी।"))
+    if (planned && same == "") return listOf(first)
+    if (planned && same == "yes") return listOf(first) + grown(a, plan).flatMap { c -> val p = "plan_${s.id}_$c"; val id = "${key}_$c"; val land = "${plan}_a_$c"; fun gap(k: String, q: () -> P) = if (a("${p}_$k") == "") listOf(q()) else emptyList()
+    fun had(k: String) = arrayOf("${id}_$k", "${p}_$k")
+        val days = (if (c in RICE) listOf(date("${id}_sown", s, c, "When did you sow?", "बुवाई कब की?", done = true)) + gap("planted") { date("${id}_planted", s, c, "When did you transplant?", "रोपाई कब की?", listOf("${id}_sown"), done = true) } + gap("flower") { bloom(c, *had("planted")) } else gap("planted") { date("${id}_planted", s, c, "When did you sow?", "बुवाई कब की?", done = true) }) +
+            gap("cut") { date("${id}_cut", s, c, "When did you harvest?", "कटाई कब की?", listOf(*had("flower"), *had("planted"), "${id}_sown"), done = true) }
+        listOf(days, gap("food") { feed("${id}_food", c, land, "Which fertilisers did you use?", "कौन सी खाद डाली?") }, gap("yield") { yieldOf("${id}_yield", c, cropName(a, plan, c), land, "What was the yield of {0} from one acre?", "एक एकड़ से {0} की पैदावार कितनी हुई?") }).filter { it.isNotEmpty() }.map { Page(listOf(head(a, plan, c, s)) + it) } }
+    return (if (planned) listOf(first) else emptyList()) + listOf(Page(crops(key, s, "{0}: which crops did you grow?", "{0}: आपने कौन सी फ़सलें लगाईं?", "Choose the crop, then its acres and its variety. You can add more than one crop.", "फ़सल चुनिए, फिर उसके एकड़ और किस्म। एक से ज़्यादा फ़सल जोड़ सकते हैं।"))) + grown(a, key).flatMap { c -> val id = "${key}_$c"; val rice = c in RICE; val land = "${key}_a_$c"
     listOf(Page(listOf(head(a, key, c, s), date("${id}_sown", s, c, "When did you sow?", "बुवाई कब की?", done = true)) + (if (rice) listOf(date("${id}_planted", s, c, "When did you transplant?", "रोपाई कब की?", listOf("${id}_sown"), done = true), date("${id}_flower", s, c, "When did it flower?", "फूल कब आए?", listOf("${id}_planted"), done = true)) else emptyList()) + date("${id}_cut", s, c, "When did you harvest?", "कटाई कब की?", listOf("${id}_flower", "${id}_sown"), done = true)),
         Page(head(a, key, c, s), feed("${id}_food", c, land, "Which fertilisers did you use?", "कौन सी खाद डाली?")),
         Page(head(a, key, c, s), yieldOf("${id}_yield", c, cropName(a, key, c), land, "What was the yield of {0} from one acre?", "एक एकड़ से {0} की पैदावार कितनी हुई?"))) } }
@@ -233,7 +249,7 @@ val READ = Sec("read", "Take a reading", "नाप लीजिए", "pen") { l
     Page(P("r_in", K.NUM, "How many cm of water are in the pipe?", "पाइप के अंदर कितने सेमी पानी है?", "Put the scale into the pipe, down to the bottom. Read the number where the water ends. Write 0 if there is no water.", "स्केल को पाइप में नीचे तक डालिए। जहाँ तक पानी है, वह नंबर पढ़िए। पानी न हो, तो 0 लिखिए।", max = 4, wrong = { _, v -> tooLong(v) })),
     Page(P("r_photo", K.PHOTO, "Photo of the scale inside the pipe", "पाइप के अंदर स्केल की फ़ोटो")),
     Page(P("r_around", K.PHOTO, "Photo of the field around the pipe", "पाइप के आसपास के खेत की फ़ोटो", "You can leave this empty.", "आप इसे खाली छोड़ सकते हैं।", must = false), P("r_note", K.TEXT, "Do you want to add something?", "क्या आप कुछ और बताना चाहते हैं?", "You can leave this empty.", "आप इसे खाली छोड़ सकते हैं।", must = false, max = 200)),
-    Page(P("r_gps", K.WHERE, "Save the place of this reading", "इस नाप की जगह जमा कीजिए", "Stay next to the pipe and press the button.", "पाइप के पास रहिए और बटन दबाइए।", odd = { a, v -> val p = spots(a("pipe")).firstOrNull(); val here = spots(v).firstOrNull(); val m = if (p == null || here == null) 0.0 else metres(p, here); if (m > 50) say("You are {0} m away from the pipe.", "आप पाइप से {0} मीटर दूर हैं।", Math.round(m)) + " " + w("Is this right?", "क्या यह सही है?") else null }))) }
+    Page(P("r_gps", K.WHERE, "The place of this reading", "इस नाप की जगह", "Stay next to the pipe. The place is filled in by itself.", "पाइप के पास रहिए। जगह अपने आप भर जाएगी।", odd = { a, v -> val p = spots(a("pipe")).firstOrNull(); val here = spots(v).firstOrNull(); val m = if (p == null || here == null) 0.0 else metres(p, here); if (m > 50) say("You are {0} m away from the pipe.", "आप पाइप से {0} मीटर दूर हैं।", Math.round(m)) + " " + w("Is this right?", "क्या यह सही है?") else null }))) }
 /** How many cm the water stands above the ground. Below the ground it is less than 0. */
 fun waterLevel(out: Double, inner: Double) = Math.round((inner - (PIPE_CM - out)) * 10) / 10.0
 fun levelText(level: Double, inner: Double) = if (inner == 0.0) w("There is no water in the pipe.", "पाइप में पानी नहीं है।") else if (Math.abs(level) < .5) w("The water is level with the ground.", "पानी ज़मीन के बराबर है।") else if (level > 0) say("The water is {0} cm above the ground.", "पानी ज़मीन से {0} सेमी ऊपर है।", short(level)) else say("The water is {0} cm below the ground.", "पानी ज़मीन से {0} सेमी नीचे है।", short(-level))
@@ -242,7 +258,7 @@ fun dry(level: Double, inner: Double) = inner == 0.0 || level <= -14
 fun advice(level: Double, inner: Double) = if (dry(level, inner)) w("It is time to give water.", "अब पानी देने का समय है।") else w("You do not need to give water yet. When the paddy flowers, keep water in the field.", "अभी पानी देने की ज़रूरत नहीं है। जब धान में फूल आएँ, तब खेत में पानी रखिए।")
 
 /* ---------- what is asked, what is missing, what is open ---------- */
-private val TOLD = setOf(K.HEAD, K.KNOWN, K.NOTE, K.FIND)
+private val TOLD = setOf(K.HEAD, K.KNOWN, K.NOTE, K.FIND, K.TOLD)
 /** Something that is only shown, not asked. */
 fun told(q: P) = q.kind in TOLD
 /** Only in the demo: a question that was skipped still opens the pages behind it, as if it had this answer. No answer is written down. */

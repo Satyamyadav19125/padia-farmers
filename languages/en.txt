@@ -429,8 +429,8 @@ Photo of the scale inside the pipe
 Photo of the field around the pipe
 You can leave this empty.
 Do you want to add something?
-Save the place of this reading
-Stay next to the pipe and press the button.
+The place of this reading
+Stay next to the pipe. The place is filled in by itself.
 The water is {0} cm above the ground.
 The water is {0} cm below the ground.
 The water is level with the ground.
@@ -465,3 +465,14 @@ This answer comes from an AI. It can make mistakes.
 Show the scale and the water
 Show the field around the pipe
 Write or speak your question. The Adviser explains paddy and AWD.
+{0} (city)
+This place is only approximate. Tap your right place on the map.
+If the point on the map is wrong, tap your right place.
+Accurate to {0} m
+You have already told us this
+There is nothing more to ask for this season.
+Did the season go as you planned?
+If you tap Yes, we do not ask these things again.
+You have not answered this yet.
+I also know the answers you have given, for example your acres and your farm ID.
+What have I answered so far?

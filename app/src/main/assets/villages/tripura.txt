@@ -1,74 +1,74 @@
-#Dhalai	91.81	23.77	0.2	0.44
-	Ambassa|Kamalpur	OMYJHz98
-Ambassa	Kamalachhera|Raipasa|Auliraipara|Bagmara|Balaram|Gurudhanpara|Harimangalpara|Jagannathpur|Kanchanpur|Kanthalbari|Kulai|Kulai Reserve Forest|Kulai Reserve Forest Extension|Lalchhari|Paschim Nalichhera|Purba Nalichhera|Sikaribari	I3U0GsRq
+#Dhalai	91.79	23.74	0.32	0.47
+	Ambassa|Kamalpur|Dhanyacharanbari	M3asI4-EhRUn
+Ambassa	Kamalachhera|Raipasa|Auliraipara|Bagmara|Balaram|Gurudhanpara|Harimangalpara|Jagannathpur|Kanchanpur|Kanthalbari|Kulai|Kulai Reserve Forest|Kulai Reserve Forest Extension|Lalchhari|Paschim Nalichhera|Purba Nalichhera|Sikaribari	JiXkILUn
 Chawmanu	Central Catchment Reserve Forest|Dakshin Longtarai|Debchhera|Durgachhera|Joychandrapara|Makarchhera|Manikpur|Paschim Chhamanu|Purba Chhamanu|Sadhujanpara|Sonapur|Uttar Longtarai	
 Dumburnagar	Barabari|Bhagirathpara|Birchandranagar|Bulangbasa|Chitrajhari|Dalapatipara|Dhalajhari|Jagabandhupara|Jinaraipara|Joyrampur|Khedarkut|Lakshmipur|Malyansing|Paschim Gandachhera|Paschim Kalyansingh|Purba Gandachhera|Purba Kalyansing|Ramnagar|Ranipukur|Ratannagar|Sardeng|Sarma|Sipasing|Utachhera|Uttaraipara	
-Durgachowmuhani	Barasurma|Darangtilla|Ganganagar|Halhuli|Kalachhari|Kuchainala|Marachhera|Panchasi|Bamanchhera|Bishnupur|Chhetrai|Chotosurma|Chulubari|Dakshin Bilaschhera|Debichhera|Duraichhera|Halhali|Harerkhola|Lambuchhera|Longtarai Reserve Forest|Mahabir|Manikbhandar|Mayachhari|Methirmia|Mohanpur|Noagao|Srirampur|Uttar Bilaschhera	Jm8wCy3mE6_QHe87ER7cHY5LMi59HU7j
-Ganganagar	Batabari|Ulemchhera|Baluchhera|Chakmapara|Dangamapara|Ganganagar|Gangaprasadpara|Karamapara|Karnamunipara|Khamupara|Khowaipar|Lalchhera|Pustaraipara|Radharambari|Sardingkhapara|Satbhaiyapara|Siddhapara|Tetaiya	JzAmL2Cb
-Manu	Jarulchhera|Manu|Nalkata|Chhailengta|Dakshin Dhumachhera|Demchhera|Deo Reserve Forest|Gaynama|Ghagrachhera|Jamirchhera|Kanchanchhera|Kanthalchhera|Karatichhera|Lalchhera|Longtarai Reserve Forest|Manu Chhailengta Reserve Forest|Maynama|Paschim Karamchhera|Paschim Machli|Purba Karamchhera|Purba Machli|Ultachhera|Uttar Dhumachhera	-khE5WhU9fpn
+Durgachowmuhani	Barasurma|Darangtilla|Ganganagar|Halhuli|Kalachhari|Kuchainala|Marachhera|Panchasi|Halhahli|Bamanchhera|Bishnupur|Chhetrai|Chotosurma|Chulubari|Dakshin Bilaschhera|Debichhera|Duraichhera|Halhali|Harerkhola|Lambuchhera|Longtarai Reserve Forest|Mahabir|Manikbhandar|Mayachhari|Methirmia|Mohanpur|Noagao|Srirampur|Uttar Bilaschhera	KA89Fv4IHE_TIr9IGr7vIn5nL16WIk71G8xn
+Ganganagar	Batabari|Ulemchhera|Methraipara|Baluchhera|Chakmapara|Dangamapara|Ganganagar|Gangaprasadpara|Karamapara|Karnamunipara|Khamupara|Khowaipar|Lalchhera|Pustaraipara|Radharambari|Sardingkhapara|Satbhaiyapara|Siddhapara|Tetaiya	KIEpLaGWAxAt
+Manu	Jarulchhera|Manu|Nalkata|Nakraihapara|Khopaiyapara|Bahadurpara|Mainoraipara|Chhailengta|Dakshin Dhumachhera|Demchhera|Deo Reserve Forest|Gaynama|Ghagrachhera|Jamirchhera|Kanchanchhera|Kanthalchhera|Karatichhera|Lalchhera|Longtarai Reserve Forest|Manu Chhailengta Reserve Forest|Maynama|Paschim Karamchhera|Paschim Machli|Purba Karamchhera|Purba Machli|Ultachhera|Uttar Dhumachhera	rGjCn2jRqbrC-HjEurkg62cl9Tmg
 Raishyabari	Boalkhali|Jarulchhera|Kamala Asram|Kamalakhal|Paschim Potachhera|Paschim Raima|Purba Potachhera|Purba Raima|Sukraichhera|Thakurchhera|Tuichhama	
-Salema	Baralutma|Maharani|Nakful|Abhangha|Aparaskar|Chankap|Dabbari|Jamthumbari|Kachuchhera|Katalutma|Latiachhera|Mendi|Michhuria|Panboa|Paschim Daluchhera|Purba Daluchhera|Salema|Simbhuchak	ETs-GsmtC3k2
-#North Tripura	92.13	23.86	0.16	0.67
+Salema	Baralutma|Maharani|Nakful|Harirambari|Abhangha|Aparaskar|Chankap|Dabbari|Jamthumbari|Kachuchhera|Katalutma|Latiachhera|Mendi|Michhuria|Panboa|Paschim Daluchhera|Purba Daluchhera|Salema|Simbhuchak	GsuMILoUFymlLrlY
+#North Tripura	92.13	23.85	0.16	0.7
 	Dharmanagar	
-Damcherra	Narendranagar|Bangsul|Damchhera|Damchhera Reserve Forest|Juri Reserve Forest|Kacharichhera|Khedachhera|Pipalachhera|Rahumchhera	-Fkq
-Dasda	Kanchanpur|Central Catchment Reserve Forest|Dasda Lakshmipur|Dashmanipara|Gachirampara|Kalapani|Kamarmara|Lambachhera|Manu Chailengta Reserve Forest|Ramprasaipara|Satnala|Sunitipur|Taiyangpara|Tuichhama	b1Qz
-Jampui Hills	Banglabari|Sabual|Belianchief|Central Catchment Reserve Forest|Jayantipara|Kalagang|Paschim Manpui|Paschim Tlangsangbari|Purba Manpui|Sailu|Simblong|Tlaksi|Vangmun	7lHG1nAU
-Jubarajnagar	Dewanpassa|Rajnagar|Bagbasa|Balidhum|Dhupirband|Ganganagar|Jubarajnagar|Kameswar|Paschim Halflong|Paschim Tilthai|Purba Halflong|Purba Tilthai|Radhapur|Uptakhali	AkutXApp
-Kadamtala	Bishnupur|Kadamtala|Maheshpur|Ranibari|Saraspur|Satsangam|Brajendranagar|Churaibari|Kurti|Piarachhera|Sarala	Qr36ku4UYp45Pu_RZa6PPY--
+Damcherra	Narendranagar|Bangsul|Damchhera|Damchhera Reserve Forest|Juri Reserve Forest|Kacharichhera|Khedachhera|Pipalachhera|Rahumchhera	-FkA
+Dasda	Kanchanpur|Central Catchment Reserve Forest|Dasda Lakshmipur|Dashmanipara|Gachirampara|Kalapani|Kamarmara|Lambachhera|Manu Chailengta Reserve Forest|Ramprasaipara|Satnala|Sunitipur|Taiyangpara|Tuichhama	b1Q_
+Jampui Hills	Banglabari|Sabual|Vanghmun|Serhmun|Belianchief|Central Catchment Reserve Forest|Jayantipara|Kalagang|Paschim Manpui|Paschim Tlangsangbari|Purba Manpui|Sailu|Simblong|Tlaksi|Vangmun	7lHt1nBO73MkJNAw
+Jubarajnagar	Dewanpassa|Rajnagar|Dharmanagar|Bagbasa|Balidhum|Dhupirband|Ganganagar|Jubarajnagar|Kameswar|Paschim Halflong|Paschim Tilthai|Purba Halflong|Purba Tilthai|Radhapur|Uptakhali	AktnXAoxOrvP
+Kadamtala	Bishnupur|Kadamtala|Maheshpur|Ranibari|Saraspur|Satsangam|Silua|Thakurbari|Brajendranagar|Churaibari|Kurti|Piarachhera|Sarala	Qr2bku20Yp3XPu9eZa4qPY9MGb_GnLyD
 Kalacherra	Baruakandi|Bhagyapur|Chandpur|Hurua|Icchailalchhera|Lakshminagar|Pratyekrai|Ragna|Sanichhera	
-Laljuri	Jamaraipara|Kanchanchhera|Shibnagar|Chandipur|Laljuri|Shantipur|Ujjan Machhmara Reserve Forest	tQSAKiQSYWVL
-Panisagar	Panisagar|Bilthai|Dakshin Padmabill|Deochhera|Indurail|Jalebassa|Pekuchhera|Ramnagar|Rowa|Uttar Padmabill	Hclr
-#South Tripura	91.32	23.1	0.25	0.25
-	Belonia|Sabroom	iUm2
-Bharat Chandra Nagar	Paikhola|Chittamara|Dakshin Bharatchandranagar|Ishanchandranagar|Kalabaria|Kashari Reserve Forest|Lakshmipur|Madhya Bharatchandranagar|Purba Peporiakhola|Uttar Bharatchandranagar	o7-H
-Bokafa	Santirbazar|Bagafa|Birchandranagar|Chhaigharia|Dakshin Takmachhera|Gardang|Kalalaugang|Lakshmichhera|Laugang|Paschim Kathalia|Paschim Manu|Paschim Patichhari|Purba Kathalia|Purba Manu|Purba Patichhari|Radhakishoreganj|Raibari|Rajapur|Uttar Debipur|Uttar Takmachhera	9x2W
-Hrishyamukh	Champaknagar|Hrishyamukh|Matai|Shibpur|Abhoynagar|Baspadua|Dakshin Sonaichhari|Debipur|Haripur|Krishnanagar|Manirampur|Ratanpur|Sharasima|Tekka Reserve Forest|Tekkatulsi Reserve Forest|Tuigamari|Uttar Sonaichhari	z1X7zHFzw9Ww4iBS
+Laljuri	Jamaraipara|Kanchanchhera|Shibnagar|Muktasinghpara|Manpui|Chandipur|Laljuri|Shantipur|Ujjan Machhmara Reserve Forest	tQSJKiQgYWVLLYKR6ZSF
+Panisagar	Panisagar|Bilthai|Dakshin Padmabill|Deochhera|Indurail|Jalebassa|Pekuchhera|Ramnagar|Rowa|Uttar Padmabill	Hck-
+#South Tripura	91.32	23.1	0.29	0.25
+	Belonia|Sabroom	dlm2
+Bharat Chandra Nagar	Paikhola|Chittamara|Dakshin Bharatchandranagar|Ishanchandranagar|Kalabaria|Kashari Reserve Forest|Lakshmipur|Madhya Bharatchandranagar|Purba Peporiakhola|Uttar Bharatchandranagar	jS-H
+Bokafa	Santirbazar|Mairuhabari|Bagafa|Birchandranagar|Chhaigharia|Dakshin Takmachhera|Gardang|Kalalaugang|Lakshmichhera|Laugang|Paschim Kathalia|Paschim Manu|Paschim Patichhari|Purba Kathalia|Purba Manu|Purba Patichhari|Radhakishoreganj|Raibari|Rajapur|Uttar Debipur|Uttar Takmachhera	1Q2W-B9A
+Hrishyamukh	Champaknagar|Hrishyamukh|Matai|Shibpur|Lungthung|Laogang Bazar|Hindubari|Abhoynagar|Baspadua|Dakshin Sonaichhari|Debipur|Haripur|Krishnanagar|Manirampur|Ratanpur|Sharasima|Tekka Reserve Forest|Tekkatulsi Reserve Forest|Tuigamari|Uttar Sonaichhari	srX7sEFzqNWwwvBS3ldywIs5nuMz
 Jolaibari	Abhangachhera|Baikora|Baramura Debtamura Reserve Forest|Birendranagar|Dakshin Barpatiroy|Dakshin Hichhachhera|Jolaibari|Kalasi|Madhya Pilak|Muhuripur Reserve Forest|Paschim Charakbai|Paschim Muhuripur|Paschim Pilak|Purba Charakbai|Purba Muhuripur|Purba Pilak|Tairumachhera|Uttar Barpatiroy|Uttar Hichhachhera	
 Poangbari	Amlighat|Krishnanagar|Madhabnagar|Rajnagar|Srinagar|Tekkatulsi Reserve Forest	
-Rajnagar	Barapathari|Prakashnagar|Rangamura|Siddhinagar|Uttar Srirampur|Baraiya|Bardosh|Bhairabnagar|Dakshin Krishnapur|Dakshin Srirampur|Jaichandrapur|Kamalpur|Paschim Anandapur|Paschim Peporiakhola|Purba Anandapur|Radhanagar|Rajnagar|Tebaria|Trishna Reserve Forest|Uttar Krishnapur	V5zERei6CenGQhIpRAH2
+Rajnagar	Barapathari|Prakashnagar|Rangamura|Siddhinagar|Uttar Srirampur|Baraiya|Bardosh|Bhairabnagar|Dakshin Krishnapur|Dakshin Srirampur|Jaichandrapur|Kamalpur|Paschim Anandapur|Paschim Peporiakhola|Purba Anandapur|Radhanagar|Rajnagar|Tebaria|Trishna Reserve Forest|Uttar Krishnapur	S4zEPEi6CInGOPIpOqH2
 Rupaichari	Aliamara|Bagmara|Baishnabpur|Bishnupur|Chalita Bangkul|Chhatakchhari|Dakshin Bijoypur|Dakshin Manubangkul|Dakshin Sabrum|Gaurifa|Kanthalchhari|Magrum|Paschim Ludhua|Purba Ludhua|Purba Sabrum|Rajdharpur|Rupaichhari|Sonaichhari|Uttar Bijoypur|Uttar Manubangkul|Uttar Taichhama	
 Satchand	Betaga Reserve Forest|Bhuratali|Bijoynagar|Brajendranagar|Chalitachhera|Dakshin Kalapania|Dakshin Taichhama|Dolbari|Gaganchandrapara|Gardang|Guachand|Harbatali|Harina|Magurchhera|Manubazar|Paschim Jalefa|Paschim Sabrum|Phulchhari|Purba Jalefa|Sakbari|Sindukpathar|Taikumbachhera|Tekkatulsi Reserve Forest|Uttar Kalapania	
-#West Tripura	91.21	23.61	0.3	0.45
+#West Tripura	91.21	23.61	0.3	0.47
 	Agartala Sheet No-1|Agartala Sheet No-10|Agartala Sheet No-11|Agartala Sheet No-12|Agartala Sheet No-13|Agartala Sheet No-14|Agartala Sheet No-15|Agartala Sheet No-16|Agartala Sheet No-17|Agartala Sheet No-18|Agartala Sheet No-19|Agartala Sheet No-2|Agartala Sheet No-20|Agartala Sheet No-21|Agartala Sheet No-22|Agartala Sheet No-23|Agartala Sheet No-24|Agartala Sheet No-3|Agartala Sheet No-4|Agartala Sheet No-5|Agartala Sheet No-6|Agartala Sheet No-7|Agartala Sheet No-8|Agartala Sheet No-9|Badharghat|Howrah|Indranagar|Jogendranagar|Khayerpur|Pratapgarh	
-Bamutia	Bamutia|Barjala|Gandhigram|Narsingarh|Debendra Chandra Nagar|Laxmilunga|Singarbil	QZyWfIBLPRoGItqn
-Belbari	Belbari|Jirania|Champabari|Champaknagar|Janmejoynagar|Radhapur	6ZY4wVdA
-Dukli	Anandanagar|Charipara|Dukli|Madhuban|Madhupur|Pandab Pur|Bikramnagar|Ishanchandranagar|Kanchanmala|Srinagar	V-cQIHcUScayQLYZAjP3JXSw
-Hezamara	Ishanpur|Noagaon|Surendranagar|Baikunthapur|Baluaban|Barkanthalia|Chandpur|Dakshin Dasgharia|Domrakaridak|Kamukchhera|Mantala|Meghliband|Paschim Simna|Purba Simna|Sankhola|Subalsingh|Thamakari|Tuichhamankurai|Uttar Dasgharia	o5-7VnvWp32L
-Jirania	Bankimnagar|Jirania|Joynagar|Lakshmipur|Majlishpur|Paschim Barjulai|Purba Barjulai|Purba Debandranagar	vNdrwVdA
+Bamutia	Bamutia|Barjala|Gandhigram|Narsingarh|Debendra Chandra Nagar|Laxmilunga|Singarbil	QZwNfIBIPRmZItoz
+Belbari	Belbari|Jirania|Takarjala|Jampai|Chandrasadhubari|Jampuijala|Champabari|Champaknagar|Janmejoynagar|Radhapur	6ZX0wVbxs3NG1RM4__a5y6OW
+Dukli	Anandanagar|Charipara|Dukli|Madhuban|Madhupur|Pandab Pur|Agartala|Bikramnagar|Ishanchandranagar|Kanchanmala|Srinagar	V-bDIHbHScZpQLXXAjPMJXR9Ozey
+Hezamara	Ishanpur|Noagaon|Surendranagar|Baikunthapur|Baluaban|Barkanthalia|Chandpur|Dakshin Dasgharia|Domrakaridak|Kamukchhera|Mantala|Meghliband|Paschim Simna|Purba Simna|Sankhola|Subalsingh|Thamakari|Tuichhamankurai|Uttar Dasgharia	o58QVntVp3z3
+Jirania	Bankimnagar|Jirania|Joynagar|Lakshmipur|Majlishpur|Paschim Barjulai|Purba Barjulai|Purba Debandranagar	vNcawVbx
 Lefunga	Budhjangnagar|Debendra Chandra Nagar|Tulabagan|Uttar Debendra Chandra Nagar	
-Mandwai	Dinakobrapara|Kathirambari|Patnipara|Ashighar|Atuthangbari|Bhrigudaspara|Dinabandhunagar|Harbhang|Jamilongpara|Khengrai|Lakshmipur|Mandainagar|Purba Barjulai|Purba Debandranagar|Ramchandranagar|Shibnagar|Wakkinagar	_Vky1Dlnzwrq
-Mohanpur	Fatikchhera|Ishanpur|Kalachhera|Kalkalia|Mohanpur|Taranagar|Bijoynagar|Kunjaban|Lankamura|Mantala|Meghliband|Paschim Simna|Ramnagar|Tulabagan	cPxDo5-7t125XC1vicyUiTzB
-Old Agartala	Briddhanagar|Purba Noagaon|Radhakishorenagar|Uttar Champamura|Mekhlipara|Radhamohanpur|Tulakuna	eLhWladZcTkobufd
-#Khowai	91.52	23.8	0.12	0.28
-	Khowai	qg_6
-Kalyanpur	Dwarikapur|Dakshin Maharani|Durgapur|Ghilatali|Kamalnagar|Kunjaban|Madhya Kalyanpur|Paschim Kalyanpur|Purba Kalyanpur|Uttar Ghilatali	uOjE
+Mandwai	Dinakobrapara|Kathirambari|Patnipara|Ashighar|Atuthangbari|Bhrigudaspara|Dinabandhunagar|Harbhang|Jamilongpara|Khengrai|Lakshmipur|Mandainagar|Purba Barjulai|Purba Debandranagar|Ramchandranagar|Shibnagar|Wakkinagar	_VjO1DkBzwpz
+Mohanpur	Fatikchhera|Ishanpur|Kalachhera|Kalkalia|Mohanpur|Taranagar|Maklibari|Bijoynagar|Kunjaban|Lankamura|Mantala|Meghliband|Paschim Simna|Ramnagar|Tulabagan	cPu9o58Qt10kXCzdicwLiTw2nf-8
+Old Agartala	Briddhanagar|Purba Noagaon|Radhakishorenagar|Uttar Champamura|Ranir Bazar|Mekhlipara|Radhamohanpur|Tulakuna	eLf7lacJcTjEbueHhTel
+#Khowai	91.5	23.76	0.19	0.38
+	Khowai|Belphabari	hl11_O_A
+Kalyanpur	Dwarikapur|Kalyanpur|Dakshin Maharani|Durgapur|Ghilatali|Kamalnagar|Kunjaban|Madhya Kalyanpur|Paschim Kalyanpur|Purba Kalyanpur|Uttar Ghilatali	j7glitbX
 Khowai	Dhalabil|Ganki|Gournagar|Lakshminarayanpur|Lakshmipur|Paharmura|Paschim Singichhera|Purba Ramchandraghat|Purba Singichhera|Shantinagar|Sonatala|Uttar Padmabil|Uttar Ramchandraghat	
 Mungiakami	Atharamura Reserve Forest|Dakshin Gakulnagar|Karaibari|Lakshmipur|Maharanipur|Nonachhera Reserve Forest|Ramkrishnapur|Sriramkhara|Tuichingrambari|Uttar Gakulnagar	
-Padmabil	Gayamanibari|Khengrabari|Paglabari|Tuihachingbari|Akharabari|Bagabil|Dakshin Padmabil|Dakshin Ramchandraghat|Paschim Belchhera|Purba Belchhera|Ramdayalbari|Ratanpur|Uttar Padmabil|Uttar Ramchandraghat	EMt2WpxIRQojGFpN
-Teliamura	Hawaibari|Sardu Karkari|Teliamura|Brahmachhera|Dakshin Pulinpur|Krishnapur|Lakshmipur|Moharchhera|Teliamura Reserve Forest|Tuichindrai|Uttar Pulinpur	3nEuzkA-60Ji
-Tulashikhar	Chebri|Asharambari|Badlabari|Banbazar|Chamubasti|Dakshin Pramodnagar|Maidanbari|Mainakbari|Paschim Bachaibari|Paschim Champachhera|Paschim Karangichhera|Paschim Lakshmichhera|Paschim Rajnagar|Purba Bachaibari|Purba Champachhera|Purba Karangichhera|Purba Lakshmichhera|Purba Rajnagar|Purba Singichhera|Ramkrishnabari|Remachhera|Shantinagar|Shikaribari|Sukhiabari|Uttar Pramodnagar|Yajnakabrabari	4AyD
+Padmabil	Gayamanibari|Khengrabari|Paglabari|Tuihachingbari|Santinagar|Brajamahanbari|Jambura|Akharabari|Bagabil|Dakshin Padmabil|Dakshin Ramchandraghat|Paschim Belchhera|Purba Belchhera|Ramdayalbari|Ratanpur|Uttar Padmabil|Uttar Ramchandraghat	JYohVCq8RoknKllGnQlNAvtdotzD
+Teliamura	Hawaibari|Sardu Karkari|Teliamura|Sirdukbari|Hadraibari|Brahmachhera|Dakshin Pulinpur|Krishnapur|Lakshmipur|Moharchhera|Teliamura Reserve Forest|Tuichindrai|Uttar Pulinpur	p3KOnTHdr4NxevBehrPK
+Tulashikhar	Chebri|Asharambari|Badlabari|Banbazar|Chamubasti|Dakshin Pramodnagar|Maidanbari|Mainakbari|Paschim Bachaibari|Paschim Champachhera|Paschim Karangichhera|Paschim Lakshmichhera|Paschim Rajnagar|Purba Bachaibari|Purba Champachhera|Purba Karangichhera|Purba Lakshmichhera|Purba Rajnagar|Purba Singichhera|Ramkrishnabari|Remachhera|Shantinagar|Shikaribari|Sukhiabari|Uttar Pramodnagar|Yajnakabrabari	qHrn
 #Sepahijala	91.16	23.33	0.22	0.64
-Bishalgarh	Gakulnagar|Gopinagar|Madhupur|Mohanpur|Bishalgarh|Dakshin Champamura|Debipur|Gajaria|Ghaniamara|Golaghati|Kaiyadhepa|Kamalasagar|Konaban|Krishna Kishore Nagar|Lakshmibil|Nehal Chandra Nagar|Purathal Rajnagar|Radhanagar	cOmKpOkuTzn69g_X
+Bishalgarh	Gakulnagar|Gopinagar|Madhupur|Mohanpur|Bishalgarh|Sibnagar|Dakshin Champamura|Debipur|Gajaria|Ghaniamara|Golaghati|Kaiyadhepa|Kamalasagar|Konaban|Krishna Kishore Nagar|Lakshmibil|Nehal Chandra Nagar|Purathal Rajnagar|Radhanagar	cOmKpOkuTzn69g_Xj2imWcgQ
 Boxanagar	Ashabari|Dhanirampur|Kamalnagar|Matinagar|Sonamura|Anandapur|Aralia|Bheluarchar|Bijaynagar|Boxanagar|Ghilatali|Jagatrampur|Kalamchaura|Kalsimura|Kulubari|Manikyanagar|Nabadwipchandranagar|Putia|Rahimpur	CSdOZBVEQaWpWoU7ezOj
-Charilam	Barjala|Amtali|Bangshibari|Bashtali|Brajapur|Dakshin Charilam|Dhariathal|Gajaria|Padmanagar|Ramnagar|Rangapania|Rangmala|Sutarmura|Uttar Charilam	5Ac0
+Charilam	Barjala|Bishramganj|Amtali|Bangshibari|Bashtali|Brajapur|Dakshin Charilam|Dhariathal|Gajaria|Padmanagar|Ramnagar|Rangapania|Rangmala|Sutarmura|Uttar Charilam	5Ac01Zbl
 Jampuijala	Amarendranagar|Bamnichhera|Barmabari|Chhoygharia|Dayaram Para|Hirapur|Jampuijala|Kalaibari|Kandraichhera|Killabari|Latiachhera|Madhya Ghaniamara|Madhya Pathalia|Mohanpur|Paschim Takarjala|Pathaliaghat|Pekuarjala|Pramodnagar|Pravapur|Purba Takarjala|Ratnapur|Sangkumabari|Shyamnagar|Thelakum|Ujan Ghaniamara|Ujan Pathalia	
-Kathalia	Birampur|Manaipathar|Paharpur|Bejimara|Bhabanipur|Birendranagar|Dhanpur|Durlabhpur|Himmatpur|Jagatrampur|Kalapania|Kalikrishnanagar|Kanthalia|Mahespur|Manarchak|Nidaya|Nirbhaypur|Sobhapur	jpE_9PAPeBLK
+Kathalia	Birampur|Manaipathar|Paharpur|Kathalia|Bejimara|Bhabanipur|Birendranagar|Dhanpur|Durlabhpur|Himmatpur|Jagatrampur|Kalapania|Kalikrishnanagar|Kanthalia|Mahespur|Manarchak|Nidaya|Nirbhaypur|Sobhapur	jpE_9PAPeBLKuqBz
 Mohanbhog	Chandigarh|Gamaichhera|Barpathar|Chandul|Dakshin Taibandal|Ghrantali|Jharjharia|Kamrangatali|Khedarbari|Mohanbhog|Telkajala|Urmai|Uttar Taibandal	zhRN-QH3
 Nalchar	Melaghar|Bagabasa|Bardowal|Chowmuhani|Durlabh Narayan|Khas Chowmuhani|Khedabari|Paschim Jumerdhepa|Paschim Nalchar|Purba Jumerdhepa|Purba Nalchar|Rudijala|Taksapara	xYQj
-#Gomati	91.39	23.48	0.25	0.19
-	Udaipur|Amarpur|Rajarbag	X5R9
+#Gomati	91.39	23.48	0.27	0.19
+	Udaipur|Amarpur|Rajarbag	WIR9
 Amarpur	Bampur|Baramura Debatamura Reserve Forest|Birganj|Dalak|Debbari|Ghungia|Kurmachhera|Natun Bazar|Paharpur|Paschim Duluma|Paschim Malbasa|Paschim Sarbang|Purba Duluma|Purba Kalajhari Reserve Forest|Purba Malbasa|Purba Sarbang|Rajkang|Rangamati|Rangkang|Tairbhuma|Uttar Chelagang	
-Kakraban	Dudhpushkarini|Kakraban|Palatana|Amtali|Badurpathar|Dhuptali|Gangachhera|Garjanmura|Hurijala|Jamjuri|Jitendranagar|Murapara|Rajdharnagar|Rani|Samukchhera|Shilghati|Upendranagar	LlCdCRB6KcEy
+Kakraban	Dudhpushkarini|Kakraban|Palatana|Amtali|Badurpathar|Dhuptali|Gangachhera|Garjanmura|Hurijala|Jamjuri|Jitendranagar|Murapara|Rajdharnagar|Rani|Samukchhera|Shilghati|Upendranagar	KuCdCGB6JrEy
 Karbook	Chakpur|Dakshin Chelagang|Dakshin Ekchhari|Dakshin Karbook|Ichhachhari|Jarimura|Laogang|Lebachhera|Mukchhari|Paschim Ekchhari|Paschim Kalajhari Reserve Forest|Paschim Karbook|Paschim Manikyadewan|Patichhari|Purba Karbook|Purba Manikyadewan|Rambhadra|Uttar Ekchhari	
-Killa	Raiyabari|Bagma|Chhaimaroa|Chharthai|Dakshin Brajendranagar|Kanchigang Reserve Forest|Khupilong|Killa|Lakshmipati|Purba Brajendranagar|Uttar Baramura Debtamura Reserve Forest|Uttar Brajendranagar	c3cq
-Matabari	Fulkumari|Hirapur|Matarbari|Baisabari|Chandrapur Reserve Forest|Chapia Para|Dakshin Baramura Debtamura Reserve Forest|Dakshin Chandrapur|Dakshin Maharani|Gandhari|Garji Reserve Forest|Garjichhera|Khilpara|Lakshmipati|Murapara|Paschim Magpushkarini|Photamati|Pitra|Purba Magpushkarini|Rajnagar|Taiharchum|Uttar Chandrapur|Uttar Maharani	dYOeksMWbVJB
-Ompi	Baisyamanipara|Kamlaipara|Ampichhera|Ampinagar|Chenchua|Dakshin Chhangang|Dakshin Taidu|Dhanlekha|Ekjanchhera|Gamaichhera|Haripur|Jambukchhera|Melchhi|Palkuchhera|Paschim Taichhlong|Purba Taichhlong|Sonachhera|Taidudhepha|Uttar Chhangang|Uttar Taidu	9e9B7Zf5
+Killa	Raiyabari|Bagma|Chhaimaroa|Chharthai|Dakshin Brajendranagar|Kanchigang Reserve Forest|Khupilong|Killa|Lakshmipati|Purba Brajendranagar|Uttar Baramura Debtamura Reserve Forest|Uttar Brajendranagar	aucq
+Matabari	Fulkumari|Hirapur|Matarbari|Baisabari|Chandrapur Reserve Forest|Chapia Para|Dakshin Baramura Debtamura Reserve Forest|Dakshin Chandrapur|Dakshin Maharani|Gandhari|Garji Reserve Forest|Garjichhera|Khilpara|Lakshmipati|Murapara|Paschim Magpushkarini|Photamati|Pitra|Purba Magpushkarini|Rajnagar|Taiharchum|Uttar Chandrapur|Uttar Maharani	bNOeh-MWZTJB
+Ompi	Baisyamanipara|Kamlaipara|Amarpur|Nagraibari|Bampurbari|Ampi Bazar|Ampichhera|Ampinagar|Chenchua|Dakshin Chhangang|Dakshin Taidu|Dhanlekha|Ekjanchhera|Gamaichhera|Haripur|Jambukchhera|Melchhi|Palkuchhera|Paschim Taichhlong|Purba Taichhlong|Sonachhera|Taidudhepha|Uttar Chhangang|Uttar Taidu	479B2_f5_tPZ1Dn95iae0xwg
 Silachari	Bagachatal|Barabil|Desharampara|Gorakapa|Kaptali|Silachhari|Suknachhari	
-Tepania	Bagabasa|Gakulpur|Amtali|Bagma|Barabhaiya|Chhataria|Dhwajanagar|Garjanmura|Hadra|Karaiyamura|Khupilong|Radhakishorepur Reserve Forest|Salgara|Tepania	FyZ4Z_TJ
-#Unakoti	91.97	24.1	0.21	0.26
-	Kailashahar	KV5G
-Chandipur	Bilashpur|Dhanbilas|Rangrung|Samrurpar|Birchandranagar|Chandipur|Chhantail|Golakpur|Halaichhera|Jarultali|Manuvalley|Murtichhera|Phultali|Srirampur	Pdm-Ipf1DpvnAM2x
-Gournagar	Debasthal|Dhaliarkandi|Goldharpur|Gournagar|Ichhabpur|Jubarajnagar|Pakhirbada|Sonamukhi|Tilagaon|Bhagabannagar|Deorachhera|Dhatuchhera|Hirachhera|Irani|Jalai|Kamrangabari|Kanakpur|Kaulikura|Khaurabil|Lakshmipur|Latiapur|Rangauti|Srinathpur|Uttar Unakoti Reserve Forest	WgzMJF9_O50jSQw-Nr3DO48OUB2VTmrlIt9K
-Kumarghat	Dudhpur|Fatikroy|Jagannathpur|Krishnanagar|Kumarghat|Betchhera|Dakshin Unakoti Reserve Forest|Dengdung|Deo Reserve Forest|Ganganagar|Gokulnagar|Laljuri|Masauli|Natingchhera|Pabiachhera|Paschim Kanchanbari|Paschim Ratachhera|Purba Kanchanbari|Purba Ratachhera|Radhanagar|Rajkandi|Samru Hala Reserve Forest|Saydachhera|Sunaimuri	LWBMOoUeSwdSLxW-TLOt
+Tepania	Bagabasa|Gakulpur|Amtali|Bagma|Barabhaiya|Chhataria|Dhwajanagar|Garjanmura|Hadra|Karaiyamura|Khupilong|Radhakishorepur Reserve Forest|Salgara|Tepania	FXZ4YETJ
+#Unakoti	91.95	24.1	0.23	0.26
+	Kailashahar	PA5G
+Chandipur	Bilashpur|Dhanbilas|Rangrung|Samrurpar|Takirambari|Birchandranagar|Chandipur|Chhantail|Golakpur|Halaichhera|Jarultali|Manuvalley|Murtichhera|Phultali|Srirampur	Trm-Ndf1I5vnFv2xA0fR
+Gournagar	Debasthal|Dhaliarkandi|Goldharpur|Gournagar|Ichhabpur|Jubarajnagar|Pakhirbada|Sonamukhi|Tilagaon|Bhagabannagar|Deorachhera|Dhatuchhera|Hirachhera|Irani|Jalai|Kamrangabari|Kanakpur|Kaulikura|Khaurabil|Lakshmipur|Latiapur|Rangauti|Srinathpur|Uttar Unakoti Reserve Forest	aHzMN39_TK0jWPw-SD3DTJ8OX22VXdrlNh9K
+Kumarghat	Dudhpur|Fatikroy|Jagannathpur|Krishnanagar|Kumarghat|Betchhera|Dakshin Unakoti Reserve Forest|Dengdung|Deo Reserve Forest|Ganganagar|Gokulnagar|Laljuri|Masauli|Natingchhera|Pabiachhera|Paschim Kanchanbari|Paschim Ratachhera|Purba Kanchanbari|Purba Ratachhera|Radhanagar|Rajkandi|Samru Hala Reserve Forest|Saydachhera|Sunaimuri	P7BMS7UeWsdSQUW-XEOt
 Laljuri	Rabiraipara	
-Pecharthal	Birchandranagar|Dewanbari|Dhanichhera|Nabinchhera|Nalkata|Pecharthal|Baghaichhera|Dakshin Machhmara|Deo Reserve Forest|Karaichhera|Lakshmanchhera|Paschim Andharchhera|Purba Andharchhera|Rabiraipara|Uttar Machhmara	_fIJ3IGJreMRy1ZYq9PSolV-
+Pecharthal	Birchandranagar|Dewanbari|Dhanichhera|Nabinchhera|Nalkata|Pecharthal|Baghaichhera|Dakshin Machhmara|Deo Reserve Forest|Karaichhera|Lakshmanchhera|Paschim Andharchhera|Purba Andharchhera|Rabiraipara|Uttar Machhmara	_iIJ35GJtQMRz-ZYsyPSqnV-

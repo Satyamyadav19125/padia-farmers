@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url)), app = join(here, "../app/src/main"), site = join(here, "site");
 rmSync(site, { recursive: true, force: true }); mkdirSync(join(site, "lang"), { recursive: true }); mkdirSync(join(site, "img"));
 for (const f of readdirSync(here)) if (/\.(html|css|js|png|svg|webmanifest)$/.test(f)) cpSync(join(here, f), join(site, f));
-cpSync(join(app, "assets/villages"), join(site, "villages"), { recursive: true }); cpSync(join(app, "assets/places.json"), join(site, "places.json")); cpSync(join(here, "adviser"), join(site, "adviser"), { recursive: true });
+cpSync(join(app, "assets/villages"), join(site, "villages"), { recursive: true }); cpSync(join(app, "assets/places.json"), join(site, "places.json")); cpSync(join(here, "adviser"), join(site, "adviser"), { recursive: true }); cpSync(join(app, "assets/mine.txt"), join(site, "adviser/mine.txt"));
 for (const f of readdirSync(join(app, "res/drawable-nodpi"))) if (/^a_/.test(f) || /^(bg_farmer|p_farm)\./.test(f)) cpSync(join(app, "res/drawable-nodpi", f), join(site, "img", f));
 
 /* The languages: line 1 of each file is the translation of line 1 of en.txt, and so on. */
