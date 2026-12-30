@@ -1,6 +1,5 @@
 package earth.padiahorizon.farmer
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.*
 import android.view.*

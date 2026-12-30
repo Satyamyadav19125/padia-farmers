@@ -68,5 +68,3 @@ private fun script(s: String): String? = s.firstOrNull { it.isLetter() }?.let { 
 fun written(name: String, to: String): Boolean { val s = script(name) ?: return true; return s == to || (s == "hi" && to == "mr") || (s == "bn" && to == "as") }
 /** The name in the letters of the language. */
 fun nameIn(name: String, to: String): String = if (written(name, to) || script(name) == "ur") name else name.split(" ").joinToString(" ") { x -> if (x.isEmpty()) x else if (to == "en") toLatin(x) else OWN[if (inLatin(x)) x.lowercase() else toLatin(x).lowercase()]?.get(to) ?: moved(if (inLatin(x)) toHindi(x) else home(x).let { h -> if (cons(h.last())) h + MUTE else h }, to) }
-/** Any Indian script in Devanagari, so that a Hindi voice can read it when the phone has no voice for the language. */
-fun forHindiVoice(s: String) = home(s)

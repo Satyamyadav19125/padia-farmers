@@ -8,12 +8,10 @@ Welcome
 Hello {0}
 Farm ID
 Your field cannot join now
-Closed
 Complete
 You did not agree
 {0} of {1} complete
 Continue
-Fill in after the harvest
 Start here
 Open
 Your field cannot join the project now.
@@ -324,7 +322,6 @@ Which fertilisers will you use?
 When will it flower?
 When will you harvest?
 What yield of {0} do you expect from one acre?
-Fill this in after the harvest. What you planned is already here. Change it if it was different.
 When did it flower?
 Registration
 Pre-enrollment
@@ -382,12 +379,10 @@ Location is off
 Turn it on, then come back here.
 Turn on location
 This phone has no voice for this language. It can be added in the phone’s settings.
-Add a voice
 Back
 Your photo
 The KYC has two parts. Do them one after the other.
 Adviser
-Ask anything about paddy and AWD
 Measurement
 How to fix the AWD pipe
 Take a reading
