@@ -58,13 +58,27 @@ let turn = 0, lit = null, talking = [];
 const voice = window.speechSynthesis;
 /** Phones give their voices a moment later. */
 const voices = () => new Promise(ok => { if (!voice) return ok([]); const l = voice.getVoices(); if (l.length) return ok(l); const f = () => ok(voice.getVoices()); voice.addEventListener("voiceschanged", f, { once: true }); setTimeout(f, 1200); });
+/** Our own Hindi voice, the same as in the Android app. It runs inside the browser: no text leaves the device. It is loaded once (124 MB, then it also works without internet),
+ *  only on computers: a phone would need too much data and time for it and has a good Hindi voice already. */
+const VOICE = "https://padiahorizon.earth/advisor/voice/1/voice.js";
+const hindi = { worker: null, ready: false, broken: false, seq: 0, jobs: new Map(), sound: null, waits: false,
+  can: () => lang === "hi" && !hindi.broken && !!window.Worker && !!window.AudioContext && !!window.DecompressionStream && !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) && !navigator.connection?.saveData,
+  wake() { if (hindi.worker || !hindi.can()) return; const fail = () => { hindi.broken = true; hindi.worker?.terminate(); hindi.worker = null; const l = [...hindi.jobs.values()]; hindi.jobs.clear(); l[0]?.fail(); };
+    try { hindi.worker = new Worker(URL.createObjectURL(new Blob([`import "${VOICE}";`], { type: "text/javascript" })), { type: "module" }); } catch { return fail(); }
+    hindi.worker.onerror = fail; hindi.worker.onmessage = e => { const d = e.data; if (d.error) return fail(); if (d.ready) { hindi.ready = true; if (hindi.waits) $(".toast")?.remove(); hindi.waits = false; } else if (d.progress) { if (hindi.waits) brief(`${w("Listen")}: ${Math.round(d.progress * 100)} %`); } else hindi.jobs.get(d.id)?.got(d); };
+    hindi.worker.postMessage({ load: true }); },
+  stop() { hindi.waits = false; hindi.jobs.clear(); hindi.worker?.postMessage({ stop: hindi.seq }); },
+  say(l, mine) { hindi.wake(); if (!hindi.worker) return again(0); const c = hindi.sound ||= new AudioContext(); c.resume(); hindi.waits = !hindi.ready; if (hindi.waits) brief(`${w("Listen")}: 0 %`); let at = 0; const when = (t, f) => setTimeout(() => mine === turn && f?.(), Math.max(0, (t - c.currentTime) * 1000));
+    async function again(i) { const s = await speaker(); if (mine === turn) s ? queue(l.slice(i), s, mine) : brief(noVoice()); }
+    l.forEach((x, i) => { const id = ++hindi.seq; let begun = false; hindi.jobs.set(id, { fail: () => mine === turn && again(i), got(d) { if (mine !== turn) return; const b = c.createBuffer(1, d.pcm.length, d.rate), n = c.createBufferSource(); b.copyToChannel(d.pcm, 0); n.buffer = b; n.connect(c.destination); at = Math.max(at, c.currentTime + .05); n.start(at); talking.push(n);
+        if (!begun) { begun = true; when(at, x.start); } at += b.duration + .2; if (d.last) { hindi.jobs.delete(id); when(at - .1, x.end); } } }); hindi.worker.postMessage({ id, text: x.text, lang: "hi" }); }); } };
 /** The voice of the chosen language. Without one a Hindi voice reads the same words. Null: there is no voice. */
-async function speaker(local) { const l = (await voices()).filter(v => !local || v.localService), of = c => l.filter(v => v.lang.toLowerCase().replace("_", "-").startsWith(c)).sort((x, y) => score(y) - score(x))[0], score = v => (/-in/i.test(v.lang) || /_in/i.test(v.lang) ? 4 : 0) + (/natural|google/i.test(v.name) ? 2 : 0) - (/espeak/i.test(v.name + v.voiceURI) ? 8 : 0);
-  const own = of(lang); if (own) return { v: own, way: t => t }; const hi = lang !== "en" && lang !== "ur" && of("hi"); return hi ? { v: hi, way: forHindiVoice } : null; }
-function hush() { turn++; voice?.cancel(); talking = []; lit?.classList.remove("lit"); lit = null; }
+async function speaker(local) { if (hindi.can()) return { own: true, v: { lang: "hi-IN", localService: true } }; const l = (await voices()).filter(v => !local || v.localService), of = c => l.filter(v => v.lang.toLowerCase().replace("_", "-").startsWith(c)).sort((x, y) => score(y) - score(x))[0], score = v => (/-in/i.test(v.lang) || /_in/i.test(v.lang) ? 4 : 0) + (/natural|google/i.test(v.name) ? 2 : 0) - (/espeak/i.test(v.name + v.voiceURI) ? 8 : 0);
+  const mine = of(lang); if (mine) return { v: mine, way: t => t }; const hi = lang !== "en" && lang !== "ur" && of("hi"); return hi ? { v: hi, way: forHindiVoice } : null; }
+function hush() { turn++; voice?.cancel(); talking.forEach(x => x.stop?.()); hindi.stop(); talking = []; lit?.classList.remove("lit"); lit = null; }
 /** Says the texts one after the other: [{ text, start, bound, end }]. A voice from the internet can fail: then it is tried again, and after that a voice of the device goes on.
  *  At full volume the loudest sounds crack, the simple robot voice (eSpeak) most of all, so both are a little quieter. */
-function queue(l, s, mine, tries = 0) { let failed = false; talking = l.map((x, i) => { const u = new SpeechSynthesisUtterance(s.way(x.text).replaceAll("AWD", s.v.lang.toLowerCase().startsWith("hi") ? "ए-डब्ल्यू-डी" : "A-W-D").replace(/[✕▾]/g, "").replaceAll("_", " ")), on = f => e => { if (mine === turn) f?.(e); };
+function queue(l, s, mine, tries = 0) { if (s.own) return hindi.say(l, mine); let failed = false; talking = l.map((x, i) => { const u = new SpeechSynthesisUtterance(s.way(x.text).replaceAll("AWD", s.v.lang.toLowerCase().startsWith("hi") ? "ए-डब्ल्यू-डी" : "A-W-D").replace(/[✕▾]/g, "").replaceAll("_", " ")), on = f => e => { if (mine === turn) f?.(e); };
     u.voice = s.v; u.lang = s.v.lang; [u.rate, u.volume] = /espeak/i.test(s.v.name + s.v.voiceURI) ? [.8, .55] : [.92, .78]; u.onstart = on(x.start); u.onboundary = on(x.bound); u.onend = on(x.end);
     u.onerror = on(async e => { if (failed || ["canceled", "interrupted", "not-allowed"].includes(e.error)) return; failed = true; mine = ++turn; voice.cancel(); if (tries >= 2) return brief(noVoice()); await new Promise(ok => setTimeout(ok, 400)); const next = tries ? await speaker(true) || s : s; if (mine === turn) queue(l.slice(i), next, mine, tries + 1); });
     return u; }); talking.forEach(u => voice.speak(u)); }
@@ -395,6 +409,7 @@ function listen() { const Ear = window.SpeechRecognition || window.webkitSpeechR
   try { e.start(); redraw(); } catch { ear = null; not(); } }
 function adviserPage() { if (loadedFor !== lang) { loadedFor = lang; known20 = []; loadAdviser(); }
   const f = field(w("Write your question"), "text", 300, asking, x => { asking = x; if (!x) byVoice = false; }, { key: "ask", caps: "sentences", enter: () => askAdviser(asking) }); f.firstChild.classList.add("away"); f.lastChild.placeholder = w("Write your question");
+  hindi.wake();
   const fresh = () => { hush(); const e = ear; ear = null; e?.abort(); chat = []; shot = null; asking = ""; byVoice = false; thinking = false; redraw(); scrollTo(0, 0); };
   return [bar(w("Adviser")), chat.length > 0 && h("div", "fresh", h("button", { type: "button", onclick: fresh }, ico("loop", 20), h("span", { text: w("New chat") }))), h("div", "says", pic("pipe", "bob"), words(w("Ask me about paddy and AWD, in your own language.") + " " + w("I also know the answers you have given, for example your acres and your farm ID."))),
     h("div", "chat", chat.map(x => [h("div", "say mine", x.pic && h("img", { class: "sent", alt: w("Your photo"), src: x.pic }), x.q && h("p", { "data-own": true, text: x.q })), x.a ? h("div", "say", h("p", { class: "answer", "data-own": x.own, text: x.a }), h("button", { class: "hear", type: "button", onclick: () => x.own ? speakOwn(x.a) : speak(x.a) }, ico("speak", 20), h("span", { text: w("Listen") })), x.near && h("a", { class: "hear near", href: x.near.url, target: "_blank", rel: "noopener" }, ico("pin", 20), h("span", { text: x.near.text }))) : h("div", "say", h("i", "dots"))])),

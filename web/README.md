@@ -29,7 +29,7 @@ and start with `ADVISER=on`. `npm run dev` works without all this.
 - The answers and photos stay in the browser of each device, under the mobile number. There is no server yet, so they do not appear in the Android app or on another device.
 - **Screenshots:** a browser does not let a website block them. The page is covered when the app goes to the background, when it loses the focus and when Print Screen is pressed. Only the Android app blocks them completely.
 - Listening in the Adviser is done by the browser. Chrome and Edge can do it, Firefox cannot, and apps made with Median often cannot. The microphone of the keyboard always works.
-- Help speaks with a voice of the browser. A voice from the internet gets no names, numbers or answers. The browser part inside Android apps has no voice of its own, so Help shows only the text there.
+- Hindi on a computer is spoken by our own voice (Supertonic 3), which runs inside the browser and is loaded once from padiahorizon.earth (124 MB). Phones and all other languages: Help speaks with a voice of the browser. A voice from the internet gets no names, numbers or answers. The browser part inside Android apps has no voice of its own, so Help shows only the text there.
 
 | File | What is in it |
 |---|---|

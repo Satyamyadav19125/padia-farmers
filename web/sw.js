@@ -2,9 +2,9 @@
    At the first opening with internet all pages, pictures and languages are stored on the device; app.js then fetches the villages of all states.
    After that everything is taken from the device first, so it also opens at once on a weak connection. A new version is fetched as a whole in the background and replaces the old one only when it is complete.
    build.mjs fills in the version, the villages version and the list of files. */
-const APP = "padia-app-VERSION", LAND = "padia-villages-LANDS", MAP = "padia-map", FILES = [];
+const APP = "padia-app-VERSION", LAND = "padia-villages-LANDS", MAP = "padia-map", VOICE = "padia-voice-1", FILES = [];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))); });
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => ![APP, LAND, MAP].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => ![APP, LAND, MAP, VOICE].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 /** From the device; what is not there yet comes from the internet and is kept. */
 async function first(name, request) { const c = await caches.open(name), had = await c.match(request, { ignoreSearch: true, ignoreVary: true }); if (had) return had; const r = await fetch(request); if (r.ok) await c.put(request, r.clone()).catch(() => {}); return r; }
 self.addEventListener("fetch", e => { const u = new URL(e.request.url); if (e.request.method !== "GET") return;
