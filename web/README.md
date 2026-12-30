@@ -10,6 +10,8 @@ The farmer app as a website: the same eight steps, questions, rules, pictures an
 
 **Median:** enter the address from Vercel, and switch on the permissions for location, camera and microphone. A website cannot block screenshots by itself, so switch on the screenshot protection of Median too, if your plan has it. Switch the setting "Offline page" off, otherwise Median shows its own page without internet instead of the stored app.
 
+**Adviser on the Padia Horizon server:** since 30 December the Adviser asks `padiahorizon.earth/advisor/ask` (`ADVISOR` in `app.js`). It answers from the rice book, in all 13 languages, never names a spray or its amount, and needs no key. Without internet, or when the free questions of the day are used up, the 20 stored answers are used. The part below about `api/adviser.mjs` is the older way; it is kept but not used.
+
 **Adviser with AI:** without a key the Adviser uses the 20 stored questions and answers. With a key it answers every question. On Vercel, add `ANTHROPIC_API_KEY` under Settings, Environment Variables, and deploy again. Set a spending limit in the Claude Console, because every question costs money. The model (Claude Opus 5.6) needs the 30-day data retention of Anthropic. On this computer: `npm install`, then
 
     ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
