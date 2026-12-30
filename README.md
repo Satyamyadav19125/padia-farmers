@@ -92,3 +92,6 @@ The APK is then in `app/build/outputs/apk/release/`.
 - The map needs internet the first time an area is shown.
 - The APK is signed with a test key.
 - `MainActivity.kt` still holds the Padia Horizon pages, because both apps share it. They never open here.
+
+## Two repositories
+This shared repository is the main one. `.github/workflows/sync-from-shared.yml` brings new work from here into the private copy that Vercel builds, once an hour. It only adds and never overwrites.
