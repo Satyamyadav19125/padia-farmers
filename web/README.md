@@ -27,6 +27,7 @@ and start with `ADVISER=on`. `npm run dev` works without all this.
 ## Good to know
 - The questions and rules stand twice: in `Project.kt` for Android and in `project.js` for the website. A change has to be made in both. A new sentence also needs its line in the language files.
 - The answers and photos stay in the browser of each device, under the mobile number. There is no server yet, so they do not appear in the Android app or on another device.
+- Refreshing keeps the open page, with the same farmer, the same height, the filters of the list of farmers and the conversation with the Adviser (`keepOpen` and `reopen` in `app.js`). This is kept in the tab only, until the tab is closed. Photos sent to the Adviser are not kept. A newly opened website starts on the home page.
 - **Screenshots:** a browser does not let a website block them. The page is covered when the app goes to the background, when it loses the focus and when Print Screen is pressed. Only the Android app blocks them completely.
 - Listening in the Adviser is done by the browser. Chrome and Edge can do it, Firefox cannot, and apps made with Median often cannot. The microphone of the keyboard always works.
 - Hindi on a computer is spoken by our own voice (Supertonic 3), which runs inside the browser and is loaded once from padiahorizon.earth (124 MB). Phones and all other languages: Help speaks with a voice of the browser. A voice from the internet gets no names, numbers or answers. The browser part inside Android apps has no voice of its own, so Help shows only the text there.
